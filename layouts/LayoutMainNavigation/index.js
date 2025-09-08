@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Box, Flex, Separator, Text } from "@chakra-ui/react";
 
 import {
   AsunaAvatar,
   AsunaColorModeButton,
   AsunaIcon,
+  AsunaIconButton,
   AsunaLogo,
 } from "@/components/asuna";
 import { useColorModeSwitch } from "@/common/utils";
@@ -90,6 +91,18 @@ export default function LayoutMainNavigation() {
           marginTop="1rem">
           <LayoutMainNavigationAvatarButton account={MOCK_ACCOUNT} />
         </Flex>
+      </Box>
+      <Box
+        position="fixed"
+        display={{ base: "flex", sm: "flex", md: "none" }}
+        top="1rem"
+        left="1rem"
+        zIndex="99">
+        <AsunaIconButton
+          variant="ghost"
+          icon={<AsunaIcon.Menu />}
+          _hover={{ backgroundColor: colorModeSwitch("gray.950", "gray.50") }}
+        />
       </Box>
     </>
   );

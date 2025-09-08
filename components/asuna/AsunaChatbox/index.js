@@ -2,9 +2,8 @@
 
 import { useState } from "react";
 
-import { Flex, Spinner } from "@chakra-ui/react";
+import { Box, Flex, Spinner } from "@chakra-ui/react";
 
-import { LayoutContent } from "@/layouts";
 import { AsunaIcon, AsunaIconButton } from "@/components/asuna";
 
 import styles from "./styles.module.css";
@@ -27,7 +26,12 @@ export default function AsunaChatBox({ onSubmit = () => {} }) {
   }
 
   return (
-    <LayoutContent>
+    <Box
+      position="fixed"
+      width={{ base: "100vw", sm: "100vw", md: "calc(100vw - 260px)" }}
+      height="100vh"
+      left={{ base: "unset", sm: "unset", md: "260px" }}
+      zIndex="2">
       <Flex
         position="absolute"
         flexDirection="row"
@@ -63,6 +67,6 @@ export default function AsunaChatBox({ onSubmit = () => {} }) {
           onClick={handleSubmit}
         />
       </Flex>
-    </LayoutContent>
+    </Box>
   );
 }

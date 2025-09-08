@@ -2,6 +2,7 @@ import {
   LuArrowUp,
   LuBox,
   LuPanelLeft,
+  LuMenu,
   LuMessageSquare,
   LuMoon,
   LuSquarePen,
@@ -14,6 +15,7 @@ const AsunaIcon = {
   Customize: LuBox,
   DarkMode: LuMoon,
   LightMode: LuSun,
+  Menu: LuMenu,
   NewChat: LuSquarePen,
   SendMessage: LuArrowUp,
 };
