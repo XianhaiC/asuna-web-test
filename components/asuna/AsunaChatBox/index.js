@@ -29,7 +29,7 @@ export default function AsunaChatBox({ onSubmit = () => {} }) {
     <Box
       position="fixed"
       width={{ base: "100vw", sm: "100vw", md: "calc(100vw - 260px)" }}
-      height="100vh"
+      height="100dvh"
       left={{ base: "unset", sm: "unset", md: "260px" }}
       zIndex="2">
       <Flex
