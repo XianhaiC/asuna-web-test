@@ -22,7 +22,7 @@ function LayoutMainContent({ children }) {
       flex="1"
       minWidth="0"
       height="100vh"
-      overflowY="scroll"
+      overflow="hidden"
       backgroundColor={colorModeSwitch("gray.900", "gray.100")}>
       {children}
     </Flex>
