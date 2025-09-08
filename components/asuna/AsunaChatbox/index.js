@@ -30,16 +30,18 @@ export default function AsunaChatbox({ onSubmit = () => {} }) {
       position="fixed"
       width={{ base: "100vw", sm: "100vw", md: "calc(100vw - 260px)" }}
       height="100vh"
-      left={{ base: "0px", sm: "0px", md: "260px" }}
+      left={{ base: "unset", sm: "unset", md: "260px" }}
       zIndex="2">
       <Flex
         position="absolute"
         flexDirection="row"
         alignItems="center"
-        width="450px"
+        width="auto"
+        maxWidth="450px"
         bottom="4rem"
-        left="50%"
-        transform="translateX(-50%)"
+        left="1rem"
+        right="1rem"
+        margin="0 auto"
         borderRadius="sm"
         backgroundColor="rgba(0, 0, 0, 0.25)"
         backdropFilter="blur(10px)">
