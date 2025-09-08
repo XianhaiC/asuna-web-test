@@ -3,7 +3,11 @@
 import { useState } from "react";
 
 import { LayoutMain } from "@/layouts";
-import { AsunaChatbox, AsunaVRMViewer } from "@/components/asuna";
+import {
+  AsunaChatBox,
+  AsunaChatHistory,
+  AsunaVRMViewer,
+} from "@/components/asuna";
 
 export default function Home() {
   const [ready, setReady] = useState(false);
@@ -11,7 +15,8 @@ export default function Home() {
   return (
     <LayoutMain>
       <AsunaVRMViewer onLoaded={() => setReady(true)} />
-      {ready && <AsunaChatbox />}
+      {ready && <AsunaChatBox />}
+      {ready && <AsunaChatHistory />}
     </LayoutMain>
   );
 }

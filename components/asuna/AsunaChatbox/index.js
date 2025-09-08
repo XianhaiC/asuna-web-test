@@ -2,14 +2,15 @@
 
 import { useState } from "react";
 
-import { Box, Flex, Spinner } from "@chakra-ui/react";
+import { Flex, Spinner } from "@chakra-ui/react";
 
+import { LayoutContent } from "@/layouts";
 import { AsunaIcon, AsunaIconButton } from "@/components/asuna";
 
 import styles from "./styles.module.css";
 import delay from "delay";
 
-export default function AsunaChatbox({ onSubmit = () => {} }) {
+export default function AsunaChatBox({ onSubmit = () => {} }) {
   const [value, setValue] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -26,12 +27,7 @@ export default function AsunaChatbox({ onSubmit = () => {} }) {
   }
 
   return (
-    <Box
-      position="fixed"
-      width={{ base: "100vw", sm: "100vw", md: "calc(100vw - 260px)" }}
-      height="100vh"
-      left={{ base: "unset", sm: "unset", md: "260px" }}
-      zIndex="2">
+    <LayoutContent>
       <Flex
         position="absolute"
         flexDirection="row"
@@ -62,11 +58,11 @@ export default function AsunaChatbox({ onSubmit = () => {} }) {
         <AsunaIconButton
           variant="solid"
           margin="0.75rem 0.75rem 0.75rem 0rem"
-          icon={loading ? <Spinner /> : <AsunaIcon.SendMessage />}
+          icon={loading ? <Spinner size="sm" /> : <AsunaIcon.SendMessage />}
           disabled={!value.trim() || loading}
           onClick={handleSubmit}
         />
       </Flex>
-    </Box>
+    </LayoutContent>
   );
 }
