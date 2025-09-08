@@ -1,3 +1,7 @@
+"use client";
+
+import { LayoutMain } from "@/layouts";
+
 export default function Home() {
-  return <div></div>;
+  return <LayoutMain></LayoutMain>;
 }
