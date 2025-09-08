@@ -9,10 +9,12 @@ import { useColorMode } from "@/components/chakra/color-mode";
 
 import { AsunaAuthLogo, AsunaButton, AsunaLogo } from "@/components/asuna";
 import { AuthProvider } from "@/common/constants";
+import { useColorModeSwitch } from "@/common/utils";
 import API from "@/api";
 
 export default function AuthPage() {
   const { colorMode } = useColorMode();
+  const colorModeSwitch = useColorModeSwitch();
   const router = useRouter();
 
   const [email, setEmail] = useState("");
@@ -52,20 +54,18 @@ export default function AuthPage() {
       height="100vh"
       alignItems="center"
       justifyContent="center"
-      marginLeft="1rem"
-      marginRight="1rem">
+      backgroundColor={colorModeSwitch("gray.950", "gray.50")}>
       <AsunaLogo size="2rem" />
       <Flex
         flexDirection="column"
         gap="1rem"
         border="1px solid"
         borderRadius="sm"
-        borderColor={colorMode === "dark" ? "gray.800" : "gray.200"}
-        boxShadow={`0px 3px 15px ${
-          colorMode === "dark"
-            ? "rgba(255, 255, 255, 0.05)"
-            : "rgba(0, 0, 0, 0.05)"
-        }`}
+        borderColor={colorModeSwitch("gray.800", "gray.200")}
+        boxShadow={`0px 3px 15px ${colorModeSwitch(
+          "rgba(255, 255, 255, 0.05)",
+          "rgba(0, 0, 0, 0.05)"
+        )}`}
         padding="2rem"
         width="100%"
         maxWidth="400px">
