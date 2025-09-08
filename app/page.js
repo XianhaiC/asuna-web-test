@@ -1,12 +1,17 @@
 "use client";
 
+import { useState } from "react";
+
 import { LayoutMain } from "@/layouts";
-import { AsunaVRMViewer } from "@/components/asuna";
+import { AsunaChatbox, AsunaVRMViewer } from "@/components/asuna";
 
 export default function Home() {
+  const [ready, setReady] = useState(false);
+
   return (
     <LayoutMain>
-      <AsunaVRMViewer onLoaded={() => {}} />
+      <AsunaVRMViewer onLoaded={() => setReady(true)} />
+      {ready && <AsunaChatbox />}
     </LayoutMain>
   );
 }
