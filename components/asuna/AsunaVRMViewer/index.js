@@ -37,7 +37,7 @@ export default function AsunaVRMViewer({ onLoaded = () => {} }) {
   return (
     <canvas
       ref={canvasRef}
-      style={{ width: "100%", height: "100%", zIndex: "1" }}
+      style={{ width: "100vw", height: "100vh", zIndex: "1" }}
     />
   );
 }
