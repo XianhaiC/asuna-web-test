@@ -15,14 +15,7 @@ import { MOCK_ACCOUNT, MOCK_CHAT_HISTORY } from "@/common/mock";
 export default function LayoutMainNavigation() {
   const colorModeSwitch = useColorModeSwitch();
 
-  const [chatHistory, setChatHistory] = useState([]);
-
-  // TODO: remove this
-  useEffect(() => {
-    setTimeout(() => {
-      setChatHistory(MOCK_CHAT_HISTORY);
-    }, 1000);
-  });
+  const [chatHistory, setChatHistory] = useState(MOCK_CHAT_HISTORY);
 
   return (
     <>
@@ -172,7 +165,13 @@ function LayoutMainNavigationChatHistoryItem({ text, onClick = () => {} }) {
         backgroundColor: colorModeSwitch("gray.800", "gray.200"),
       }}
       onClick={onClick}>
-      <Text textStyle="sm">{text}</Text>
+      <Text
+        textStyle="sm"
+        whiteSpace="nowrap"
+        textOverflow="ellipsis"
+        overflow="hidden">
+        {text}
+      </Text>
     </Flex>
   );
 }
