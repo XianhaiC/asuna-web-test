@@ -73,7 +73,8 @@ export default function LayoutMainNavigation() {
               flexDirection="column"
               gap="0.25rem"
               height="calc(100vh - 240px - 2rem)"
-              overflowY="scroll">
+              overflowY="scroll"
+              paddingBottom="1rem">
               {chatHistory.map((item) => (
                 <LayoutMainNavigationChatHistoryItem
                   key={item.id}
