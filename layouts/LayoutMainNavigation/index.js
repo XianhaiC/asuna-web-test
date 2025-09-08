@@ -42,8 +42,8 @@ export default function LayoutMainNavigation() {
           <AsunaColorModeButton />
         </Flex>
 
-        {/* options */}
-        <Flex flexDirection="column" gap="0.25rem" marginBottom="1rem">
+        {/* toolbar */}
+        <Flex flexDirection="column" gap="0.25rem" marginBottom="2rem">
           <LayoutMainNavigationButton
             icon={<AsunaIcon.NewChat />}
             text="New chat"
@@ -66,7 +66,7 @@ export default function LayoutMainNavigation() {
             <Flex
               flexDirection="column"
               gap="0.25rem"
-              height="calc(100vh - 240px - 2rem)"
+              height="calc(100vh - 240px - 3rem)"
               overflowY="scroll"
               paddingBottom="1rem">
               {chatHistory.map((item) => (
