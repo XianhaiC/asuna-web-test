@@ -5,6 +5,7 @@ import AsunaColorModeButton from "./AsunaColorModeButton";
 import AsunaIcon from "./AsunaIcon";
 import AsunaIconButton from "./AsunaIconButton";
 import AsunaLogo from "./AsunaLogo";
+import AsunaVRMViewer from "./AsunaVRMViewer";
 
 export {
   AsunaAuthLogo,
@@ -14,4 +15,5 @@ export {
   AsunaIcon,
   AsunaIconButton,
   AsunaLogo,
+  AsunaVRMViewer,
 };
