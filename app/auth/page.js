@@ -29,8 +29,6 @@ export default function AuthPage() {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  console.log(colorMode);
-
   async function onEmailSubmit() {
     if (loading) {
       return;
@@ -65,7 +63,9 @@ export default function AuthPage() {
         height="100vh"
         alignItems="center"
         justifyContent="center"
-        backgroundColor={colorModeSwitch("gray.950", "gray.50")}>
+        backgroundColor={colorModeSwitch("gray.950", "gray.50")}
+        paddingLeft="1rem"
+        paddingRight="1rem">
         <AsunaLogo size="2rem" />
         <Flex
           flexDirection="column"
