@@ -36,8 +36,8 @@ function AsunaChatSessionDrawer({ children }) {
               <Flex
                 flexDirection="column"
                 padding="2rem"
-                gap="2rem"
-                marginTop="2rem">
+                gap="1rem"
+                marginTop="3rem">
                 {MOCK_CHAT_SESSION.map((item, i) => (
                   <Flex
                     key={i}
