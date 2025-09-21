@@ -45,7 +45,7 @@ function AsunaChatSessionDrawer({ children }) {
                     alignItems={
                       item.actor === "USER" ? "flex-end" : "flex-start"
                     }
-                    gap="0.25rem">
+                    gap="0.5rem">
                     <Text textStyle="sm" fontWeight="bold">
                       {getActorName(item.actor)}
                     </Text>
