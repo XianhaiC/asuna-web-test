@@ -4,25 +4,25 @@ import { CloseButton, Drawer, Flex, Portal, Text } from "@chakra-ui/react";
 
 import { AsunaIcon, AsunaIconButton } from "@/components/asuna";
 import { useColorModeSwitch } from "@/common/utils";
-import { MOCK_CHAT } from "@/common/mock";
+import { MOCK_CHAT_SESSION } from "@/common/mock";
 
-export default function AsunaChatHistory() {
+export default function AsunaChatSession() {
   const colorModeSwitch = useColorModeSwitch();
 
   return (
     <Flex position="fixed" top="1rem" right="1rem" zIndex="3">
-      <AsunaChatHistoryDrawer>
+      <AsunaChatSessionDrawer>
         <AsunaIconButton
           variant="ghost"
           icon={<AsunaIcon.ChatHistory />}
           _hover={{ backgroundColor: colorModeSwitch("gray.950", "gray.50") }}
         />
-      </AsunaChatHistoryDrawer>
+      </AsunaChatSessionDrawer>
     </Flex>
   );
 }
 
-function AsunaChatHistoryDrawer({ children }) {
+function AsunaChatSessionDrawer({ children }) {
   const colorModeSwitch = useColorModeSwitch();
 
   return (
@@ -38,7 +38,7 @@ function AsunaChatHistoryDrawer({ children }) {
                 padding="2rem"
                 gap="2rem"
                 marginTop="2rem">
-                {MOCK_CHAT.map((item, i) => (
+                {MOCK_CHAT_SESSION.map((item, i) => (
                   <Flex
                     key={i}
                     flexDirection="column"

@@ -6,7 +6,7 @@ export const MOCK_ACCOUNT = {
   profilePicUrl: "/mock/avatar.jpg",
 };
 
-const MOCK_CHAT_HISTORY_TITLES = [
+export const MOCK_CHAT_HISTORY = [
   "CSS margin bug",
   "Dining rewards cards",
   "Startup name ideas",
@@ -37,14 +37,12 @@ const MOCK_CHAT_HISTORY_TITLES = [
   "Japan expat taxes",
   "Custom React hook",
   "Huawei vs Nvidia",
-];
-
-export const MOCK_CHAT_HISTORY = MOCK_CHAT_HISTORY_TITLES.map((text) => ({
+].map((text) => ({
   id: uuidv4(),
   text,
 }));
 
-export const MOCK_CHAT = [
+export const MOCK_CHAT_SESSION = [
   { actor: "USER", text: "Hey, I need help organizing my workday." },
   {
     actor: "ASSISTANT",
