@@ -12,9 +12,27 @@ import {
 export default function Home() {
   const [ready, setReady] = useState(false);
 
+  const [appSettings, setAppSettings] = useState({
+    avatar_id: "default_female",
+  });
+
+  function handleUpdateAppSettings(appSettingsNew) {
+    setAppSettings({
+      ...appSettings,
+      ...appSettingsNew,
+    });
+  }
+
+  console.log(appSettings);
+
   return (
-    <LayoutMain>
-      <AsunaVRMViewer onLoaded={() => setReady(true)} />
+    <LayoutMain
+      appSettings={appSettings}
+      onUpdateAppSettings={handleUpdateAppSettings}>
+      <AsunaVRMViewer
+        avatarID={appSettings.avatar_id}
+        onLoaded={() => setReady(true)}
+      />
       {ready && <AsunaChatBox />}
       {ready && <AsunaChatSession />}
     </LayoutMain>

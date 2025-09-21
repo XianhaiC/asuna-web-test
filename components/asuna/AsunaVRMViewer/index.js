@@ -1,10 +1,9 @@
 import { useContext, useCallback } from "react";
 
 import ThreeJSViewerContext from "@/threejs/ThreeJSViewerContext";
+import { Avatars } from "@/common/constants";
 
-const AVATAR_VRM_URL = "/vrm/default_female.vrm";
-
-export default function AsunaVRMViewer({ onLoaded = () => {} }) {
+export default function AsunaVRMViewer({ avatarID, onLoaded = () => {} }) {
   const { viewer } = useContext(ThreeJSViewerContext);
 
   const canvasRef = useCallback(
@@ -15,7 +14,10 @@ export default function AsunaVRMViewer({ onLoaded = () => {} }) {
 
       viewer.setup(canvas);
 
-      await viewer.loadVRM(AVATAR_VRM_URL);
+      // TODO: fetch the VRM file
+      const avatar = Avatars.find((avatar) => avatar.avatar_id === avatarID);
+
+      await viewer.loadVRM(avatar.vrm_url);
 
       onLoaded(viewer);
 
@@ -31,7 +33,7 @@ export default function AsunaVRMViewer({ onLoaded = () => {} }) {
         event.preventDefault();
       });
     },
-    [viewer]
+    [viewer, avatarID]
   );
 
   return (

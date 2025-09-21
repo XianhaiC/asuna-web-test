@@ -5,10 +5,17 @@ import { Flex } from "@chakra-ui/react";
 import { LayoutMainNavigation } from "@/layouts";
 import { useColorModeSwitch } from "@/common/utils";
 
-export default function LayoutMain({ children }) {
+export default function LayoutMain({
+  children,
+  appSettings,
+  onUpdateAppSettings = () => {},
+}) {
   return (
     <Flex flexDirection="row" minHeight="100vh" minWidth="0">
-      <LayoutMainNavigation />
+      <LayoutMainNavigation
+        appSettings={appSettings}
+        onUpdateAppSettings={onUpdateAppSettings}
+      />
       <LayoutMainContent>{children}</LayoutMainContent>
     </Flex>
   );

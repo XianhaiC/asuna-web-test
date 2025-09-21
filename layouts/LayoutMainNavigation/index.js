@@ -6,6 +6,7 @@ import { Box, Flex, Separator, Text } from "@chakra-ui/react";
 import {
   AsunaAvatar,
   AsunaColorModeButton,
+  AsunaCustomize,
   AsunaIcon,
   AsunaIconButton,
   AsunaLogo,
@@ -13,7 +14,10 @@ import {
 import { useColorModeSwitch } from "@/common/utils";
 import { MOCK_ACCOUNT, MOCK_CHAT_HISTORY } from "@/common/mock";
 
-export default function LayoutMainNavigation() {
+export default function LayoutMainNavigation({
+  appSettings,
+  onUpdateAppSettings = () => {},
+}) {
   const colorModeSwitch = useColorModeSwitch();
 
   const [chatHistory, setChatHistory] = useState(MOCK_CHAT_HISTORY);
@@ -48,10 +52,14 @@ export default function LayoutMainNavigation() {
             icon={<AsunaIcon.NewChat />}
             text="New chat"
           />
-          <LayoutMainNavigationButton
-            icon={<AsunaIcon.Customize />}
-            text="Customize"
-          />
+          <AsunaCustomize
+            appSettings={appSettings}
+            onUpdateAppSettings={onUpdateAppSettings}>
+            <LayoutMainNavigationButton
+              icon={<AsunaIcon.Customize />}
+              text="Customize"
+            />
+          </AsunaCustomize>
         </Flex>
 
         {/* chat history */}
