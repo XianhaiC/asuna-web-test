@@ -34,38 +34,42 @@ export default function AsunaChatBox({ onSubmit = () => {} }) {
       zIndex="2">
       <Flex
         position="absolute"
-        flexDirection="row"
-        alignItems="center"
+        flexDirection="column"
         width="auto"
         maxWidth="450px"
         bottom="4rem"
         left="1rem"
         right="1rem"
-        margin="0 auto"
-        borderRadius="sm"
-        backgroundColor="rgba(0, 0, 0, 0.25)"
-        backdropFilter="blur(10px)">
-        <input
-          type="text"
-          className={styles.container}
-          autoFocus
-          disabled={loading}
-          placeholder="Message..."
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              handleSubmit();
-            }
-          }}
-        />
-        <AsunaIconButton
-          variant="solid"
-          margin="0.75rem 0.75rem 0.75rem 0rem"
-          icon={loading ? <Spinner size="sm" /> : <AsunaIcon.SendMessage />}
-          disabled={!value.trim() || loading}
-          onClick={handleSubmit}
-        />
+        margin="0 auto">
+        <Flex
+          flexDirection="row"
+          alignItems="center"
+          width="100%"
+          borderRadius="sm"
+          backgroundColor="rgba(0, 0, 0, 0.25)"
+          backdropFilter="blur(10px)">
+          <input
+            type="text"
+            className={styles.container}
+            autoFocus
+            disabled={loading}
+            placeholder="Message..."
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                handleSubmit();
+              }
+            }}
+          />
+          <AsunaIconButton
+            variant="solid"
+            margin="0.75rem 0.75rem 0.75rem 0rem"
+            icon={loading ? <Spinner size="sm" /> : <AsunaIcon.SendMessage />}
+            disabled={!value.trim() || loading}
+            onClick={handleSubmit}
+          />
+        </Flex>
       </Flex>
     </Box>
   );
