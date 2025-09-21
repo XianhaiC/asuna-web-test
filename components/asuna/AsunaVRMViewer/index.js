@@ -2,7 +2,7 @@ import { useContext, useCallback } from "react";
 
 import ThreeJSViewerContext from "@/threejs/ThreeJSViewerContext";
 
-const AVATAR_VRM_URL = "/vrm/default_male.vrm";
+const AVATAR_VRM_URL = "/vrm/default_female.vrm";
 
 export default function AsunaVRMViewer({ onLoaded = () => {} }) {
   const { viewer } = useContext(ThreeJSViewerContext);

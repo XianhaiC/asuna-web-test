@@ -35,7 +35,7 @@ function AsunaChatSessionDrawer({ children }) {
             <Drawer.Body>
               <Flex
                 flexDirection="column"
-                padding="2rem"
+                padding="1rem"
                 gap="1rem"
                 marginTop="3rem">
                 {MOCK_CHAT_SESSION.map((item, i) => (
