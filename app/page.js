@@ -14,6 +14,7 @@ export default function Home() {
 
   const [appSettings, setAppSettings] = useState({
     avatar_id: "default_female",
+    background_color_id: "default",
   });
 
   function handleUpdateAppSettings(appSettingsNew) {

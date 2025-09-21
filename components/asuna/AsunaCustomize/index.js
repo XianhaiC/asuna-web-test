@@ -2,13 +2,27 @@
 
 import { useState } from "react";
 
-import { Box, CloseButton, Dialog, Flex, Image, Text } from "@chakra-ui/react";
+import {
+  Box,
+  CloseButton,
+  ColorSwatch,
+  ColorSwatchMix,
+  Dialog,
+  Flex,
+  Image,
+  Text,
+} from "@chakra-ui/react";
 import { toaster, Toaster } from "@/components/chakra/toaster";
 
 import { AsunaButton, AsunaIcon } from "@/components/asuna";
 
 import { useColorModeSwitch } from "@/common/utils";
-import { Avatars, Gender } from "@/common/constants";
+import {
+  Avatars,
+  BackgroundColors,
+  ColorMode,
+  Gender,
+} from "@/common/constants";
 
 const CustomizePage = {
   AVATAR: "AVATAR",
@@ -41,7 +55,11 @@ export default function AsunaCustomize({
 
   return (
     <>
-      <Dialog.Root placement="center" motionPreset="slide-in-bottom" size="xl">
+      <Dialog.Root
+        placement="center"
+        motionPreset="slide-in-bottom"
+        size="xl"
+        trapFocus={false}>
         <Dialog.Trigger asChild>{children}</Dialog.Trigger>
         <Dialog.Backdrop />
         <Dialog.Positioner>
@@ -125,7 +143,14 @@ function AsunaCustomizePage({ page, settings, onUpdate = () => {} }) {
         />
       );
     case CustomizePage.BACKGROUND:
-      return null;
+      return (
+        <AsunaCustomizePageBackground
+          settings={settings}
+          onUpdateBackgroundColor={(value, message) =>
+            onUpdate("background_color_id", value, message)
+          }
+        />
+      );
     case CustomizePage.LANGUAGE:
       return null;
     case CustomizePage.MODEL:
@@ -160,7 +185,7 @@ function AsunaCustomizePageAvatar({ settings, onUpdateAvatar = () => {} }) {
                 opacity: "1",
               }}
               onClick={() => {
-                if (avatar === avatar.avatar_id) return;
+                if (avatarID === avatar.avatar_id) return;
                 setAvatarID(avatar.avatar_id);
               }}
             />
@@ -200,6 +225,147 @@ function AsunaCustomizePageAvatar({ settings, onUpdateAvatar = () => {} }) {
           disabled={avatarID === settings.avatar_id}
           onClick={() => {
             onUpdateAvatar(avatarID, "Your avatar has been updated.");
+          }}
+        />
+      </Flex>
+    </>
+  );
+}
+
+function AsunaCustomizePageBackground({
+  settings,
+  onUpdateBackgroundColor = () => {},
+}) {
+  const colorModeSwitch = useColorModeSwitch();
+
+  const [backgroundColorID, setBackgroundColorID] = useState(
+    settings.background_color_id
+  );
+
+  return (
+    <>
+      <Flex flexDirection="column" gap="1rem">
+        {/* default */}
+        <Flex flexDirection="column" gap="0.25rem">
+          <Text textStyle="sm" fontWeight="bold">
+            Default
+          </Text>
+          <Flex flexDirection="row" gap="0.25rem">
+            <Flex flexDirection="row">
+              <Flex
+                flexDirection="column"
+                gap="0.5rem"
+                alignItems="center"
+                padding="0.5rem"
+                borderRadius="sm"
+                cursor="pointer"
+                backgroundColor={
+                  backgroundColorID === "default"
+                    ? colorModeSwitch("gray.950", "gray.50")
+                    : "transparent"
+                }
+                _hover={{
+                  backgroundColor: colorModeSwitch("gray.950", "gray.50"),
+                }}
+                onClick={() => {
+                  if (backgroundColorID === "default") return;
+                  setBackgroundColorID("default");
+                }}>
+                <Flex flexDirection="row" gap="0.125rem">
+                  <ColorSwatchMix size="lg" items={[]} />
+                </Flex>
+              </Flex>
+            </Flex>
+          </Flex>
+        </Flex>
+
+        {/* light themes */}
+        <Flex flexDirection="column" gap="0.25rem">
+          <Text textStyle="sm" fontWeight="bold">
+            Light themes
+          </Text>
+          <Flex flexDirection="row" gap="0.25rem">
+            {BackgroundColors.filter(
+              (item) => item.colorMode === ColorMode.LIGHT
+            ).map((item) => (
+              <Flex
+                id={item.id}
+                flexDirection="column"
+                gap="0.5rem"
+                alignItems="center"
+                padding="0.5rem"
+                borderRadius="sm"
+                cursor="pointer"
+                backgroundColor={
+                  backgroundColorID === item.id
+                    ? colorModeSwitch("gray.950", "gray.50")
+                    : "transparent"
+                }
+                _hover={{
+                  backgroundColor: colorModeSwitch("gray.950", "gray.50"),
+                }}
+                onClick={() => {
+                  if (backgroundColorID === item.id) return;
+                  setBackgroundColorID(item.id);
+                }}>
+                <Flex flexDirection="row" gap="0.125rem">
+                  <ColorSwatch size="lg" value={item.value} />
+                </Flex>
+              </Flex>
+            ))}
+          </Flex>
+        </Flex>
+
+        {/* dark themes */}
+        <Flex flexDirection="column" gap="0.25rem">
+          <Text textStyle="sm" fontWeight="bold">
+            Dark themes
+          </Text>
+          <Flex flexDirection="row" gap="0.25rem">
+            {BackgroundColors.filter(
+              (item) => item.colorMode === ColorMode.DARK
+            ).map((item) => (
+              <Flex
+                id={item.id}
+                flexDirection="column"
+                gap="0.5rem"
+                alignItems="center"
+                padding="0.5rem"
+                borderRadius="sm"
+                cursor="pointer"
+                backgroundColor={
+                  backgroundColorID === item.id
+                    ? colorModeSwitch("gray.950", "gray.50")
+                    : "transparent"
+                }
+                _hover={{
+                  backgroundColor: colorModeSwitch("gray.950", "gray.50"),
+                }}
+                onClick={() => {
+                  if (backgroundColorID === item.id) return;
+                  setBackgroundColorID(item.id);
+                }}>
+                <Flex flexDirection="row" gap="0.125rem">
+                  <ColorSwatch size="lg" value={item.value} />
+                </Flex>
+              </Flex>
+            ))}
+          </Flex>
+        </Flex>
+      </Flex>
+
+      <Flex flexDirection="row" marginTop="1rem">
+        <AsunaButton
+          variant="solid"
+          text="Save changes"
+          size="sm"
+          icon={<AsunaIcon.Save />}
+          disabled={backgroundColorID === settings.background_color_id}
+          onClick={() => {
+            onUpdateBackgroundColor(
+              backgroundColorID,
+              "Your background has been updated."
+            );
           }}
         />
       </Flex>

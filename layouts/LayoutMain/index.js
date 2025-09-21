@@ -3,7 +3,8 @@
 import { Flex } from "@chakra-ui/react";
 
 import { LayoutMainNavigation } from "@/layouts";
-import { useColorModeSwitch } from "@/common/utils";
+import { useColorModeSwitch, getBackgroundColor } from "@/common/utils";
+import { BackgroundColors } from "@/common/constants";
 
 export default function LayoutMain({
   children,
@@ -16,12 +17,14 @@ export default function LayoutMain({
         appSettings={appSettings}
         onUpdateAppSettings={onUpdateAppSettings}
       />
-      <LayoutMainContent>{children}</LayoutMainContent>
+      <LayoutMainContent appSettings={appSettings}>
+        {children}
+      </LayoutMainContent>
     </Flex>
   );
 }
 
-function LayoutMainContent({ children }) {
+function LayoutMainContent({ children, appSettings }) {
   const colorModeSwitch = useColorModeSwitch();
   return (
     <Flex
@@ -29,7 +32,11 @@ function LayoutMainContent({ children }) {
       flex="1"
       minWidth="0"
       height="100dvh"
-      backgroundColor={colorModeSwitch("gray.900", "gray.100")}>
+      backgroundColor={
+        appSettings.background_color_id === "default"
+          ? colorModeSwitch("gray.900", "gray.100")
+          : getBackgroundColor(appSettings.background_color_id)
+      }>
       {children}
     </Flex>
   );
