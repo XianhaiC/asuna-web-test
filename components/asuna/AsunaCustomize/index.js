@@ -40,13 +40,12 @@ const CustomizePage = {
   AVATAR: "AVATAR",
   BACKGROUND: "BACKGROUND",
   MODEL: "MODEL",
-  VOICE: "VOICE",
 };
 
 // need this for smooth transitions
 const CustomizePageHeight = {
   [CustomizePage.AVATAR]: { base: "471px", sm: "471px", md: "453px" },
-  [CustomizePage.BACKGROUND]: { base: "452px", sm: "452px", md: "408px" },
+  [CustomizePage.BACKGROUND]: "428px",
   [CustomizePage.MODEL]: "576px",
 };
 
@@ -108,14 +107,6 @@ export default function AsunaCustomize({
                     icon={<AsunaIcon.Model />}
                     onClick={() => setPage(CustomizePage.MODEL)}
                   />
-                  {/* TODO: voice */}
-                  {/* <AsunaButton
-                    variant={page === CustomizePage.VOICE ? "solid" : "subtle"}
-                    text="Voice"
-                    justifyContent="flex-start"
-                    icon={<AsunaIcon.Voice />}
-                    onClick={() => setPage(CustomizePage.VOICE)}
-                  /> */}
                 </Flex>
                 <Flex
                   flexDirection="column"
@@ -176,8 +167,6 @@ function AsunaCustomizePage({
       return (
         <AsunaCustomizePageModel settings={settings} onUpdate={handleUpdate} />
       );
-    case CustomizePage.VOICE:
-      return null;
   }
 }
 
@@ -303,31 +292,13 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
           </Flex>
         </Flex>
 
-        {/* solid colors */}
-        <Flex flexDirection="column" gap="0.25rem">
-          <Text textStyle="sm" fontWeight="bold">
-            Solid colors
-          </Text>
-          <Flex
-            flexDirection={{
-              base: "row",
-              sm: "row",
-              md: "column",
-            }}>
-            <Box
-              display={{
-                base: "grid",
-                sm: "grid",
-                md: "flex",
-              }}
-              gridTemplateColumns={{
-                base: "repeat(3, 40px)",
-                sm: "repeat(3, 40px)",
-                md: null,
-              }}
-              flexDirection="row"
-              gap="0.25rem"
-              flexWrap="wrap">
+        {/* colors */}
+        <Flex flexDirection="row" gap="1rem">
+          <Flex flexDirection="column" gap="0.25rem">
+            <Text textStyle="sm" fontWeight="bold">
+              Light palette
+            </Text>
+            <Box display="grid" gridTemplateColumns="repeat(3, 40px)">
               {BackgroundColors.filter(
                 (item) => item.colorMode === ColorMode.LIGHT
               ).map((item) => (
@@ -359,20 +330,13 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
                 </Flex>
               ))}
             </Box>
-            <Box
-              display={{
-                base: "grid",
-                sm: "grid",
-                md: "flex",
-              }}
-              gridTemplateColumns={{
-                base: "repeat(3, 40px)",
-                sm: "repeat(3, 40px)",
-                md: null,
-              }}
-              flexDirection="row"
-              gap="0.25rem"
-              flexWrap="wrap">
+          </Flex>
+
+          <Flex flexDirection="column" gap="0.25rem">
+            <Text textStyle="sm" fontWeight="bold">
+              Dark palette
+            </Text>
+            <Box display="grid" gridTemplateColumns="repeat(3, 40px)">
               {BackgroundColors.filter(
                 (item) => item.colorMode === ColorMode.DARK
               ).map((item) => (
@@ -384,6 +348,7 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
                   padding="0.5rem"
                   borderRadius="sm"
                   cursor="pointer"
+                  width="40px"
                   backgroundColor={
                     backgroundColorID === item.id
                       ? colorModeSwitch("gray.950", "gray.50")

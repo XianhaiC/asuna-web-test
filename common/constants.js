@@ -40,8 +40,13 @@ export const BackgroundColors = [
   },
   // dark themes
   {
-    id: "red.900",
-    value: "#300c0c",
+    id: "yellow.900",
+    value: "#422006",
+    colorMode: ColorMode.DARK,
+  },
+  {
+    id: "orange.900",
+    value: "#3b1106",
     colorMode: ColorMode.DARK,
   },
   {
@@ -50,18 +55,8 @@ export const BackgroundColors = [
     colorMode: ColorMode.DARK,
   },
   {
-    id: "purple.900",
-    value: "#2f0553",
-    colorMode: ColorMode.DARK,
-  },
-  {
-    id: "cyan.900",
-    value: "#072a38",
-    colorMode: ColorMode.DARK,
-  },
-  {
-    id: "blue.900",
-    value: "#14204a",
+    id: "red.900",
+    value: "#300c0c",
     colorMode: ColorMode.DARK,
   },
   {
@@ -75,15 +70,21 @@ export const BackgroundColors = [
     colorMode: ColorMode.DARK,
   },
   {
-    id: "yellow.900",
-    value: "#422006",
+    id: "cyan.900",
+    value: "#072a38",
     colorMode: ColorMode.DARK,
   },
   {
-    id: "orange.900",
-    value: "#3b1106",
+    id: "blue.900",
+    value: "#14204a",
     colorMode: ColorMode.DARK,
   },
+  {
+    id: "purple.900",
+    value: "#2f0553",
+    colorMode: ColorMode.DARK,
+  },
+
   // light themes
   {
     id: "red.100",
