@@ -10,6 +10,7 @@ import {
   LuMessageSquare,
   LuMoon,
   LuSave,
+  LuSearch,
   LuSquarePen,
   LuSun,
   LuWallpaper,
@@ -28,6 +29,7 @@ const AsunaIcon = {
   Menu: LuMenu,
   NewChat: LuSquarePen,
   Save: LuSave,
+  Search: LuSearch,
   Selected: LuCheck,
   SendMessage: LuArrowUp,
 

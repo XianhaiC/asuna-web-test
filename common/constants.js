@@ -131,3 +131,205 @@ export const BackgroundColors = [
     colorMode: ColorMode.LIGHT,
   },
 ];
+
+export const ModelFamily = {
+  ANTHROPIC: "ANTHROPIC",
+  DEEPSEEK: "DEEPSEEK",
+  GEMINI: "GEMINI",
+  GROK: "GROK",
+  KIMI: "KIMI",
+  META: "META",
+  OPENAI: "OPENAI",
+  QWEN: "QWEN",
+};
+
+export const ModelFamilyName = {
+  [ModelFamily.ANTHROPIC]: "Anthropic",
+  [ModelFamily.DEEPSEEK]: "DeepSeek",
+  [ModelFamily.GEMINI]: "Google",
+  [ModelFamily.GROK]: "xAI",
+  [ModelFamily.KIMI]: "Moonshot AI",
+  [ModelFamily.META]: "Meta Platforms",
+  [ModelFamily.OPENAI]: "OpenAI",
+  [ModelFamily.QWEN]: "Alibaba",
+};
+
+export const SubscriptionTier = {
+  FREE: "FREE",
+  PRO: "PRO",
+  ULTRA: "ULTRA",
+};
+
+export const Models = [
+  // meta
+  {
+    model_id: "llama-4-maverick-17b",
+    model_name: "Llama 4 Maverick 17B",
+    model_family: ModelFamily.META,
+    subscription_tier: SubscriptionTier.PRO,
+  },
+  {
+    model_id: "llama-4-scout-17b",
+    model_name: "Llama 4 Scout 17B",
+    model_family: ModelFamily.META,
+    subscription_tier: SubscriptionTier.PRO,
+  },
+  {
+    model_id: "llama-3.3-instruct-70b",
+    model_name: "Llama 3.3 Instruct 70B",
+    model_family: ModelFamily.META,
+    subscription_tier: SubscriptionTier.PRO,
+  },
+  {
+    model_id: "llama-3.2-instruct-90b",
+    model_name: "Llama 3.2 Instruct 90B",
+    model_family: ModelFamily.META,
+    subscription_tier: SubscriptionTier.PRO,
+  },
+  {
+    model_id: "llama-3.2-instruct-11b",
+    model_name: "Llama 3.2 Instruct 11B",
+    model_family: ModelFamily.META,
+    subscription_tier: SubscriptionTier.FREE,
+  },
+  {
+    model_id: "llama-3.2-instruct-3b",
+    model_name: "Llama 3.2 Instruct 3B",
+    model_family: ModelFamily.META,
+    subscription_tier: SubscriptionTier.FREE,
+  },
+  {
+    model_id: "llama-3.2-instruct-1B",
+    model_name: "Llama 3.2 Instruct 1B",
+    model_family: ModelFamily.META,
+    subscription_tier: SubscriptionTier.FREE,
+  },
+  {
+    model_id: "llama-3.1-instruct-405b",
+    model_name: "Llama 3.1 Instruct 405B",
+    model_family: ModelFamily.META,
+    subscription_tier: SubscriptionTier.FREE,
+  },
+  {
+    model_id: "llama-3.1-instruct-70b",
+    model_name: "Llama 3.1 Instruct 70B",
+    model_family: ModelFamily.META,
+    subscription_tier: SubscriptionTier.FREE,
+  },
+  {
+    model_id: "llama-3.1-instruct-8B",
+    model_name: "Llama 3.1 Instruct 8B",
+    model_family: ModelFamily.META,
+    subscription_tier: SubscriptionTier.FREE,
+  },
+
+  // anthropic
+  {
+    model_id: "claude-opus-4.1",
+    model_name: "Claude Opus 4.1",
+    model_family: ModelFamily.ANTHROPIC,
+    subscription_tier: SubscriptionTier.ULTRA,
+  },
+  {
+    model_id: "claude-opus-4",
+    model_name: "Claude Opus 4",
+    model_family: ModelFamily.ANTHROPIC,
+    subscription_tier: SubscriptionTier.ULTRA,
+  },
+  {
+    model_id: "claude-sonnet-4",
+    model_name: "Claude Sonnet 4",
+    model_family: ModelFamily.ANTHROPIC,
+    subscription_tier: SubscriptionTier.PRO,
+  },
+  {
+    model_id: "claude-sonnet-3.7",
+    model_name: "Claude Sonnet 3.7",
+    model_family: ModelFamily.ANTHROPIC,
+    subscription_tier: SubscriptionTier.PRO,
+  },
+  {
+    model_id: "claude-sonnet-3.5",
+    model_name: "Claude Sonnet 3.5",
+    model_family: ModelFamily.ANTHROPIC,
+    subscription_tier: SubscriptionTier.PRO,
+  },
+  {
+    model_id: "claude-haiku-3.5",
+    model_name: "Claude Haiku 3.5",
+    model_family: ModelFamily.ANTHROPIC,
+    subscription_tier: SubscriptionTier.FREE,
+  },
+  {
+    model_id: "claude-opus-3",
+    model_name: "Claude Opus 3",
+    model_family: ModelFamily.ANTHROPIC,
+    subscription_tier: SubscriptionTier.PRO,
+  },
+  {
+    model_id: "claude-sonnet-3",
+    model_name: "Claude Sonnet 3",
+    model_family: ModelFamily.ANTHROPIC,
+    subscription_tier: SubscriptionTier.PRO,
+  },
+  {
+    model_id: "claude-haiku-3",
+    model_name: "Claude Haiku 3",
+    model_family: ModelFamily.ANTHROPIC,
+    subscription_tier: SubscriptionTier.FREE,
+  },
+
+  // openai
+  {
+    model_id: "gpt-oss-120b",
+    model_name: "GPT OSS 120B",
+    model_family: ModelFamily.OPENAI,
+    subscription_tier: SubscriptionTier.FREE,
+  },
+  {
+    model_id: "gpt-oss-20b",
+    model_name: "GPT OSS 20B",
+    model_family: ModelFamily.OPENAI,
+    subscription_tier: SubscriptionTier.FREE,
+  },
+
+  // deepseek
+  {
+    model_id: "deepseek-r1",
+    model_name: "Deepseek R1",
+    model_family: ModelFamily.DEEPSEEK,
+    subscription_tier: SubscriptionTier.PRO,
+  },
+  {
+    model_id: "deepseek-v3.1",
+    model_name: "Deepseek V3.1",
+    model_family: ModelFamily.DEEPSEEK,
+    subscription_tier: SubscriptionTier.FREE,
+  },
+
+  // qwen
+  {
+    model_id: "qwen3-coder-480b-a35b",
+    model_name: "Qwen3 Coder 480B",
+    model_family: ModelFamily.QWEN,
+    subscription_tier: SubscriptionTier.FREE,
+  },
+  {
+    model_id: "qwen3-235b-a22b-2507",
+    model_name: "Qwen3 235B A22B",
+    model_family: ModelFamily.QWEN,
+    subscription_tier: SubscriptionTier.FREE,
+  },
+  {
+    model_id: "qwen3-coder-30b-a3b",
+    model_name: "Qwen3 Coder 30B",
+    model_family: ModelFamily.QWEN,
+    subscription_tier: SubscriptionTier.FREE,
+  },
+  {
+    model_id: "qwen3-32b",
+    model_name: "Qwen3 32B",
+    model_family: ModelFamily.QWEN,
+    subscription_tier: SubscriptionTier.FREE,
+  },
+];

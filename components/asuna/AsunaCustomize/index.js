@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState } from "react";
 
 import {
+  Badge,
   Box,
   CloseButton,
   ColorSwatch,
@@ -10,6 +11,8 @@ import {
   Dialog,
   Flex,
   Image,
+  Input,
+  InputGroup,
   Text,
 } from "@chakra-ui/react";
 import { toaster, Toaster } from "@/components/chakra/toaster";
@@ -21,12 +24,16 @@ import {
   AsunaIcon,
 } from "@/components/asuna";
 
-import { useColorModeSwitch } from "@/common/utils";
+import { getModel, useColorModeSwitch } from "@/common/utils";
 import {
   Avatars,
   BackgroundColors,
   ColorMode,
   Gender,
+  ModelFamily,
+  ModelFamilyName,
+  Models,
+  SubscriptionTier,
 } from "@/common/constants";
 
 const CustomizePage = {
@@ -44,19 +51,6 @@ export default function AsunaCustomize({
   const colorModeSwitch = useColorModeSwitch();
 
   const [page, setPage] = useState(CustomizePage.AVATAR);
-
-  function handleUpdate(key, value, message) {
-    onUpdateAppSettings({
-      [key]: value,
-    });
-
-    if (message) {
-      toaster.create({
-        description: message,
-        type: "info",
-      });
-    }
-  }
 
   return (
     <>
@@ -141,37 +135,34 @@ function AsunaCustomizePage({
   settings,
   onUpdateAppSettings = () => {},
 }) {
+  function handleUpdate(value, message) {
+    onUpdateAppSettings(value);
+    if (message) {
+      toaster.create({
+        description: message,
+        type: "info",
+      });
+    }
+  }
+
   switch (page) {
     case CustomizePage.AVATAR:
       return (
-        <AsunaCustomizePageAvatar
-          settings={settings}
-          onUpdate={(value, message) => {
-            onUpdateAppSettings(value);
-            toaster.create({
-              description: message,
-              type: "info",
-            });
-          }}
-        />
+        <AsunaCustomizePageAvatar settings={settings} onUpdate={handleUpdate} />
       );
     case CustomizePage.BACKGROUND:
       return (
         <AsunaCustomizePageBackground
           settings={settings}
-          onUpdate={(value, message) => {
-            onUpdateAppSettings(value);
-            toaster.create({
-              description: message,
-              type: "info",
-            });
-          }}
+          onUpdate={handleUpdate}
         />
       );
     case CustomizePage.LANGUAGE:
       return null;
     case CustomizePage.MODEL:
-      return null;
+      return (
+        <AsunaCustomizePageModel settings={settings} onUpdate={handleUpdate} />
+      );
   }
 }
 
@@ -406,4 +397,183 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
       </Flex>
     </>
   );
+}
+
+function AsunaCustomizePageModel({ settings, onUpdate = () => {} }) {
+  const colorModeSwitch = useColorModeSwitch();
+
+  const [modelID, setModelID] = useState(settings.model_id);
+  const [query, setQuery] = useState("");
+
+  const model = getModel(modelID);
+
+  return (
+    <>
+      <Flex flexDirection="column" gap="1rem">
+        <Flex flexDirection="column" gap="0.5rem">
+          <Text textStyle="sm" fontWeight="bold">
+            Selected model
+          </Text>
+          <Flex
+            flexDirection="row"
+            gap="1rem"
+            padding="1rem"
+            backgroundColor={colorModeSwitch("gray.950", "gray.50")}
+            borderRadius="sm"
+            maxWidth="400px">
+            <Image
+              src={getModelIconURL(model.model_family)}
+              width="36px"
+              height="36px"
+            />
+            <Flex flexDirection="column" gap="0.25rem">
+              <Text textStyle="sm" fontWeight="bold">
+                {model.model_name}
+              </Text>
+              <Text textStyle="xs">{ModelFamilyName[model.model_family]}</Text>
+            </Flex>
+            <Flex marginLeft="auto" alignSelf="center">
+              {getModelSubscriptionTierBadge(model.subscription_tier)}
+            </Flex>
+          </Flex>
+        </Flex>
+
+        <Flex flexDirection="column" gap="0.5rem">
+          <InputGroup
+            flex="1"
+            startElement={<AsunaIcon.Search />}
+            startElementProps={{
+              paddingLeft: "0.75rem",
+            }}>
+            <Input
+              size="sm"
+              padding="0.75rem"
+              placeholder="Search for models..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value.toLowerCase())}
+            />
+          </InputGroup>
+          <Flex
+            flexDirection="row"
+            gap="0.5rem"
+            flexWrap="wrap"
+            height="300px"
+            overflowY="scroll"
+            marginTop="1rem">
+            {Models.filter(
+              (model) =>
+                model.model_id.includes(query) ||
+                model.model_name.toLowerCase().includes(query)
+            ).map((model) => (
+              <Flex
+                key={model.model_id}
+                position="relative"
+                flexDirection="column"
+                gap="0.25rem"
+                padding="1rem"
+                width="200px"
+                height="145px"
+                alignItems="center"
+                backgroundColor={colorModeSwitch("gray.950", "gray.50")}
+                borderRadius="sm"
+                cursor="pointer"
+                opacity={modelID === model.model_id ? "1" : "0.8"}
+                _hover={{
+                  opacity: "1",
+                }}
+                onClick={() => {
+                  setModelID(model.model_id);
+                }}>
+                <Box position="absolute" top="1rem" right="1rem">
+                  {modelID === model.model_id ? <AsunaIcon.Selected /> : null}
+                </Box>
+                <Image
+                  src={getModelIconURL(model.model_family)}
+                  width="36px"
+                  height="36px"
+                />
+                <Text textStyle="sm" fontWeight="bold" textAlign="center">
+                  {model.model_name}
+                </Text>
+                <Text textStyle="xs">
+                  {ModelFamilyName[model.model_family]}
+                </Text>
+                <Flex marginTop="0.25rem">
+                  {getModelSubscriptionTierBadge(model.subscription_tier)}
+                </Flex>
+              </Flex>
+            ))}
+          </Flex>
+        </Flex>
+      </Flex>
+
+      <Flex flexDirection="row" marginTop="1rem">
+        <AsunaButton
+          variant="solid"
+          text="Save changes"
+          size="sm"
+          icon={<AsunaIcon.Save />}
+          disabled={modelID === settings.model_id}
+          onClick={() => {}}
+        />
+      </Flex>
+    </>
+  );
+}
+
+export function getModelIconURL(modelFamily) {
+  const colorModeSwitch = useColorModeSwitch();
+
+  switch (modelFamily) {
+    case ModelFamily.ANTHROPIC:
+      return colorModeSwitch(
+        "/img/anthropic_dark.png",
+        "/img/anthropic_light.png"
+      );
+    case ModelFamily.DEEPSEEK:
+      return "/img/deepseek.png";
+    case ModelFamily.GEMINI:
+      return "/img/gemini.png";
+    case ModelFamily.META:
+      return "/img/meta.png";
+    case ModelFamily.OPENAI:
+      return colorModeSwitch("/img/openai_dark.png", "/img/openai_light.png");
+    case ModelFamily.QWEN:
+      return "/img/qwen.png";
+  }
+}
+
+export function getModelSubscriptionTierBadge(subscriptionTier) {
+  switch (subscriptionTier) {
+    case SubscriptionTier.FREE:
+      return (
+        <Badge
+          colorPalette="green"
+          padding="0.25rem 0.5rem"
+          borderRadius="xl"
+          justifyContent="center">
+          Free Tier
+        </Badge>
+      );
+    case SubscriptionTier.PRO:
+      return (
+        <Badge
+          colorPalette="purple"
+          padding="0.25rem 0.5rem"
+          borderRadius="xl"
+          justifyContent="center">
+          Pro Tier
+        </Badge>
+      );
+    case SubscriptionTier.ULTRA:
+      return (
+        <Badge
+          colorPalette="yellow"
+          padding="0.25rem 0.5rem"
+          borderRadius="xl"
+          justifyContent="center">
+          Ultra Tier
+        </Badge>
+      );
+  }
 }

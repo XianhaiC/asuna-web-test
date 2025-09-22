@@ -16,6 +16,7 @@ export default function Home() {
     avatar_id: "default_female",
     background_color_id: "default",
     background_file: null,
+    model_id: "llama-4-maverick-17b",
   });
 
   function handleUpdateAppSettings(appSettingsNew) {

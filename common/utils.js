@@ -1,5 +1,5 @@
 import { useColorMode } from "@/components/chakra/color-mode";
-import { BackgroundColors } from "./constants";
+import { BackgroundColors, Models } from "@/common/constants";
 
 export function useColorModeSwitch() {
   const { colorMode } = useColorMode();
@@ -33,4 +33,8 @@ export function arrayChunk(array, every) {
 
 export function getBackgroundColor(backgroundColorID) {
   return BackgroundColors.find((item) => item.id === backgroundColorID).value;
+}
+
+export function getModel(modelID) {
+  return Models.find((item) => item.model_id === modelID);
 }
