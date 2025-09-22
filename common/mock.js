@@ -1,11 +1,5 @@
 import { v4 as uuidv4 } from "uuid";
 
-export const MOCK_ACCOUNT = {
-  fullName: "Eric Liu",
-  email: "eric@asuna.ai",
-  profilePicUrl: "/mock/avatar.jpg",
-};
-
 export const MOCK_CHAT_HISTORY = [
   "CSS margin bug",
   "Dining rewards cards",

@@ -19,7 +19,13 @@ export default function Home() {
     model_id: "llama-4-maverick-17b",
   });
 
-  const [userSettings, setUserSettigs] = useState({});
+  const [userSettings, setUserSettigs] = useState({
+    email: "eric@asuna.ai",
+    display_name: "Eric Liu",
+    profile_pic_url: "/mock/avatar.jpg",
+    "notifications.updates": true,
+    "notifications.promotions": false,
+  });
 
   function handleUpdateAppSettings(appSettingsNew) {
     setAppSettings({
@@ -28,12 +34,21 @@ export default function Home() {
     });
   }
 
-  console.log(appSettings);
+  function handleUpdateUserSettings(userSettingsNew) {
+    setUserSettigs({
+      ...userSettings,
+      ...userSettingsNew,
+    });
+  }
+
+  console.log(userSettings);
 
   return (
     <LayoutMain
       appSettings={appSettings}
-      onUpdateAppSettings={handleUpdateAppSettings}>
+      userSettings={userSettings}
+      onUpdateAppSettings={handleUpdateAppSettings}
+      onUpdateUserSettings={handleUpdateUserSettings}>
       <AsunaVRMViewer
         avatarID={appSettings.avatar_id}
         onLoaded={() => setReady(true)}

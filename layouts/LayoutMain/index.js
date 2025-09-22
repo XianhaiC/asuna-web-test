@@ -8,13 +8,17 @@ import { useColorModeSwitch, getBackgroundColor } from "@/common/utils";
 export default function LayoutMain({
   children,
   appSettings,
+  userSettings,
   onUpdateAppSettings = () => {},
+  onUpdateUserSettings = () => {},
 }) {
   return (
     <Flex flexDirection="row" minHeight="100vh" minWidth="0">
       <LayoutMainNavigation
         appSettings={appSettings}
+        userSettings={userSettings}
         onUpdateAppSettings={onUpdateAppSettings}
+        onUpdateUserSettings={onUpdateUserSettings}
       />
       <LayoutMainContent appSettings={appSettings}>
         {children}

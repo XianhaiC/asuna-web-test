@@ -9,6 +9,7 @@ import {
   ColorSwatch,
   ColorSwatchMix,
   Dialog,
+  Editable,
   Flex,
   Image,
   Input,
@@ -60,8 +61,8 @@ const CustomizePageHeight = {
 
 export default function AsunaSettings({
   children,
-  appSettings,
-  onUpdateAppSettings = () => {},
+  userSettings,
+  onUpdateUserSettings = () => {},
 }) {
   const colorModeSwitch = useColorModeSwitch();
 
@@ -123,8 +124,8 @@ export default function AsunaSettings({
                   borderRadius="sm">
                   <AsunaSettingsPage
                     page={page}
-                    // settings={appSettings}
-                    // onUpdateAppSettings={onUpdateAppSettings}
+                    userSettings={userSettings}
+                    onUpdateUserSettings={onUpdateUserSettings}
                   />
                 </Flex>
               </Flex>
@@ -140,17 +141,44 @@ export default function AsunaSettings({
   );
 }
 
-function AsunaSettingsPage({ page }) {
+function AsunaSettingsPage({
+  page,
+  userSettings,
+  onUpdateUserSettings = () => {},
+}) {
+  function handleUpdate(value, message) {
+    onUpdateUserSettings(value);
+    if (message) {
+      toaster.create({
+        description: message,
+        type: "info",
+      });
+    }
+  }
+
   switch (page) {
     case SettingsPage.BASIC_INFO:
-      return <AsunaSettingsPageBasicInfo />;
+      return (
+        <AsunaSettingsPageBasicInfo
+          settings={userSettings}
+          onUpdate={handleUpdate}
+        />
+      );
     case SettingsPage.SUBSCRIPTION:
       return null;
   }
 }
 
-function AsunaSettingsPageBasicInfo() {
+function AsunaSettingsPageBasicInfo({ settings, onUpdate = () => {} }) {
   const colorModeSwitch = useColorModeSwitch();
+
+  const [displayName, setDisplayName] = useState(settings.display_name);
+  const [notificationsUpdates, setNotificationsUpdates] = useState(
+    settings["notifications.updates"]
+  );
+  const [notificationsPromotions, setNotificationsPromotions] = useState(
+    settings["notifications.promotions"]
+  );
 
   return (
     <Flex flexDirection="column" gap="2rem">
@@ -165,9 +193,9 @@ function AsunaSettingsPageBasicInfo() {
           padding="1rem"
           backgroundColor={colorModeSwitch("gray.800", "gray.100")}
           borderRadius="sm">
-          <AsunaAuthLogo variant={AuthProvider.EMAIL} />
+          <AsunaAuthLogo variant={AuthProvider.GOOGLE} />
           <Text textStyle="sm" fontWeight="medium">
-            eric@asuna.ai
+            {settings.email}
           </Text>
         </Flex>
       </Flex>
@@ -176,9 +204,23 @@ function AsunaSettingsPageBasicInfo() {
         <Text textStyle="sm" fontWeight="bold">
           Display name
         </Text>
-        <Text textStyle="sm" fontWeight="medium">
-          Eric Liu
-        </Text>
+        <Editable.Root
+          textAlign="start"
+          defaultValue={displayName}
+          size="sm"
+          backgroundColor="gray.800"
+          borderRadius="sm"
+          onChange={(e) => setDisplayName(e.target.value)}>
+          <Editable.Preview
+            padding="0.75rem"
+            width="100%"
+            height="45px"
+            _hover={{
+              backgroundColor: "transparent",
+            }}
+          />
+          <Editable.Input padding="0.75rem" width="100%" height="45px" />
+        </Editable.Root>
       </Flex>
 
       <Flex flexDirection="column" gap="0.5rem">
@@ -186,13 +228,8 @@ function AsunaSettingsPageBasicInfo() {
           Notifications
         </Text>
         <Switch.Root
-          // checked={true}
-          // onCheckedChange={() =>
-          //   // setEmailPreferences({
-          //   //   ...emailPreferences,
-          //   //   news: !emailPreferences.news,
-          //   // })
-          // }
+          checked={notificationsUpdates}
+          onCheckedChange={() => setNotificationsUpdates(!notificationsUpdates)}
           size="sm">
           <Switch.HiddenInput />
           <Switch.Control>
@@ -205,13 +242,10 @@ function AsunaSettingsPageBasicInfo() {
           </Switch.Label>
         </Switch.Root>
         <Switch.Root
-          // checked={true}
-          // onCheckedChange={() =>
-          //   // setEmailPreferences({
-          //   //   ...emailPreferences,
-          //   //   news: !emailPreferences.news,
-          //   // })
-          // }
+          checked={notificationsPromotions}
+          onCheckedChange={() =>
+            setNotificationsPromotions(!notificationsPromotions)
+          }
           size="sm">
           <Switch.HiddenInput />
           <Switch.Control>
@@ -231,10 +265,23 @@ function AsunaSettingsPageBasicInfo() {
           text="Save changes"
           size="sm"
           icon={<AsunaIcon.Save />}
-          // disabled={avatarID === settings.avatar_id}
-          // onClick={() =>
-          //   onUpdate({ avatar_id: avatarID }, "Your avatar has been updated.")
-          // }
+          disabled={
+            (displayName.trim() === settings.display_name &&
+              notificationsUpdates === settings["notifications.updates"] &&
+              notificationsPromotions ===
+                settings["notifications.promotions"]) ||
+            !displayName.trim().length
+          }
+          onClick={() =>
+            onUpdate(
+              {
+                display_name: displayName,
+                "notifications.updates": notificationsUpdates,
+                "notifications.promotions": notificationsPromotions,
+              },
+              "Your information has been updated."
+            )
+          }
         />
       </Flex>
     </Flex>

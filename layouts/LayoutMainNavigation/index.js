@@ -20,11 +20,13 @@ import {
   AsunaSettings,
 } from "@/components/asuna";
 import { useColorModeSwitch } from "@/common/utils";
-import { MOCK_ACCOUNT, MOCK_CHAT_HISTORY } from "@/common/mock";
+import { MOCK_CHAT_HISTORY } from "@/common/mock";
 
 export default function LayoutMainNavigation({
   appSettings,
+  userSettings,
   onUpdateAppSettings = () => {},
+  onUpdateUserSettings = () => {},
 }) {
   const colorModeSwitch = useColorModeSwitch();
 
@@ -43,7 +45,9 @@ export default function LayoutMainNavigation({
         borderRightColor={colorModeSwitch("gray.800", "gray.200")}>
         <LayoutMainNavigationInner
           appSettings={appSettings}
+          userSettings={userSettings}
           onUpdateAppSettings={onUpdateAppSettings}
+          onUpdateUserSettings={onUpdateUserSettings}
         />
       </Box>
       <Box
@@ -54,7 +58,9 @@ export default function LayoutMainNavigation({
         zIndex="4">
         <LayoutMainNavigationMinimized
           appSettings={appSettings}
-          onUpdateAppSettings={onUpdateAppSettings}>
+          userSettings={userSettings}
+          onUpdateAppSettings={onUpdateAppSettings}
+          onUpdateUserSettings={onUpdateUserSettings}>
           <AsunaIconButton
             variant="ghost"
             icon={<AsunaIcon.Menu />}
@@ -67,9 +73,11 @@ export default function LayoutMainNavigation({
 }
 
 function LayoutMainNavigationInner({
-  minimized = false,
   appSettings,
+  userSettings,
   onUpdateAppSettings = () => {},
+  onUpdateUserSettings = () => {},
+  minimized = false,
 }) {
   const colorModeSwitch = useColorModeSwitch();
 
@@ -140,9 +148,15 @@ function LayoutMainNavigationInner({
         justifySelf="flex-end"
         marginTop="1rem">
         <AsunaSettings
-          appSettings={appSettings}
-          onUpdateAppSettings={onUpdateAppSettings}>
-          <LayoutMainNavigationAvatarButton account={MOCK_ACCOUNT} />
+          userSettings={userSettings}
+          onUpdateUserSettings={onUpdateUserSettings}>
+          <LayoutMainNavigationAvatarButton
+            account={{
+              email: userSettings.email,
+              displayName: userSettings.display_name,
+              profilePicURL: userSettings.profile_pic_url,
+            }}
+          />
         </AsunaSettings>
       </Flex>
     </>
@@ -189,10 +203,10 @@ function LayoutMainNavigationAvatarButton({ account, onClick = () => {} }) {
         backgroundColor: colorModeSwitch("gray.800", "gray.200"),
       }}
       onClick={onClick}>
-      <AsunaAvatar url={account.profilePicUrl} fallback={account.fullName} />
+      <AsunaAvatar url={account.profilePicURL} fallback={account.displayName} />
       <Flex flexDirection="column">
         <Text textStyle="sm" fontWeight="medium">
-          {account.fullName}
+          {account.displayName}
         </Text>
         <Text textStyle="xs" color={colorModeSwitch("gray.400", "gray.500")}>
           {account.email}
@@ -231,9 +245,11 @@ function LayoutMainNavigationChatHistoryItem({ text, onClick = () => {} }) {
 }
 
 function LayoutMainNavigationMinimized({
-  appSettings,
   children,
+  appSettings,
+  userSettings,
   onUpdateAppSettings = () => {},
+  onUpdateUserSettings = () => {},
 }) {
   const colorModeSwitch = useColorModeSwitch();
 
@@ -252,7 +268,9 @@ function LayoutMainNavigationMinimized({
               <LayoutMainNavigationInner
                 minimized
                 appSettings={appSettings}
+                userSettings={userSettings}
                 onUpdateAppSettings={onUpdateAppSettings}
+                onUpdateUserSettings={onUpdateUserSettings}
               />
             </Flex>
           </Drawer.Body>
