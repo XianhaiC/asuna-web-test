@@ -1,5 +1,6 @@
 import {
   LuArrowUp,
+  LuAudioLines,
   LuBox,
   LuBrain,
   LuCheck,
@@ -36,8 +37,8 @@ const AsunaIcon = {
   // customize
   Avatar: LuPersonStanding,
   Background: LuWallpaper,
-  Language: LuGlobe,
   Model: LuBrain,
+  Voice: LuAudioLines,
 
   Male: Mars,
   Female: Venus,

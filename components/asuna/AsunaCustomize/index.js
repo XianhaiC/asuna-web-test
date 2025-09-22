@@ -39,8 +39,15 @@ import {
 const CustomizePage = {
   AVATAR: "AVATAR",
   BACKGROUND: "BACKGROUND",
-  LANGUAGE: "LANGUAGE",
   MODEL: "MODEL",
+  VOICE: "VOICE",
+};
+
+// need this for smooth transitions
+const CustomizePageHeight = {
+  [CustomizePage.AVATAR]: "453px",
+  [CustomizePage.BACKGROUND]: "408px",
+  [CustomizePage.MODEL]: "576px",
 };
 
 export default function AsunaCustomize({
@@ -88,21 +95,20 @@ export default function AsunaCustomize({
                     onClick={() => setPage(CustomizePage.BACKGROUND)}
                   />
                   <AsunaButton
-                    variant={
-                      page === CustomizePage.LANGUAGE ? "solid" : "subtle"
-                    }
-                    text="Language & Voice"
-                    justifyContent="flex-start"
-                    icon={<AsunaIcon.Language />}
-                    onClick={() => setPage(CustomizePage.LANGUAGE)}
-                  />
-                  <AsunaButton
                     variant={page === CustomizePage.MODEL ? "solid" : "subtle"}
                     text="Model"
                     justifyContent="flex-start"
                     icon={<AsunaIcon.Model />}
                     onClick={() => setPage(CustomizePage.MODEL)}
                   />
+                  {/* TODO: voice */}
+                  {/* <AsunaButton
+                    variant={page === CustomizePage.VOICE ? "solid" : "subtle"}
+                    text="Voice"
+                    justifyContent="flex-start"
+                    icon={<AsunaIcon.Voice />}
+                    onClick={() => setPage(CustomizePage.VOICE)}
+                  /> */}
                 </Flex>
                 <Flex
                   flexDirection="column"
@@ -110,6 +116,8 @@ export default function AsunaCustomize({
                   gap="1rem"
                   backgroundColor={colorModeSwitch("gray.900", "gray.100")}
                   width="100%"
+                  height={CustomizePageHeight[page]}
+                  transition="height 0.25s ease"
                   borderRadius="sm">
                   <AsunaCustomizePage
                     page={page}
@@ -157,12 +165,12 @@ function AsunaCustomizePage({
           onUpdate={handleUpdate}
         />
       );
-    case CustomizePage.LANGUAGE:
-      return null;
     case CustomizePage.MODEL:
       return (
         <AsunaCustomizePageModel settings={settings} onUpdate={handleUpdate} />
       );
+    case CustomizePage.VOICE:
+      return null;
   }
 }
 
@@ -463,46 +471,52 @@ function AsunaCustomizePageModel({ settings, onUpdate = () => {} }) {
             {Models.filter(
               (model) =>
                 model.model_id.includes(query) ||
-                model.model_name.toLowerCase().includes(query)
-            ).map((model) => (
-              <Flex
-                key={model.model_id}
-                position="relative"
-                flexDirection="column"
-                gap="0.25rem"
-                padding="1rem"
-                width="200px"
-                height="145px"
-                alignItems="center"
-                backgroundColor={colorModeSwitch("gray.950", "gray.50")}
-                borderRadius="sm"
-                cursor="pointer"
-                opacity={modelID === model.model_id ? "1" : "0.8"}
-                _hover={{
-                  opacity: "1",
-                }}
-                onClick={() => {
-                  setModelID(model.model_id);
-                }}>
-                <Box position="absolute" top="1rem" right="1rem">
-                  {modelID === model.model_id ? <AsunaIcon.Selected /> : null}
-                </Box>
-                <Image
-                  src={getModelIconURL(model.model_family)}
-                  width="36px"
-                  height="36px"
-                />
-                <Text textStyle="sm" fontWeight="bold" textAlign="center">
-                  {model.model_name}
-                </Text>
-                <Text textStyle="xs">
-                  {ModelFamilyName[model.model_family]}
-                </Text>
-                <Flex marginTop="0.25rem">
-                  {getModelSubscriptionTierBadge(model.subscription_tier)}
+                model.model_name.toLowerCase().includes(query) ||
+                model.tags.includes(query)
+            )
+              .filter(
+                // TODO: include ultra later on
+                (model) => model.subscription_tier !== SubscriptionTier.ULTRA
+              )
+              .map((model) => (
+                <Flex
+                  key={model.model_id}
+                  position="relative"
+                  flexDirection="column"
+                  gap="0.25rem"
+                  padding="1rem"
+                  width="210px"
+                  height="145px"
+                  alignItems="center"
+                  backgroundColor={colorModeSwitch("gray.950", "gray.50")}
+                  borderRadius="sm"
+                  cursor="pointer"
+                  opacity={modelID === model.model_id ? "1" : "0.8"}
+                  _hover={{
+                    opacity: "1",
+                  }}
+                  onClick={() => {
+                    setModelID(model.model_id);
+                  }}>
+                  <Box position="absolute" top="1rem" right="1rem">
+                    {modelID === model.model_id ? <AsunaIcon.Selected /> : null}
+                  </Box>
+                  <Image
+                    src={getModelIconURL(model.model_family)}
+                    width="36px"
+                    height="36px"
+                  />
+                  <Text textStyle="sm" fontWeight="bold" textAlign="center">
+                    {model.model_name}
+                  </Text>
+                  <Text textStyle="xs">
+                    {ModelFamilyName[model.model_family]}
+                  </Text>
+                  <Flex marginTop="0.25rem">
+                    {getModelSubscriptionTierBadge(model.subscription_tier)}
+                  </Flex>
                 </Flex>
-              </Flex>
-            ))}
+              ))}
           </Flex>
         </Flex>
       </Flex>
@@ -514,7 +528,14 @@ function AsunaCustomizePageModel({ settings, onUpdate = () => {} }) {
           size="sm"
           icon={<AsunaIcon.Save />}
           disabled={modelID === settings.model_id}
-          onClick={() => {}}
+          onClick={() => {
+            onUpdate(
+              {
+                model_id: modelID,
+              },
+              "Your model has been updated."
+            );
+          }}
         />
       </Flex>
     </>
