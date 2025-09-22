@@ -17,6 +17,7 @@ import {
   AsunaIcon,
   AsunaIconButton,
   AsunaLogo,
+  AsunaSettings,
 } from "@/components/asuna";
 import { useColorModeSwitch } from "@/common/utils";
 import { MOCK_ACCOUNT, MOCK_CHAT_HISTORY } from "@/common/mock";
@@ -138,7 +139,11 @@ function LayoutMainNavigationInner({
         gap="0.5rem"
         justifySelf="flex-end"
         marginTop="1rem">
-        <LayoutMainNavigationAvatarButton account={MOCK_ACCOUNT} />
+        <AsunaSettings
+          appSettings={appSettings}
+          onUpdateAppSettings={onUpdateAppSettings}>
+          <LayoutMainNavigationAvatarButton account={MOCK_ACCOUNT} />
+        </AsunaSettings>
       </Flex>
     </>
   );

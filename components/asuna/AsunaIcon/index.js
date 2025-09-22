@@ -4,7 +4,8 @@ import {
   LuBox,
   LuBrain,
   LuCheck,
-  LuGlobe,
+  LuCircleUserRound,
+  LuCreditCard,
   LuPanelLeft,
   LuPersonStanding,
   LuMenu,
@@ -34,14 +35,18 @@ const AsunaIcon = {
   Selected: LuCheck,
   SendMessage: LuArrowUp,
 
+  Male: Mars,
+  Female: Venus,
+
   // customize
   Avatar: LuPersonStanding,
   Background: LuWallpaper,
   Model: LuBrain,
   Voice: LuAudioLines,
 
-  Male: Mars,
-  Female: Venus,
+  // settings
+  BasicInfo: LuCircleUserRound,
+  Subscription: LuCreditCard,
 };
 
 export default AsunaIcon;
