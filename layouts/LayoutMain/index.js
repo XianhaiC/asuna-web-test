@@ -31,7 +31,7 @@ function LayoutMainContent({ children, appSettings }) {
       flexDirection="column"
       flex="1"
       minWidth="0"
-      height="100svh"
+      height="100dvh"
       {...background}>
       {children}
     </Flex>
