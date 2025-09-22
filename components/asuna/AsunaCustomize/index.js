@@ -297,10 +297,10 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
           </Flex>
         </Flex>
 
-        {/* light themes */}
+        {/* solid colors */}
         <Flex flexDirection="column" gap="0.25rem">
           <Text textStyle="sm" fontWeight="bold">
-            Light themes
+            Solid colors
           </Text>
           <Flex flexDirection="row" gap="0.25rem">
             {BackgroundColors.filter(
@@ -333,13 +333,6 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
               </Flex>
             ))}
           </Flex>
-        </Flex>
-
-        {/* dark themes */}
-        <Flex flexDirection="column" gap="0.25rem">
-          <Text textStyle="sm" fontWeight="bold">
-            Dark themes
-          </Text>
           <Flex flexDirection="row" gap="0.25rem">
             {BackgroundColors.filter(
               (item) => item.colorMode === ColorMode.DARK
