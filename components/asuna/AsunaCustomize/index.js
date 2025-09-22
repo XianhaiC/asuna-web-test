@@ -45,8 +45,8 @@ const CustomizePage = {
 
 // need this for smooth transitions
 const CustomizePageHeight = {
-  [CustomizePage.AVATAR]: "453px",
-  [CustomizePage.BACKGROUND]: "408px",
+  [CustomizePage.AVATAR]: { base: "471px", sm: "471px", md: "453px" },
+  [CustomizePage.BACKGROUND]: { base: "452px", sm: "452px", md: "408px" },
   [CustomizePage.MODEL]: "576px",
 };
 
@@ -76,8 +76,15 @@ export default function AsunaCustomize({
               </Flex>
             </Dialog.Header>
             <Dialog.Body>
-              <Flex flexDirection="row" padding="1rem" gap="0.5rem">
-                <Flex flexDirection="column" gap="0.5rem" width="200px">
+              <Flex
+                flexDirection={{ base: "column", sm: "column", md: "row" }}
+                padding="1rem"
+                gap="0.5rem">
+                <Flex
+                  flexDirection={{ base: "row", sm: "row", md: "column" }}
+                  gap="0.5rem"
+                  width={{ base: "100%", sm: "100%", md: "200px" }}
+                  overflowX="scroll">
                   <AsunaButton
                     variant={page === CustomizePage.AVATAR ? "solid" : "subtle"}
                     text="Avatar"
@@ -232,7 +239,7 @@ function AsunaCustomizePageAvatar({ settings, onUpdate = () => {} }) {
         ))}
       </Flex>
 
-      <Flex flexDirection="row" marginTop="1rem">
+      <Flex flexDirection="row" marginTop="auto">
         <AsunaButton
           variant="solid"
           text="Save changes"
@@ -301,67 +308,101 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
           <Text textStyle="sm" fontWeight="bold">
             Solid colors
           </Text>
-          <Flex flexDirection="row" gap="0.25rem">
-            {BackgroundColors.filter(
-              (item) => item.colorMode === ColorMode.LIGHT
-            ).map((item) => (
-              <Flex
-                key={item.id}
-                flexDirection="column"
-                gap="0.5rem"
-                alignItems="center"
-                padding="0.5rem"
-                borderRadius="sm"
-                cursor="pointer"
-                backgroundColor={
-                  backgroundColorID === item.id
-                    ? colorModeSwitch("gray.950", "gray.50")
-                    : "transparent"
-                }
-                _hover={{
-                  backgroundColor: colorModeSwitch("gray.950", "gray.50"),
-                }}
-                onClick={() => {
-                  if (backgroundColorID === item.id) return;
-                  setBackgroundColorID(item.id);
-                  setBackgroundFile(null);
-                }}>
-                <Flex flexDirection="row" gap="0.125rem">
-                  <ColorSwatch size="lg" value={item.value} />
+          <Flex
+            flexDirection={{
+              base: "row",
+              sm: "row",
+              md: "column",
+            }}>
+            <Box
+              display={{
+                base: "grid",
+                sm: "grid",
+                md: "flex",
+              }}
+              gridTemplateColumns={{
+                base: "repeat(3, 40px)",
+                sm: "repeat(3, 40px)",
+                md: null,
+              }}
+              flexDirection="row"
+              gap="0.25rem"
+              flexWrap="wrap">
+              {BackgroundColors.filter(
+                (item) => item.colorMode === ColorMode.LIGHT
+              ).map((item) => (
+                <Flex
+                  key={item.id}
+                  flexDirection="column"
+                  gap="0.5rem"
+                  alignItems="center"
+                  padding="0.5rem"
+                  borderRadius="sm"
+                  cursor="pointer"
+                  width="40px"
+                  backgroundColor={
+                    backgroundColorID === item.id
+                      ? colorModeSwitch("gray.950", "gray.50")
+                      : "transparent"
+                  }
+                  _hover={{
+                    backgroundColor: colorModeSwitch("gray.950", "gray.50"),
+                  }}
+                  onClick={() => {
+                    if (backgroundColorID === item.id) return;
+                    setBackgroundColorID(item.id);
+                    setBackgroundFile(null);
+                  }}>
+                  <Flex flexDirection="row" gap="0.125rem">
+                    <ColorSwatch size="lg" value={item.value} />
+                  </Flex>
                 </Flex>
-              </Flex>
-            ))}
-          </Flex>
-          <Flex flexDirection="row" gap="0.25rem">
-            {BackgroundColors.filter(
-              (item) => item.colorMode === ColorMode.DARK
-            ).map((item) => (
-              <Flex
-                key={item.id}
-                flexDirection="column"
-                gap="0.5rem"
-                alignItems="center"
-                padding="0.5rem"
-                borderRadius="sm"
-                cursor="pointer"
-                backgroundColor={
-                  backgroundColorID === item.id
-                    ? colorModeSwitch("gray.950", "gray.50")
-                    : "transparent"
-                }
-                _hover={{
-                  backgroundColor: colorModeSwitch("gray.950", "gray.50"),
-                }}
-                onClick={() => {
-                  if (backgroundColorID === item.id) return;
-                  setBackgroundColorID(item.id);
-                  setBackgroundFile(null);
-                }}>
-                <Flex flexDirection="row" gap="0.125rem">
-                  <ColorSwatch size="lg" value={item.value} />
+              ))}
+            </Box>
+            <Box
+              display={{
+                base: "grid",
+                sm: "grid",
+                md: "flex",
+              }}
+              gridTemplateColumns={{
+                base: "repeat(3, 40px)",
+                sm: "repeat(3, 40px)",
+                md: null,
+              }}
+              flexDirection="row"
+              gap="0.25rem"
+              flexWrap="wrap">
+              {BackgroundColors.filter(
+                (item) => item.colorMode === ColorMode.DARK
+              ).map((item) => (
+                <Flex
+                  key={item.id}
+                  flexDirection="column"
+                  gap="0.5rem"
+                  alignItems="center"
+                  padding="0.5rem"
+                  borderRadius="sm"
+                  cursor="pointer"
+                  backgroundColor={
+                    backgroundColorID === item.id
+                      ? colorModeSwitch("gray.950", "gray.50")
+                      : "transparent"
+                  }
+                  _hover={{
+                    backgroundColor: colorModeSwitch("gray.950", "gray.50"),
+                  }}
+                  onClick={() => {
+                    if (backgroundColorID === item.id) return;
+                    setBackgroundColorID(item.id);
+                    setBackgroundFile(null);
+                  }}>
+                  <Flex flexDirection="row" gap="0.125rem">
+                    <ColorSwatch size="lg" value={item.value} />
+                  </Flex>
                 </Flex>
-              </Flex>
-            ))}
+              ))}
+            </Box>
           </Flex>
         </Flex>
 
@@ -382,7 +423,7 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
         </Flex>
       </Flex>
 
-      <Flex flexDirection="row" marginTop="1rem">
+      <Flex flexDirection="row" marginTop="auto">
         <AsunaButton
           variant="solid"
           text="Save changes"
@@ -485,7 +526,7 @@ function AsunaCustomizePageModel({ settings, onUpdate = () => {} }) {
                   flexDirection="column"
                   gap="0.25rem"
                   padding="1rem"
-                  width="210px"
+                  width={{ base: "100%", sm: "100%", md: "210px" }}
                   height="145px"
                   alignItems="center"
                   backgroundColor={colorModeSwitch("gray.950", "gray.50")}
@@ -521,7 +562,7 @@ function AsunaCustomizePageModel({ settings, onUpdate = () => {} }) {
         </Flex>
       </Flex>
 
-      <Flex flexDirection="row" marginTop="1rem">
+      <Flex flexDirection="row" marginTop="auto">
         <AsunaButton
           variant="solid"
           text="Save changes"
