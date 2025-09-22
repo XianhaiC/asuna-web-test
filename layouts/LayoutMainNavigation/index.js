@@ -1,7 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Box, Flex, Separator, Text } from "@chakra-ui/react";
+import {
+  Box,
+  CloseButton,
+  Drawer,
+  Flex,
+  Separator,
+  Text,
+} from "@chakra-ui/react";
 
 import {
   AsunaAvatar,
@@ -20,8 +27,6 @@ export default function LayoutMainNavigation({
 }) {
   const colorModeSwitch = useColorModeSwitch();
 
-  const [chatHistory, setChatHistory] = useState(MOCK_CHAT_HISTORY);
-
   return (
     <>
       <Box
@@ -35,83 +40,106 @@ export default function LayoutMainNavigation({
         borderRightWidth="1px"
         borderRightStyle="solid"
         borderRightColor={colorModeSwitch("gray.800", "gray.200")}>
-        {/* header */}
-        <Flex
-          flexDirection="row"
-          gap="1rem"
-          alignItems="center"
-          justifyContent="space-between"
-          marginBottom="1rem">
-          <AsunaLogo size="1.5rem" />
-          <AsunaColorModeButton />
-        </Flex>
-
-        {/* toolbar */}
-        <Flex flexDirection="column" gap="0.25rem" marginBottom="2rem">
-          <LayoutMainNavigationButton
-            icon={<AsunaIcon.NewChat />}
-            text="New chat"
-          />
-          <AsunaCustomize
-            appSettings={appSettings}
-            onUpdateAppSettings={onUpdateAppSettings}>
-            <LayoutMainNavigationButton
-              icon={<AsunaIcon.Customize />}
-              text="Customize"
-            />
-          </AsunaCustomize>
-        </Flex>
-
-        {/* chat history */}
-        {Boolean(chatHistory && chatHistory.length) ? (
-          <Flex flexDirection="column" gap="0.5rem">
-            <Text
-              textStyle="sm"
-              color={colorModeSwitch("gray.400", "gray.500")}
-              paddingLeft="0.5rem">
-              Chat history
-            </Text>
-            <Flex
-              flexDirection="column"
-              gap="0.25rem"
-              height="calc(100vh - 240px - 3rem)"
-              overflowY="scroll"
-              paddingBottom="1rem">
-              {chatHistory.map((item) => (
-                <LayoutMainNavigationChatHistoryItem
-                  key={item.id}
-                  text={item.text}
-                />
-              ))}
-            </Flex>
-          </Flex>
-        ) : (
-          <Flex flex="1" />
-        )}
-
-        <Separator />
-
-        {/* account */}
-        <Flex
-          flexDirection="row"
-          gap="0.5rem"
-          justifySelf="flex-end"
-          marginTop="1rem">
-          <LayoutMainNavigationAvatarButton account={MOCK_ACCOUNT} />
-        </Flex>
+        <LayoutMainNavigationInner
+          appSettings={appSettings}
+          onUpdateAppSettings={onUpdateAppSettings}
+        />
       </Box>
       <Box
         position="fixed"
         display={{ base: "flex", sm: "flex", md: "none" }}
         top="1rem"
         left="1rem"
-        zIndex="99">
-        <AsunaIconButton
-          variant="ghost"
-          icon={<AsunaIcon.Menu />}
-          _hover={{ backgroundColor: colorModeSwitch("gray.950", "gray.50") }}
-        />
+        zIndex="4">
+        <LayoutMainNavigationMinimized
+          appSettings={appSettings}
+          onUpdateAppSettings={onUpdateAppSettings}>
+          <AsunaIconButton
+            variant="ghost"
+            icon={<AsunaIcon.Menu />}
+            _hover={{ backgroundColor: colorModeSwitch("gray.950", "gray.50") }}
+          />
+        </LayoutMainNavigationMinimized>
       </Box>
+    </>
+  );
+}
+
+function LayoutMainNavigationInner({
+  minimized = false,
+  appSettings,
+  onUpdateAppSettings = () => {},
+}) {
+  const colorModeSwitch = useColorModeSwitch();
+
+  const [chatHistory, setChatHistory] = useState(MOCK_CHAT_HISTORY);
+
+  return (
+    <>
+      {/* header */}
+      <Flex
+        flexDirection="row"
+        alignItems="center"
+        justifyContent="space-between"
+        marginBottom="1rem"
+        marginRight={minimized ? "3rem" : "unset"}>
+        <AsunaLogo size="1.5rem" />
+        <AsunaColorModeButton />
+      </Flex>
+
+      {/* toolbar */}
+      <Flex flexDirection="column" gap="0.25rem" marginBottom="2rem">
+        <LayoutMainNavigationButton
+          icon={<AsunaIcon.NewChat />}
+          text="New chat"
+        />
+        <AsunaCustomize
+          appSettings={appSettings}
+          onUpdateAppSettings={onUpdateAppSettings}>
+          <LayoutMainNavigationButton
+            icon={<AsunaIcon.Customize />}
+            text="Customize"
+          />
+        </AsunaCustomize>
+      </Flex>
+
+      {/* chat history */}
+      {Boolean(chatHistory && chatHistory.length) ? (
+        <Flex flexDirection="column" gap="0.5rem">
+          <Text
+            textStyle="sm"
+            color={colorModeSwitch("gray.400", "gray.500")}
+            paddingLeft="0.5rem">
+            Chat history
+          </Text>
+          <Flex
+            flexDirection="column"
+            gap="0.25rem"
+            height="calc(100vh - 240px - 3rem)"
+            overflowY="scroll"
+            paddingBottom="1rem">
+            {chatHistory.map((item) => (
+              <LayoutMainNavigationChatHistoryItem
+                key={item.id}
+                text={item.text}
+              />
+            ))}
+          </Flex>
+        </Flex>
+      ) : (
+        <Flex flex="1" />
+      )}
+
+      <Separator />
+
+      {/* account */}
+      <Flex
+        flexDirection="row"
+        gap="0.5rem"
+        justifySelf="flex-end"
+        marginTop="1rem">
+        <LayoutMainNavigationAvatarButton account={MOCK_ACCOUNT} />
+      </Flex>
     </>
   );
 }
@@ -194,5 +222,49 @@ function LayoutMainNavigationChatHistoryItem({ text, onClick = () => {} }) {
         {text}
       </Text>
     </Flex>
+  );
+}
+
+function LayoutMainNavigationMinimized({
+  children,
+  appSettings,
+  onUpdateAppSettings = () => {},
+}) {
+  const colorModeSwitch = useColorModeSwitch();
+  return (
+    <Drawer.Root size="lg">
+      <Drawer.Trigger asChild>{children}</Drawer.Trigger>
+      <Drawer.Backdrop />
+      <Drawer.Positioner>
+        <Drawer.Content>
+          <Drawer.Body>
+            <Flex
+              flexDirection="column"
+              padding="1rem"
+              height="100vh"
+              backgroundColor={colorModeSwitch("gray.950", "gray.50")}>
+              <LayoutMainNavigationInner
+                minimized
+                appSettings={appSettings}
+                onUpdateAppSettings={onUpdateAppSettings}
+              />
+            </Flex>
+          </Drawer.Body>
+          <Drawer.CloseTrigger asChild>
+            <CloseButton
+              size="sm"
+              variant="outline"
+              marginRight="0.5rem"
+              marginTop="0.25rem"
+              backgroundColor={colorModeSwitch(
+                "rgba(0, 0, 0, 0.25)",
+                "rgba(255, 255, 255, 0.25)"
+              )}
+              backdropFilter="blur(10px)"
+            />
+          </Drawer.CloseTrigger>
+        </Drawer.Content>
+      </Drawer.Positioner>
+    </Drawer.Root>
   );
 }
