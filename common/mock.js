@@ -88,3 +88,78 @@ export const MOCK_CHAT_SESSION = [
     text: "Sure: 9–11 report writing, 11–12 emails, 12–1 lunch, 1–2 prep, 2–3 client call, 3–3:15 break, 3:15–5:30 light tasks, wrap up by 6.",
   },
 ];
+
+export const MOCK_BILLING = [
+  {
+    id: uuidv4(),
+    date: "August 1, 2025",
+    item: "Pro tier",
+    price: "$20.00",
+  },
+  {
+    id: uuidv4(),
+    date: "July 1, 2025",
+    item: "Pro tier",
+    price: "$20.00",
+  },
+  {
+    id: uuidv4(),
+    date: "June 1, 2025",
+    item: "Pro tier",
+    price: "$20.00",
+  },
+  {
+    id: uuidv4(),
+    date: "May 1, 2025",
+    item: "Free tier",
+    price: "$0.00",
+  },
+  {
+    id: uuidv4(),
+    date: "April 1, 2025",
+    item: "Free tier",
+    price: "$0.00",
+  },
+  {
+    id: uuidv4(),
+    date: "March 1, 2025",
+    item: "Free tier",
+    price: "$0.00",
+  },
+  {
+    id: uuidv4(),
+    date: "February 1, 2025",
+    item: "Free tier",
+    price: "$0.00",
+  },
+  {
+    id: uuidv4(),
+    date: "January 1, 2025",
+    item: "Free tier",
+    price: "$0.00",
+  },
+  {
+    id: uuidv4(),
+    date: "December 1, 2024",
+    item: "Free tier",
+    price: "$0.00",
+  },
+  {
+    id: uuidv4(),
+    date: "November 1, 2024",
+    item: "Free tier",
+    price: "$0.00",
+  },
+  {
+    id: uuidv4(),
+    date: "October 1, 2024",
+    item: "Free tier",
+    price: "$0.00",
+  },
+  {
+    id: uuidv4(),
+    date: "September 1, 2024",
+    item: "Free tier",
+    price: "$0.00",
+  },
+];

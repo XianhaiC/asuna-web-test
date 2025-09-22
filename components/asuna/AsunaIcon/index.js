@@ -4,6 +4,8 @@ import {
   LuBox,
   LuBrain,
   LuCheck,
+  LuChevronLeft,
+  LuChevronRight,
   LuCircleUserRound,
   LuCreditCard,
   LuMail,
@@ -23,6 +25,7 @@ import {
 import { Mars, Venus } from "lucide-react";
 
 const AsunaIcon = {
+  Back: LuChevronLeft,
   ChatHistory: LuMessageSquare,
   CloseSidebar: LuPanelLeft,
   Customize: LuBox,
@@ -31,6 +34,7 @@ const AsunaIcon = {
   FileUpload: LuUpload,
   LightMode: LuSun,
   Menu: LuMenu,
+  Next: LuChevronRight,
   NewChat: LuSquarePen,
   Save: LuSave,
   Search: LuSearch,

@@ -3,18 +3,12 @@
 import { useState } from "react";
 
 import {
-  Badge,
-  Box,
   CloseButton,
-  ColorSwatch,
-  ColorSwatchMix,
   Dialog,
   Editable,
   Flex,
-  Image,
-  Input,
-  InputGroup,
   Switch,
+  Table,
   Text,
   useBreakpointValue,
 } from "@chakra-ui/react";
@@ -23,29 +17,13 @@ import { toaster, Toaster } from "@/components/chakra/toaster";
 import {
   AsunaAuthLogo,
   AsunaButton,
-  AsunaFileUpload,
-  AsunaFileUploadPreview,
   AsunaIcon,
+  AsunaIconButton,
 } from "@/components/asuna";
 
-import { getModel, useColorModeSwitch } from "@/common/utils";
-import {
-  AuthProvider,
-  Avatars,
-  BackgroundColors,
-  ColorMode,
-  Gender,
-  ModelFamily,
-  ModelFamilyName,
-  Models,
-  SubscriptionTier,
-} from "@/common/constants";
-
-const CustomizePage = {
-  AVATAR: "AVATAR",
-  BACKGROUND: "BACKGROUND",
-  MODEL: "MODEL",
-};
+import { AuthProvider } from "@/common/constants";
+import { MOCK_BILLING } from "@/common/mock";
+import { useColorModeSwitch } from "@/common/utils";
 
 const SettingsPage = {
   BASIC_INFO: "BASIC_INFO",
@@ -53,10 +31,9 @@ const SettingsPage = {
 };
 
 // need this for smooth transitions
-const CustomizePageHeight = {
-  [CustomizePage.AVATAR]: { base: "auto", sm: "auto", md: "453px" },
-  [CustomizePage.BACKGROUND]: { base: "auto", sm: "auto", md: "428px" },
-  [CustomizePage.MODEL]: { base: "auto", sm: "auto", md: "576px" },
+const SettingsPageHeight = {
+  [SettingsPage.BASIC_INFO]: { base: "auto", sm: "auto", md: "393px" },
+  [SettingsPage.SUBSCRIPTION]: { base: "auto", sm: "auto", md: "561px" },
 };
 
 export default function AsunaSettings({
@@ -73,7 +50,11 @@ export default function AsunaSettings({
       <Dialog.Root
         placement="center"
         motionPreset="slide-in-bottom"
-        size="lg"
+        size={useBreakpointValue({
+          base: "full",
+          sm: "full",
+          md: "lg",
+        })}
         trapFocus={false}>
         <Dialog.Trigger asChild>{children}</Dialog.Trigger>
         <Dialog.Backdrop />
@@ -119,7 +100,7 @@ export default function AsunaSettings({
                   gap="1rem"
                   backgroundColor={colorModeSwitch("gray.900", "gray.100")}
                   width="100%"
-                  // height={CustomizePageHeight[page]}
+                  height={SettingsPageHeight[page]}
                   transition="height 0.25s ease"
                   borderRadius="sm">
                   <AsunaSettingsPage
@@ -165,7 +146,7 @@ function AsunaSettingsPage({
         />
       );
     case SettingsPage.SUBSCRIPTION:
-      return null;
+      return <AsunaSettingsPageSubscription />;
   }
 }
 
@@ -283,6 +264,96 @@ function AsunaSettingsPageBasicInfo({ settings, onUpdate = () => {} }) {
             )
           }
         />
+      </Flex>
+    </Flex>
+  );
+}
+
+function AsunaSettingsPageSubscription({ settings, onUpdate = () => {} }) {
+  const colorModeSwitch = useColorModeSwitch();
+
+  const billing = MOCK_BILLING;
+
+  // this is an index
+  const [billingCursor, setBillingCursor] = useState(0);
+
+  return (
+    <Flex flexDirection="column" gap="2rem">
+      <Flex
+        flexDirection="row"
+        padding="1rem"
+        backgroundColor={colorModeSwitch("gray.800", "gray.200")}
+        borderRadius="sm">
+        <Flex flexDirection="column" gap="0.5rem">
+          <Text textStyle="lg" fontWeight="bold">
+            Pro
+          </Text>
+          <Text textStyle="sm">
+            Your subscription renews on October 1, 2025.
+          </Text>
+          <Flex flexDirection="row" marginTop="0.5rem">
+            <AsunaButton variant="solid" text="Manage billing" />
+          </Flex>
+        </Flex>
+      </Flex>
+
+      <Flex flexDirection="column" gap="0.5rem">
+        <Flex
+          flexDirection="row"
+          justifyContent="space-between"
+          alignItems="center">
+          <Text textStyle="sm" fontWeight="bold">
+            Billing history
+          </Text>
+          <Flex flexDirection="row" gap="0.25rem">
+            <AsunaIconButton
+              variant="subtle"
+              size="xs"
+              icon={<AsunaIcon.Back />}
+              disabled={billingCursor - 5 < 0}
+              onClick={() => setBillingCursor(billingCursor - 5)}
+            />
+            <AsunaIconButton
+              variant="subtle"
+              size="xs"
+              icon={<AsunaIcon.Next />}
+              disabled={billingCursor + 5 >= billing.length}
+              onClick={() => setBillingCursor(billingCursor + 5)}
+            />
+          </Flex>
+        </Flex>
+        <Table.Root size="sm" variant="outline" borderRadius="sm">
+          <Table.Header>
+            <Table.Row
+              backgroundColor={colorModeSwitch("gray.800", "gray.200")}>
+              <Table.ColumnHeader padding="1rem" fontWeight="bold">
+                Date
+              </Table.ColumnHeader>
+              <Table.ColumnHeader padding="1rem" fontWeight="bold">
+                Item
+              </Table.ColumnHeader>
+              <Table.ColumnHeader
+                padding="1rem"
+                fontWeight="bold"
+                textAlign="end">
+                Price
+              </Table.ColumnHeader>
+            </Table.Row>
+          </Table.Header>
+          <Table.Body>
+            {billing.slice(billingCursor, billingCursor + 5).map((item) => (
+              <Table.Row key={item.id}>
+                <Table.Cell padding="1rem" width="225px">
+                  {item.date}
+                </Table.Cell>
+                <Table.Cell padding="1rem">{item.item}</Table.Cell>
+                <Table.Cell padding="1rem" textAlign="end">
+                  {item.price}
+                </Table.Cell>
+              </Table.Row>
+            ))}
+          </Table.Body>
+        </Table.Root>
       </Flex>
     </Flex>
   );
