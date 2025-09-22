@@ -191,7 +191,7 @@ function AsunaSettingsPageBasicInfo({ settings, onUpdate = () => {} }) {
           alignItems="center"
           gap="1rem"
           padding="1rem"
-          backgroundColor={colorModeSwitch("gray.800", "gray.100")}
+          backgroundColor={colorModeSwitch("gray.800", "gray.200")}
           borderRadius="sm">
           <AsunaAuthLogo variant={AuthProvider.GOOGLE} />
           <Text textStyle="sm" fontWeight="medium">
@@ -208,7 +208,7 @@ function AsunaSettingsPageBasicInfo({ settings, onUpdate = () => {} }) {
           textAlign="start"
           defaultValue={displayName}
           size="sm"
-          backgroundColor="gray.800"
+          backgroundColor={colorModeSwitch("gray.800", "gray.200")}
           borderRadius="sm"
           onChange={(e) => setDisplayName(e.target.value)}>
           <Editable.Preview
@@ -237,7 +237,7 @@ function AsunaSettingsPageBasicInfo({ settings, onUpdate = () => {} }) {
           </Switch.Control>
           <Switch.Label>
             <Text textStyle="sm" fontWeight="normal">
-              Email me news & updates about the Asuna platform.
+              Email me updates about the Asuna platform.
             </Text>
           </Switch.Label>
         </Switch.Root>
