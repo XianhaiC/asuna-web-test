@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect } from "react";
+
 import { Flex } from "@chakra-ui/react";
 
 import { LayoutMainNavigation } from "@/layouts";
@@ -11,6 +13,15 @@ export default function LayoutMain({
   appSettings,
   onUpdateAppSettings = () => {},
 }) {
+  useEffect(() => {
+    const handleScroll = () => {
+      window.scrollTo(0, 0); // always jump back to top
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <Flex flexDirection="row" minHeight="100vh" minWidth="0">
       <LayoutMainNavigation
