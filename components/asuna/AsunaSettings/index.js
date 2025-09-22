@@ -160,15 +160,25 @@ function AsunaSettingsPageBasicInfo() {
         </Text>
         <Flex
           flexDirection="row"
+          alignItems="center"
           gap="1rem"
           padding="1rem"
           backgroundColor={colorModeSwitch("gray.800", "gray.100")}
           borderRadius="sm">
-          <AsunaAuthLogo variant={AuthProvider.GOOGLE} />
+          <AsunaAuthLogo variant={AuthProvider.EMAIL} />
           <Text textStyle="sm" fontWeight="medium">
-            ericliu@example.com
+            eric@asuna.ai
           </Text>
         </Flex>
+      </Flex>
+
+      <Flex flexDirection="column" gap="0.5rem">
+        <Text textStyle="sm" fontWeight="bold">
+          Display name
+        </Text>
+        <Text textStyle="sm" fontWeight="medium">
+          Eric Liu
+        </Text>
       </Flex>
 
       <Flex flexDirection="column" gap="0.5rem">
@@ -213,6 +223,19 @@ function AsunaSettingsPageBasicInfo() {
             </Text>
           </Switch.Label>
         </Switch.Root>
+      </Flex>
+
+      <Flex flexDirection="row" marginTop="auto">
+        <AsunaButton
+          variant="solid"
+          text="Save changes"
+          size="sm"
+          icon={<AsunaIcon.Save />}
+          // disabled={avatarID === settings.avatar_id}
+          // onClick={() =>
+          //   onUpdate({ avatar_id: avatarID }, "Your avatar has been updated.")
+          // }
+        />
       </Flex>
     </Flex>
   );

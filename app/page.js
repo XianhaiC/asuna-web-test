@@ -19,6 +19,8 @@ export default function Home() {
     model_id: "llama-4-maverick-17b",
   });
 
+  const [userSettings, setUserSettigs] = useState({});
+
   function handleUpdateAppSettings(appSettingsNew) {
     setAppSettings({
       ...appSettings,

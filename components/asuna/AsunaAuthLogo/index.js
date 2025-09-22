@@ -4,6 +4,7 @@ import { Image } from "@chakra-ui/react";
 import { useColorMode } from "@/components/chakra/color-mode";
 
 import { AuthProvider } from "@/common/constants";
+import { AsunaIcon } from "@/components/asuna";
 
 export default function AsunaAuthLogo({ variant }) {
   const { colorMode } = useColorMode();
@@ -43,6 +44,6 @@ export default function AsunaAuthLogo({ variant }) {
         </svg>
       );
     default:
-      return null;
+      return <AsunaIcon.Email />;
   }
 }
