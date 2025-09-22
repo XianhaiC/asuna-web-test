@@ -226,13 +226,14 @@ function LayoutMainNavigationChatHistoryItem({ text, onClick = () => {} }) {
 }
 
 function LayoutMainNavigationMinimized({
-  children,
   appSettings,
+  children,
   onUpdateAppSettings = () => {},
 }) {
   const colorModeSwitch = useColorModeSwitch();
+
   return (
-    <Drawer.Root size="lg">
+    <Drawer.Root size="lg" placement="top">
       <Drawer.Trigger asChild>{children}</Drawer.Trigger>
       <Drawer.Backdrop />
       <Drawer.Positioner>

@@ -14,6 +14,7 @@ import {
   Input,
   InputGroup,
   Text,
+  useBreakpointValue,
 } from "@chakra-ui/react";
 import { toaster, Toaster } from "@/components/chakra/toaster";
 
@@ -44,9 +45,9 @@ const CustomizePage = {
 
 // need this for smooth transitions
 const CustomizePageHeight = {
-  [CustomizePage.AVATAR]: { base: "471px", sm: "471px", md: "453px" },
-  [CustomizePage.BACKGROUND]: "428px",
-  [CustomizePage.MODEL]: "576px",
+  [CustomizePage.AVATAR]: { base: "auto", sm: "auto", md: "453px" },
+  [CustomizePage.BACKGROUND]: { base: "auto", sm: "auto", md: "428px" },
+  [CustomizePage.MODEL]: { base: "auto", sm: "auto", md: "576px" },
 };
 
 export default function AsunaCustomize({
@@ -63,7 +64,11 @@ export default function AsunaCustomize({
       <Dialog.Root
         placement="center"
         motionPreset="slide-in-bottom"
-        size="xl"
+        size={useBreakpointValue({
+          base: "full",
+          sm: "full",
+          md: "xl",
+        })}
         trapFocus={false}>
         <Dialog.Trigger asChild>{children}</Dialog.Trigger>
         <Dialog.Backdrop />
