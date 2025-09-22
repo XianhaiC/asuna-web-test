@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 import {
   Box,
@@ -14,7 +14,12 @@ import {
 } from "@chakra-ui/react";
 import { toaster, Toaster } from "@/components/chakra/toaster";
 
-import { AsunaButton, AsunaIcon } from "@/components/asuna";
+import {
+  AsunaButton,
+  AsunaFileUpload,
+  AsunaFileUploadPreview,
+  AsunaIcon,
+} from "@/components/asuna";
 
 import { useColorModeSwitch } from "@/common/utils";
 import {
@@ -115,7 +120,7 @@ export default function AsunaCustomize({
                   <AsunaCustomizePage
                     page={page}
                     settings={appSettings}
-                    onUpdate={handleUpdate}
+                    onUpdateAppSettings={onUpdateAppSettings}
                   />
                 </Flex>
               </Flex>
@@ -131,24 +136,36 @@ export default function AsunaCustomize({
   );
 }
 
-function AsunaCustomizePage({ page, settings, onUpdate = () => {} }) {
+function AsunaCustomizePage({
+  page,
+  settings,
+  onUpdateAppSettings = () => {},
+}) {
   switch (page) {
     case CustomizePage.AVATAR:
       return (
         <AsunaCustomizePageAvatar
           settings={settings}
-          onUpdateAvatar={(value, message) =>
-            onUpdate("avatar_id", value, message)
-          }
+          onUpdate={(value, message) => {
+            onUpdateAppSettings(value);
+            toaster.create({
+              description: message,
+              type: "info",
+            });
+          }}
         />
       );
     case CustomizePage.BACKGROUND:
       return (
         <AsunaCustomizePageBackground
           settings={settings}
-          onUpdateBackgroundColor={(value, message) =>
-            onUpdate("background_color_id", value, message)
-          }
+          onUpdate={(value, message) => {
+            onUpdateAppSettings(value);
+            toaster.create({
+              description: message,
+              type: "info",
+            });
+          }}
         />
       );
     case CustomizePage.LANGUAGE:
@@ -158,7 +175,7 @@ function AsunaCustomizePage({ page, settings, onUpdate = () => {} }) {
   }
 }
 
-function AsunaCustomizePageAvatar({ settings, onUpdateAvatar = () => {} }) {
+function AsunaCustomizePageAvatar({ settings, onUpdate = () => {} }) {
   const colorModeSwitch = useColorModeSwitch();
 
   const [avatarID, setAvatarID] = useState(settings.avatar_id);
@@ -223,23 +240,23 @@ function AsunaCustomizePageAvatar({ settings, onUpdateAvatar = () => {} }) {
           size="sm"
           icon={<AsunaIcon.Save />}
           disabled={avatarID === settings.avatar_id}
-          onClick={() => {
-            onUpdateAvatar(avatarID, "Your avatar has been updated.");
-          }}
+          onClick={() =>
+            onUpdate({ avatar_id: avatarID }, "Your avatar has been updated.")
+          }
         />
       </Flex>
     </>
   );
 }
 
-function AsunaCustomizePageBackground({
-  settings,
-  onUpdateBackgroundColor = () => {},
-}) {
+function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
   const colorModeSwitch = useColorModeSwitch();
 
   const [backgroundColorID, setBackgroundColorID] = useState(
     settings.background_color_id
+  );
+  const [backgroundFile, setBackgroundFile] = useState(
+    settings.background_file
   );
 
   return (
@@ -270,6 +287,7 @@ function AsunaCustomizePageBackground({
                 onClick={() => {
                   if (backgroundColorID === "default") return;
                   setBackgroundColorID("default");
+                  setBackgroundFile(null);
                 }}>
                 <Flex flexDirection="row" gap="0.125rem">
                   <ColorSwatchMix size="lg" items={[]} />
@@ -289,7 +307,7 @@ function AsunaCustomizePageBackground({
               (item) => item.colorMode === ColorMode.LIGHT
             ).map((item) => (
               <Flex
-                id={item.id}
+                key={item.id}
                 flexDirection="column"
                 gap="0.5rem"
                 alignItems="center"
@@ -307,6 +325,7 @@ function AsunaCustomizePageBackground({
                 onClick={() => {
                   if (backgroundColorID === item.id) return;
                   setBackgroundColorID(item.id);
+                  setBackgroundFile(null);
                 }}>
                 <Flex flexDirection="row" gap="0.125rem">
                   <ColorSwatch size="lg" value={item.value} />
@@ -326,7 +345,7 @@ function AsunaCustomizePageBackground({
               (item) => item.colorMode === ColorMode.DARK
             ).map((item) => (
               <Flex
-                id={item.id}
+                key={item.id}
                 flexDirection="column"
                 gap="0.5rem"
                 alignItems="center"
@@ -344,12 +363,29 @@ function AsunaCustomizePageBackground({
                 onClick={() => {
                   if (backgroundColorID === item.id) return;
                   setBackgroundColorID(item.id);
+                  setBackgroundFile(null);
                 }}>
                 <Flex flexDirection="row" gap="0.125rem">
                   <ColorSwatch size="lg" value={item.value} />
                 </Flex>
               </Flex>
             ))}
+          </Flex>
+        </Flex>
+
+        {/* custom background */}
+        <Flex flexDirection="column" gap="0.25rem">
+          <Text textStyle="sm" fontWeight="bold">
+            Custom background
+          </Text>
+          <Flex flexDirection="row" gap="0.5rem" alignItems="center">
+            <AsunaFileUploadPreview file={backgroundFile} />
+            <AsunaFileUpload
+              onFileAccept={(file) => {
+                setBackgroundFile(file);
+                setBackgroundColorID(null);
+              }}
+            />
           </Flex>
         </Flex>
       </Flex>
@@ -360,10 +396,16 @@ function AsunaCustomizePageBackground({
           text="Save changes"
           size="sm"
           icon={<AsunaIcon.Save />}
-          disabled={backgroundColorID === settings.background_color_id}
+          disabled={
+            backgroundColorID === settings.background_color_id &&
+            !backgroundFile
+          }
           onClick={() => {
-            onUpdateBackgroundColor(
-              backgroundColorID,
+            onUpdate(
+              {
+                background_color_id: backgroundColorID,
+                background_file: backgroundFile,
+              },
               "Your background has been updated."
             );
           }}

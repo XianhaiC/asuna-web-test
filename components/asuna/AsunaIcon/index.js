@@ -13,6 +13,7 @@ import {
   LuSquarePen,
   LuSun,
   LuWallpaper,
+  LuUpload,
 } from "react-icons/lu";
 
 import { Mars, Venus } from "lucide-react";
@@ -22,6 +23,7 @@ const AsunaIcon = {
   CloseSidebar: LuPanelLeft,
   Customize: LuBox,
   DarkMode: LuMoon,
+  FileUpload: LuUpload,
   LightMode: LuSun,
   Menu: LuMenu,
   NewChat: LuSquarePen,

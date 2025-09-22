@@ -25,19 +25,39 @@ export default function LayoutMain({
 }
 
 function LayoutMainContent({ children, appSettings }) {
-  const colorModeSwitch = useColorModeSwitch();
+  const background = getBackground(appSettings);
   return (
     <Flex
       flexDirection="column"
       flex="1"
       minWidth="0"
       height="100dvh"
-      backgroundColor={
-        appSettings.background_color_id === "default"
-          ? colorModeSwitch("gray.900", "gray.100")
-          : getBackgroundColor(appSettings.background_color_id)
-      }>
+      {...background}>
       {children}
     </Flex>
   );
+}
+
+function getBackground(appSettings) {
+  const colorModeSwitch = useColorModeSwitch();
+
+  if (appSettings.background_color_id) {
+    return {
+      backgroundColor:
+        appSettings.background_color_id === "default"
+          ? colorModeSwitch("gray.900", "gray.100")
+          : getBackgroundColor(appSettings.background_color_id),
+    };
+  }
+
+  if (appSettings.background_file) {
+    const url = URL.createObjectURL(appSettings.background_file);
+    return {
+      backgroundImage: `url(${url})`,
+      backgroundSize: "cover",
+      backgroundPosition: "center",
+    };
+  }
+
+  return {};
 }

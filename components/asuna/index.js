@@ -5,6 +5,8 @@ import AsunaChatBox from "./AsunaChatBox";
 import AsunaChatSession from "./AsunaChatSession";
 import AsunaColorModeButton from "./AsunaColorModeButton";
 import AsunaCustomize from "./AsunaCustomize";
+import AsunaFileUpload from "./AsunaFileUpload";
+import AsunaFileUploadPreview from "./AsunaFileUploadPreview";
 import AsunaIcon from "./AsunaIcon";
 import AsunaIconButton from "./AsunaIconButton";
 import AsunaLogo from "./AsunaLogo";
@@ -18,6 +20,8 @@ export {
   AsunaChatSession,
   AsunaColorModeButton,
   AsunaCustomize,
+  AsunaFileUpload,
+  AsunaFileUploadPreview,
   AsunaIcon,
   AsunaIconButton,
   AsunaLogo,
