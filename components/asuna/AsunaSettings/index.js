@@ -70,7 +70,7 @@ export default function AsunaSettings({
                 flexDirection={{ base: "column", sm: "column", md: "row" }}
                 padding="1rem"
                 gap="0.5rem">
-                <Flex
+                {/* <Flex
                   flexDirection={{ base: "row", sm: "row", md: "column" }}
                   gap="0.5rem"
                   width={{ base: "100%", sm: "100%", md: "200px" }}
@@ -93,7 +93,7 @@ export default function AsunaSettings({
                     icon={<AsunaIcon.Subscription />}
                     onClick={() => setPage(SettingsPage.SUBSCRIPTION)}
                   />
-                </Flex>
+                </Flex> */}
                 <Flex
                   flexDirection="column"
                   padding="1rem"
