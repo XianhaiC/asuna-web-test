@@ -109,7 +109,7 @@ export default function Home() {
   }
 
   async function handleUpdateSession(sessionIDNew) {
-    if (loading) return;
+    if (loading || sessionID === sessionIDNew) return;
 
     setLoading(true);
 
