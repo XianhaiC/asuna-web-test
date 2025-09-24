@@ -8,7 +8,7 @@ import { AsunaIcon, AsunaIconButton } from "@/components/asuna";
 import { useColorModeSwitch } from "@/common/utils";
 import { MOCK_CHAT_SESSION } from "@/common/mock";
 
-export default function AsunaChatSession() {
+export default function AsunaChatSession({ sessionHistory }) {
   const colorModeSwitch = useColorModeSwitch();
 
   const [open, setOpen] = useState(false);
@@ -22,7 +22,10 @@ export default function AsunaChatSession() {
         // TODO: find cleaner solution, this fixes a weird z-index bug
         open ? "4" : "3"
       }>
-      <AsunaChatSessionDrawer open={open} setOpen={setOpen}>
+      <AsunaChatSessionDrawer
+        open={open}
+        setOpen={setOpen}
+        sessionHistory={sessionHistory}>
         <AsunaIconButton
           variant="ghost"
           icon={<AsunaIcon.ChatHistory />}
@@ -34,7 +37,12 @@ export default function AsunaChatSession() {
   );
 }
 
-function AsunaChatSessionDrawer({ children, open, setOpen = () => {} }) {
+function AsunaChatSessionDrawer({
+  children,
+  open,
+  setOpen = () => {},
+  sessionHistory = [],
+}) {
   const colorModeSwitch = useColorModeSwitch();
 
   return (
@@ -49,7 +57,7 @@ function AsunaChatSessionDrawer({ children, open, setOpen = () => {} }) {
               padding={{ base: "1rem", sm: "1rem", md: "2rem" }}
               gap="1rem"
               marginTop="3rem">
-              {MOCK_CHAT_SESSION.map((item, i) => (
+              {sessionHistory.map((item, i) => (
                 <Flex
                   key={i}
                   flexDirection="column"
@@ -63,7 +71,7 @@ function AsunaChatSessionDrawer({ children, open, setOpen = () => {} }) {
                     padding="1rem"
                     backgroundColor={colorModeSwitch("gray.800", "gray.200")}
                     borderRadius="sm">
-                    {item.text}
+                    {item.content}
                   </Text>
                 </Flex>
               ))}

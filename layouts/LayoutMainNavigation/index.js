@@ -138,10 +138,10 @@ function LayoutMainNavigationInner({
             height="calc(100vh - 240px - 3rem)"
             overflowY="scroll"
             paddingBottom="1rem">
-            {chatHistory.map((item) => (
+            {sessions.map((session) => (
               <LayoutMainNavigationChatHistoryItem
-                key={item.id}
-                text={item.text}
+                key={session.session_id}
+                text={session.session_id}
               />
             ))}
           </Flex>

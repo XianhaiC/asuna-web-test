@@ -68,4 +68,54 @@ async function chatSessions() {
   }
 }
 
-export default { authSignup, authLogin, authMe, authMeProxied, chatSessions };
+async function chatStart(message) {
+  try {
+    const {
+      data: { data },
+      error,
+    } = await axios.post(
+      "http://localhost:3000/api/v0/chat/start",
+      {
+        message,
+        language: "en-US",
+      },
+      {
+        withCredentials: true,
+      }
+    );
+    return { data, error };
+  } catch (error) {
+    return { data: null, error: "Something went wrong." };
+  }
+}
+
+async function chatMessage(message, session_id) {
+  try {
+    const {
+      data: { data },
+      error,
+    } = await axios.post(
+      `http://localhost:3000/api/v0/chat/sessions/${session_id}/messages`,
+      {
+        message,
+        language: "en-US",
+      },
+      {
+        withCredentials: true,
+      }
+    );
+    return { data, error };
+  } catch (error) {
+    return { data: null, error: "Something went wrong." };
+  }
+}
+
+export default {
+  authSignup,
+  authLogin,
+  authMe,
+  authMeProxied,
+  chatSessions,
+  chatStart,
+  chatMessage,
+};

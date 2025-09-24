@@ -43,8 +43,9 @@ export default function Home() {
     });
   }
 
-  const [sessionID, setSessionID] = useState(null);
   const [sessions, setSessions] = useState([]);
+  const [sessionID, setSessionID] = useState(null);
+  const [sessionHistory, setSessionHistory] = useState([]);
 
   useEffect(() => {
     async function initialize() {
@@ -61,8 +62,24 @@ export default function Home() {
     if (!sessionID) return;
   }
 
-  function handleChat(value) {
-    console.log(value);
+  async function handleChat(message) {
+    // create a session first if needed
+    if (!sessionID) {
+      const { data } = await API.chatStart(message);
+
+      const { user_message, assistant_message, session } = data;
+      const { session_id } = session;
+
+      setSessionID(session_id);
+      setSessions([...sessions, session]);
+      setSessionHistory([...sessionHistory, user_message, assistant_message]);
+
+      return;
+    }
+
+    const { data } = await API.chatMessage(message, sessionID);
+    const { user_message, assistant_message } = data;
+    setSessionHistory([...sessionHistory, user_message, assistant_message]);
   }
 
   return (
@@ -78,7 +95,7 @@ export default function Home() {
         onLoaded={() => setReady(true)}
       />
       {ready && <AsunaChatBox onChat={handleChat} />}
-      {ready && <AsunaChatSession />}
+      {ready && <AsunaChatSession sessionHistory={sessionHistory} />}
     </LayoutMain>
   );
 }
