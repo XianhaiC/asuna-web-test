@@ -1,13 +1,18 @@
 import axios from "axios";
 import delay from "delay";
 
+const api = axios.create({
+  baseURL: process.env.NEXT_PUBLIC_API_URL,
+  withCredentials: true,
+});
+
 // TODO: integrate this part of the actual flow
 async function authSignup(email) {
   try {
-    const { data, error } = await axios.post(
-      "http://localhost:3000/api/v0/auth/signup",
-      { email, password: "testpassword123" }
-    );
+    const { data, error } = await api.post("/auth/signup", {
+      email,
+      password: "testpassword123",
+    });
     return { data, error };
   } catch (error) {
     return { data: null, error: "Something went wrong." };
@@ -16,11 +21,10 @@ async function authSignup(email) {
 
 async function authLogin(email) {
   try {
-    const { data, error } = await axios.post(
-      "http://localhost:3000/api/v0/auth/login",
-      { email, password: "testpassword123" },
-      { withCredentials: true }
-    );
+    const { data, error } = await api.post("/auth/login", {
+      email,
+      password: "testpassword123",
+    });
     return { data, error };
   } catch (error) {
     return { data: null, error: "Something went wrong." };
@@ -29,10 +33,7 @@ async function authLogin(email) {
 
 async function authMe() {
   try {
-    const { data, error } = await axios.get(
-      "http://localhost:3000/api/v0/auth/me",
-      { withCredentials: true }
-    );
+    const { data, error } = await api.get("/auth/me");
     return { data, error };
   } catch (error) {
     return { data: null, error: "Something went wrong." };
@@ -59,7 +60,7 @@ async function chatSessions() {
     const {
       data: { data },
       error,
-    } = await axios.get("http://localhost:3000/api/v0/chat/sessions", {
+    } = await api.get("/chat/sessions", {
       withCredentials: true,
     });
     return { data, error };
@@ -73,8 +74,8 @@ async function chatStart(message) {
     const {
       data: { data },
       error,
-    } = await axios.post(
-      "http://localhost:3000/api/v0/chat/start",
+    } = await api.post(
+      "/chat/start",
       {
         message,
         language: "en-US",
@@ -94,8 +95,8 @@ async function chatMessage(message, session_id) {
     const {
       data: { data },
       error,
-    } = await axios.post(
-      `http://localhost:3000/api/v0/chat/sessions/${session_id}/messages`,
+    } = await api.post(
+      `/chat/sessions/${session_id}/messages`,
       {
         message,
         language: "en-US",
@@ -112,8 +113,8 @@ async function chatMessage(message, session_id) {
 
 async function chatMessageAudio(message) {
   try {
-    const { data, error } = await axios.post(
-      `http://localhost:3000/api/v0/audio`,
+    const { data, error } = await api.post(
+      "/audio",
       {
         text: message,
         language: "en",
@@ -134,12 +135,9 @@ async function sessionGet(session_id) {
     const {
       data: { data },
       error,
-    } = await axios.get(
-      `http://localhost:3000/api/v0/chat/sessions/${session_id}`,
-      {
-        withCredentials: true,
-      }
-    );
+    } = await api.get(`/chat/sessions/${session_id}`, {
+      withCredentials: true,
+    });
     return { data, error };
   } catch (error) {
     return { data: null, error: "Something went wrong." };
