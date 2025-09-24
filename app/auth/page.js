@@ -49,10 +49,6 @@ export default function AuthPage() {
       return;
     }
 
-    // TODO: remove this
-    console.log(data);
-
-    // TODO: redirect after
     router.push("/");
   }
 
