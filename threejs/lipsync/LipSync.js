@@ -26,7 +26,6 @@ export default class LipSync {
 
   async playFromArrayBuffer(buffer, onEnded) {
     const audioBuffer = await this.audio.decodeAudioData(buffer);
-    console.log("buffer", buffer);
 
     this.bufferSource = this.audio.createBufferSource();
     this.bufferSource.buffer = audioBuffer;

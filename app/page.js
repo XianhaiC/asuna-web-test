@@ -99,7 +99,7 @@ export default function Home() {
     const { user_message, assistant_message } = data;
     setSessionHistory([...sessionHistory, user_message, assistant_message]);
 
-    await handleChatAudio(message);
+    await handleChatAudio(assistant_message.content);
   }
 
   async function handleChatAudio(message) {
