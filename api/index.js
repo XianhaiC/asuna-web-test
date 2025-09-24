@@ -5,6 +5,8 @@ const api = axios.create({
   withCredentials: true,
 });
 
+console.log(process.env.NEXT_PUBLIC_API_URL);
+
 // TODO: integrate this part of the actual flow
 async function authSignup(email) {
   try {
