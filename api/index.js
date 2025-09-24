@@ -1,8 +1,71 @@
+import axios from "axios";
 import delay from "delay";
 
-async function authLogin() {
-  await delay(1000);
-  return { data: null, err: null };
+// TODO: integrate this part of the actual flow
+async function authSignup(email) {
+  try {
+    const { data, error } = await axios.post(
+      "http://localhost:3000/api/v0/auth/signup",
+      { email, password: "testpassword123" }
+    );
+    return { data, error };
+  } catch (error) {
+    return { data: null, error: "Something went wrong." };
+  }
 }
 
-export default { authLogin };
+async function authLogin(email) {
+  try {
+    const { data, error } = await axios.post(
+      "http://localhost:3000/api/v0/auth/login",
+      { email, password: "testpassword123" },
+      { withCredentials: true }
+    );
+    return { data, error };
+  } catch (error) {
+    return { data: null, error: "Something went wrong." };
+  }
+}
+
+async function authMe() {
+  try {
+    const { data, error } = await axios.get(
+      "http://localhost:3000/api/v0/auth/me",
+      { withCredentials: true }
+    );
+    return { data, error };
+  } catch (error) {
+    return { data: null, error: "Something went wrong." };
+  }
+}
+
+// this is used by the middleware
+async function authMeProxied(origin, accessToken) {
+  try {
+    const { data, error } = await axios.get(`${origin}/api/auth/me`, {
+      withCredentials: true,
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+    });
+    return { data, error };
+  } catch (error) {
+    return { data: null, error: "Something went wrong." };
+  }
+}
+
+async function chatSessions() {
+  try {
+    const {
+      data: { data },
+      error,
+    } = await axios.get("http://localhost:3000/api/v0/chat/sessions", {
+      withCredentials: true,
+    });
+    return { data, error };
+  } catch (error) {
+    return { data: null, error: "Something went wrong." };
+  }
+}
+
+export default { authSignup, authLogin, authMe, authMeProxied, chatSessions };

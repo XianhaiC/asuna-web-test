@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { LayoutMain } from "@/layouts";
 import {
@@ -8,6 +8,8 @@ import {
   AsunaChatSession,
   AsunaVRMViewer,
 } from "@/components/asuna";
+
+import API from "@/api";
 
 export default function Home() {
   const [ready, setReady] = useState(false);
@@ -41,19 +43,41 @@ export default function Home() {
     });
   }
 
-  console.log(userSettings);
+  const [sessionID, setSessionID] = useState(null);
+  const [sessions, setSessions] = useState([]);
+
+  useEffect(() => {
+    async function initialize() {
+      // get all chat sessions
+      const { data } = await API.chatSessions();
+      setSessions(data.sessions);
+    }
+
+    initialize();
+  }, []);
+
+  function handleNewChat() {
+    // there isn't an existing session to clear out
+    if (!sessionID) return;
+  }
+
+  function handleChat(value) {
+    console.log(value);
+  }
 
   return (
     <LayoutMain
       appSettings={appSettings}
       userSettings={userSettings}
       onUpdateAppSettings={handleUpdateAppSettings}
-      onUpdateUserSettings={handleUpdateUserSettings}>
+      onUpdateUserSettings={handleUpdateUserSettings}
+      sessions={sessions}
+      onNewChat={handleNewChat}>
       <AsunaVRMViewer
         avatarID={appSettings.avatar_id}
         onLoaded={() => setReady(true)}
       />
-      {ready && <AsunaChatBox />}
+      {ready && <AsunaChatBox onChat={handleChat} />}
       {ready && <AsunaChatSession />}
     </LayoutMain>
   );

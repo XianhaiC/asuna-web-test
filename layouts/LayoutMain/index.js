@@ -7,10 +7,14 @@ import { useColorModeSwitch, getBackgroundColor } from "@/common/utils";
 
 export default function LayoutMain({
   children,
+  // settings
   appSettings,
   userSettings,
   onUpdateAppSettings = () => {},
   onUpdateUserSettings = () => {},
+  // state
+  sessions,
+  onNewChat = () => {},
 }) {
   return (
     <Flex flexDirection="row" minHeight="100vh" minWidth="0">
@@ -19,6 +23,8 @@ export default function LayoutMain({
         userSettings={userSettings}
         onUpdateAppSettings={onUpdateAppSettings}
         onUpdateUserSettings={onUpdateUserSettings}
+        sessions={sessions}
+        onNewChat={onNewChat}
       />
       <LayoutMainContent appSettings={appSettings}>
         {children}

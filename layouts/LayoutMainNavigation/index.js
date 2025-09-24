@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import {
   Box,
   CloseButton,
@@ -23,10 +22,14 @@ import { useColorModeSwitch } from "@/common/utils";
 import { MOCK_CHAT_HISTORY } from "@/common/mock";
 
 export default function LayoutMainNavigation({
+  // settings
   appSettings,
   userSettings,
   onUpdateAppSettings = () => {},
   onUpdateUserSettings = () => {},
+  // state
+  sessions,
+  onNewChat = () => {},
 }) {
   const colorModeSwitch = useColorModeSwitch();
 
@@ -48,6 +51,8 @@ export default function LayoutMainNavigation({
           userSettings={userSettings}
           onUpdateAppSettings={onUpdateAppSettings}
           onUpdateUserSettings={onUpdateUserSettings}
+          sessions={sessions}
+          onNewChat={onNewChat}
         />
       </Box>
       <Box
@@ -60,7 +65,9 @@ export default function LayoutMainNavigation({
           appSettings={appSettings}
           userSettings={userSettings}
           onUpdateAppSettings={onUpdateAppSettings}
-          onUpdateUserSettings={onUpdateUserSettings}>
+          onUpdateUserSettings={onUpdateUserSettings}
+          sessions={sessions}
+          onNewChat={onNewChat}>
           <AsunaIconButton
             variant="ghost"
             icon={<AsunaIcon.Menu />}
@@ -73,15 +80,18 @@ export default function LayoutMainNavigation({
 }
 
 function LayoutMainNavigationInner({
+  // settings
   appSettings,
   userSettings,
   onUpdateAppSettings = () => {},
   onUpdateUserSettings = () => {},
   minimized = false,
+
+  // state
+  sessions,
+  onNewChat = () => {},
 }) {
   const colorModeSwitch = useColorModeSwitch();
-
-  const [chatHistory, setChatHistory] = useState(MOCK_CHAT_HISTORY);
 
   return (
     <>
@@ -101,6 +111,7 @@ function LayoutMainNavigationInner({
         <LayoutMainNavigationButton
           icon={<AsunaIcon.NewChat />}
           text="New chat"
+          onClick={onNewChat}
         />
         <AsunaCustomize
           appSettings={appSettings}
@@ -113,7 +124,7 @@ function LayoutMainNavigationInner({
       </Flex>
 
       {/* chat history */}
-      {Boolean(chatHistory && chatHistory.length) ? (
+      {Boolean(sessions && sessions.length) ? (
         <Flex flexDirection="column" gap="0.5rem">
           <Text
             textStyle="sm"
@@ -246,10 +257,14 @@ function LayoutMainNavigationChatHistoryItem({ text, onClick = () => {} }) {
 
 function LayoutMainNavigationMinimized({
   children,
+  // settings
   appSettings,
   userSettings,
   onUpdateAppSettings = () => {},
   onUpdateUserSettings = () => {},
+  // state
+  sessions,
+  onNewChat = () => {},
 }) {
   const colorModeSwitch = useColorModeSwitch();
 
@@ -271,6 +286,8 @@ function LayoutMainNavigationMinimized({
                 userSettings={userSettings}
                 onUpdateAppSettings={onUpdateAppSettings}
                 onUpdateUserSettings={onUpdateUserSettings}
+                sessions={sessions}
+                onNewChat={onNewChat}
               />
             </Flex>
           </Drawer.Body>

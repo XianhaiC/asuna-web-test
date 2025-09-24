@@ -26,7 +26,7 @@ export default function AuthPage() {
   const router = useRouter();
 
   const [email, setEmail] = useState("");
-  const [error, setError] = useState(null);
+  const [errorMessage, setErrorMessage] = useState(null);
   const [loading, setLoading] = useState(false);
 
   async function onEmailSubmit() {
@@ -34,9 +34,9 @@ export default function AuthPage() {
       return;
     }
 
-    setError(false);
+    setErrorMessage(false);
     if (!email || !validator.isEmail(email)) {
-      setError("Invalid email.");
+      setErrorMessage("Invalid email.");
       return;
     }
 
@@ -45,7 +45,7 @@ export default function AuthPage() {
     setLoading(false);
 
     if (err) {
-      setError(err);
+      setErrorMessage(err);
       return;
     }
 
@@ -53,6 +53,7 @@ export default function AuthPage() {
     console.log(data);
 
     // TODO: redirect after
+    router.push("/");
   }
 
   return (
@@ -108,8 +109,8 @@ export default function AuthPage() {
             <Separator width="100%" />
           </Flex>
 
-          <Field.Root invalid={Boolean(error)}>
-            <Field.ErrorText>{error}</Field.ErrorText>
+          <Field.Root invalid={Boolean(errorMessage)}>
+            <Field.ErrorText>{errorMessage}</Field.ErrorText>
             <Input
               variant="outline"
               size="xl"
