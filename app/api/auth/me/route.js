@@ -13,7 +13,7 @@ export async function GET(request) {
   }
 
   const { data, error } = await axios.get(
-    "https://asuna-api-sigma.vercel.app/api/v0/auth/me",
+    "https://api.asuna.ai/api/v0/auth/me",
     {
       headers: { Authorization: `Bearer ${accessToken}` },
     }
