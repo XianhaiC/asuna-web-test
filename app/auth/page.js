@@ -37,15 +37,16 @@ export default function AuthPage() {
     setErrorMessage(false);
     if (!email || !validator.isEmail(email)) {
       setErrorMessage("Invalid email.");
+      setLoading(false);
       return;
     }
 
     setLoading(true);
-    const { data, err } = await API.authLogin(email);
-    setLoading(false);
+    const { data, error } = await API.authLogin(email);
 
-    if (err) {
-      setErrorMessage(err);
+    if (error) {
+      setErrorMessage(error);
+      setLoading(false);
       return;
     }
 
@@ -115,6 +116,11 @@ export default function AuthPage() {
               height="50px"
               marginBottom="0.5rem"
               onChange={(e) => setEmail(e.target.value.trim())}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  onEmailSubmit();
+                }
+              }}
             />
             <AsunaButton
               variant="subtle"
