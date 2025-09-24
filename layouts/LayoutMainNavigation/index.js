@@ -29,6 +29,7 @@ export default function LayoutMainNavigation({
   onUpdateUserSettings = () => {},
   // state
   sessions,
+  onUpdateSession = () => {},
   onNewChat = () => {},
 }) {
   const colorModeSwitch = useColorModeSwitch();
@@ -52,6 +53,7 @@ export default function LayoutMainNavigation({
           onUpdateAppSettings={onUpdateAppSettings}
           onUpdateUserSettings={onUpdateUserSettings}
           sessions={sessions}
+          onUpdateSession={onUpdateSession}
           onNewChat={onNewChat}
         />
       </Box>
@@ -67,6 +69,7 @@ export default function LayoutMainNavigation({
           onUpdateAppSettings={onUpdateAppSettings}
           onUpdateUserSettings={onUpdateUserSettings}
           sessions={sessions}
+          onUpdateSession={onUpdateSession}
           onNewChat={onNewChat}>
           <AsunaIconButton
             variant="ghost"
@@ -89,6 +92,7 @@ function LayoutMainNavigationInner({
 
   // state
   sessions,
+  onUpdateSession = () => {},
   onNewChat = () => {},
 }) {
   const colorModeSwitch = useColorModeSwitch();
@@ -141,7 +145,8 @@ function LayoutMainNavigationInner({
             {sessions.map((session) => (
               <LayoutMainNavigationChatHistoryItem
                 key={session.session_id}
-                text={session.session_id}
+                text={session.session_name}
+                onClick={() => onUpdateSession(session.session_id)}
               />
             ))}
           </Flex>
@@ -264,6 +269,7 @@ function LayoutMainNavigationMinimized({
   onUpdateUserSettings = () => {},
   // state
   sessions,
+  onUpdateSession = () => {},
   onNewChat = () => {},
 }) {
   const colorModeSwitch = useColorModeSwitch();
@@ -287,6 +293,7 @@ function LayoutMainNavigationMinimized({
                 onUpdateAppSettings={onUpdateAppSettings}
                 onUpdateUserSettings={onUpdateUserSettings}
                 sessions={sessions}
+                onUpdateSession={onUpdateSession}
                 onNewChat={onNewChat}
               />
             </Flex>

@@ -9,7 +9,7 @@ import { AsunaIcon, AsunaIconButton } from "@/components/asuna";
 import styles from "./styles.module.css";
 import delay from "delay";
 
-export default function AsunaChatBox({ onChat = () => {} }) {
+export default function AsunaChatBox({ onChat = async () => {} }) {
   const [value, setValue] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -19,7 +19,7 @@ export default function AsunaChatBox({ onChat = () => {} }) {
     }
 
     setLoading(true);
-    onChat(value);
+    await onChat(value);
     setLoading(false);
     setValue("");
   }

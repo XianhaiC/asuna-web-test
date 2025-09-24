@@ -110,6 +110,42 @@ async function chatMessage(message, session_id) {
   }
 }
 
+async function chatMessageAudio(message) {
+  try {
+    const { data, error } = await axios.post(
+      `http://localhost:3000/api/v0/audio`,
+      {
+        text: message,
+        language: "en",
+      },
+      {
+        withCredentials: true,
+        responseType: "blob",
+      }
+    );
+    return { data, error };
+  } catch (error) {
+    return { data: null, error: "Something went wrong." };
+  }
+}
+
+async function sessionGet(session_id) {
+  try {
+    const {
+      data: { data },
+      error,
+    } = await axios.get(
+      `http://localhost:3000/api/v0/chat/sessions/${session_id}`,
+      {
+        withCredentials: true,
+      }
+    );
+    return { data, error };
+  } catch (error) {
+    return { data: null, error: "Something went wrong." };
+  }
+}
+
 export default {
   authSignup,
   authLogin,
@@ -118,4 +154,6 @@ export default {
   chatSessions,
   chatStart,
   chatMessage,
+  chatMessageAudio,
+  sessionGet,
 };

@@ -9,6 +9,7 @@ import AsunaFileUpload from "./AsunaFileUpload";
 import AsunaFileUploadPreview from "./AsunaFileUploadPreview";
 import AsunaIcon from "./AsunaIcon";
 import AsunaIconButton from "./AsunaIconButton";
+import AsunaLoadingOverview from "./AsunaLoadingOverview";
 import AsunaLogo from "./AsunaLogo";
 import AsunaSettings from "./AsunaSettings";
 import AsunaVRMViewer from "./AsunaVRMViewer";
@@ -25,6 +26,7 @@ export {
   AsunaFileUploadPreview,
   AsunaIcon,
   AsunaIconButton,
+  AsunaLoadingOverview,
   AsunaLogo,
   AsunaSettings,
   AsunaVRMViewer,

@@ -14,6 +14,7 @@ export default function LayoutMain({
   onUpdateUserSettings = () => {},
   // state
   sessions,
+  onUpdateSession = () => {},
   onNewChat = () => {},
 }) {
   return (
@@ -24,6 +25,7 @@ export default function LayoutMain({
         onUpdateAppSettings={onUpdateAppSettings}
         onUpdateUserSettings={onUpdateUserSettings}
         sessions={sessions}
+        onUpdateSession={onUpdateSession}
         onNewChat={onNewChat}
       />
       <LayoutMainContent appSettings={appSettings}>
