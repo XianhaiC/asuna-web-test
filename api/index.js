@@ -66,7 +66,7 @@ async function chatSessions() {
   }
 }
 
-async function chatStart(message) {
+async function chatStart(message, extraData) {
   try {
     const {
       data: { data },
@@ -74,6 +74,7 @@ async function chatStart(message) {
     } = await api.post("/chat/start", {
       message,
       language: "en-US",
+      ...extraData,
     });
     return { data, error };
   } catch (error) {
@@ -81,7 +82,7 @@ async function chatStart(message) {
   }
 }
 
-async function chatMessage(message, session_id) {
+async function chatMessage(message, session_id, extraData) {
   try {
     const {
       data: { data },
@@ -89,6 +90,7 @@ async function chatMessage(message, session_id) {
     } = await api.post(`/chat/sessions/${session_id}/messages`, {
       message,
       language: "en-US",
+      ...extraData,
     });
     return { data, error };
   } catch (error) {

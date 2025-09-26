@@ -143,7 +143,10 @@ export default function Home() {
   async function handleChat(message) {
     // create a session first if needed
     if (!sessionID) {
-      const { data } = await API.chatStart(message);
+      const { data } = await API.chatStart(message, {
+        avatar_id: appSettings.avatar_id,
+        model_id: appSettings.model_id,
+      });
       const { user_message, assistant_message, session } = data;
       const { id } = session;
       setSessionID(id);
@@ -155,7 +158,10 @@ export default function Home() {
       return;
     }
 
-    const { data } = await API.chatMessage(message, sessionID);
+    const { data } = await API.chatMessage(message, sessionID, {
+      avatar_id: appSettings.avatar_id,
+      model_id: appSettings.model_id,
+    });
     const { user_message, assistant_message } = data;
     setSessionHistory([...sessionHistory, user_message, assistant_message]);
 
@@ -163,7 +169,6 @@ export default function Home() {
   }
 
   async function handleChatAudio(message) {
-    console.log(appSettings.voice_id);
     const { data } = await API.chatMessageAudio(message, appSettings.voice_id);
     const audio = new Audio(URL.createObjectURL(data));
     viewer.model.speak(audio);
