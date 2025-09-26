@@ -166,28 +166,28 @@ export const SubscriptionTier = {
 export const Models = [
   // meta
   {
-    model_id: "llama-4-maverick-17b",
+    model_id: "us.meta.llama4-maverick-17b-instruct-v1:0",
     model_name: "Llama 4 Maverick 17B",
     model_family: ModelFamily.META,
     subscription_tier: SubscriptionTier.PRO,
     tags: "meta,meta platforms",
   },
   {
-    model_id: "llama-4-scout-17b",
+    model_id: "us.meta.llama4-scout-17b-instruct-v1:0",
     model_name: "Llama 4 Scout 17B",
     model_family: ModelFamily.META,
     subscription_tier: SubscriptionTier.PRO,
     tags: "meta,meta platforms",
   },
   {
-    model_id: "llama-3.3-instruct-70b",
+    model_id: "meta.llama3-3-70b-instruct-v1:0",
     model_name: "Llama 3.3 Instruct 70B",
     model_family: ModelFamily.META,
     subscription_tier: SubscriptionTier.PRO,
     tags: "meta,meta platforms",
   },
   {
-    model_id: "llama-3.2-instruct-90b",
+    model_id: "meta.llama3-2-90b-instruct-v1:0",
     model_name: "Llama 3.2 Instruct 90B",
     model_family: ModelFamily.META,
     subscription_tier: SubscriptionTier.PRO,
