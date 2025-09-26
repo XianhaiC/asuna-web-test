@@ -67,6 +67,7 @@ async function chatSessions() {
 }
 
 async function chatStart(message, extraData) {
+  console.log(extraData);
   try {
     const {
       data: { data },
@@ -75,7 +76,6 @@ async function chatStart(message, extraData) {
       message,
       language: "en-US",
       ...extraData,
-      model_id: "us.meta.llama4-maverick-17b-instruct-v1:0",
     });
     return { data, error };
   } catch (error) {
@@ -93,7 +93,6 @@ async function chatMessage(message, session_id, extraData) {
       message,
       language: "en-US",
       ...extraData,
-      model_id: "us.meta.llama4-maverick-17b-instruct-v1:0",
     });
     return { data, error };
   } catch (error) {
