@@ -258,13 +258,13 @@ export const Models = [
   //   subscription_tier: SubscriptionTier.PRO,
   //   tags: "anthropic",
   // },
-  {
-    model_id: "us.anthropic.claude-3-7-sonnet-20250219-v1:0",
-    model_name: "Claude Sonnet 3.7",
-    model_family: ModelFamily.ANTHROPIC,
-    subscription_tier: SubscriptionTier.PRO,
-    tags: "anthropic",
-  },
+  // {
+  //   model_id: "us.anthropic.claude-3-7-sonnet-20250219-v1:0",
+  //   model_name: "Claude Sonnet 3.7",
+  //   model_family: ModelFamily.ANTHROPIC,
+  //   subscription_tier: SubscriptionTier.PRO,
+  //   tags: "anthropic",
+  // },
   // {
   //   model_id: "us.anthropic.claude-3-5-sonnet-20240620-v1:0",
   //   model_name: "Claude Sonnet 3.5",
@@ -309,61 +309,61 @@ export const Models = [
   },
 
   // openai
-  {
-    model_id: "us.openai.gpt-oss-120b-1:0",
-    model_name: "GPT OSS 120B",
-    model_family: ModelFamily.OPENAI,
-    subscription_tier: SubscriptionTier.FREE,
-    tags: "openai",
-  },
-  {
-    model_id: "us.openai.gpt-oss-20b-1:0",
-    model_name: "GPT OSS 20B",
-    model_family: ModelFamily.OPENAI,
-    subscription_tier: SubscriptionTier.FREE,
-    tags: "openai",
-  },
+  // {
+  //   model_id: "openai.gpt-oss-120b-1:0",
+  //   model_name: "GPT OSS 120B",
+  //   model_family: ModelFamily.OPENAI,
+  //   subscription_tier: SubscriptionTier.FREE,
+  //   tags: "openai",
+  // },
+  // {
+  //   model_id: "openai.gpt-oss-20b-1:0",
+  //   model_name: "GPT OSS 20B",
+  //   model_family: ModelFamily.OPENAI,
+  //   subscription_tier: SubscriptionTier.FREE,
+  //   tags: "openai",
+  // },
 
   // deepseek
-  {
-    model_id: "us.deepseek.r1-v1:0",
-    model_name: "Deepseek R1",
-    model_family: ModelFamily.DEEPSEEK,
-    subscription_tier: SubscriptionTier.PRO,
-    tags: "",
-  },
-  {
-    model_id: "us.deepseek.v3-v1:0",
-    model_name: "Deepseek V3.1",
-    model_family: ModelFamily.DEEPSEEK,
-    subscription_tier: SubscriptionTier.FREE,
-    tags: "",
-  },
+  // {
+  //   model_id: "deepseek.r1-v1:0",
+  //   model_name: "Deepseek R1",
+  //   model_family: ModelFamily.DEEPSEEK,
+  //   subscription_tier: SubscriptionTier.PRO,
+  //   tags: "",
+  // },
+  // {
+  //   model_id: "deepseek.v3-v1:0",
+  //   model_name: "Deepseek V3.1",
+  //   model_family: ModelFamily.DEEPSEEK,
+  //   subscription_tier: SubscriptionTier.FREE,
+  //   tags: "",
+  // },
 
   // qwen
   {
-    model_id: "us.qwen.qwen3-coder-480b-a35b-v1:0",
+    model_id: "qwen.qwen3-coder-480b-a35b-v1:0",
     model_name: "Qwen3 Coder 480B",
     model_family: ModelFamily.QWEN,
     subscription_tier: SubscriptionTier.FREE,
     tags: "alibaba",
   },
   {
-    model_id: "us.qwen.qwen3-235b-a22b-2507-v1:0",
+    model_id: "qwen.qwen3-235b-a22b-2507-v1:0",
     model_name: "Qwen3 235B",
     model_family: ModelFamily.QWEN,
     subscription_tier: SubscriptionTier.FREE,
     tags: "alibaba",
   },
   {
-    model_id: "us.qwen.qwen3-coder-30b-a3b-v1:0",
+    model_id: "qwen.qwen3-coder-30b-a3b-v1:0",
     model_name: "Qwen3 Coder 30B",
     model_family: ModelFamily.QWEN,
     subscription_tier: SubscriptionTier.FREE,
     tags: "alibaba",
   },
   {
-    model_id: "us.qwen.qwen3-32b-v1:0",
+    model_id: "qwen.qwen3-32b-v1:0",
     model_name: "Qwen3 32B",
     model_family: ModelFamily.QWEN,
     subscription_tier: SubscriptionTier.FREE,
