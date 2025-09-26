@@ -67,7 +67,6 @@ async function chatSessions() {
 }
 
 async function chatStart(message, extraData) {
-  console.log(extraData);
   try {
     const {
       data: { data },
@@ -84,7 +83,6 @@ async function chatStart(message, extraData) {
 }
 
 async function chatMessage(message, session_id, extraData) {
-  console.log(extraData);
   try {
     const {
       data: { data },
