@@ -5,12 +5,11 @@ const api = axios.create({
   withCredentials: true,
 });
 
-// TODO: integrate this part of the actual flow
-async function authSignup(email) {
+async function authSignup(email, password) {
   try {
     const { data, error } = await api.post("/auth/signup", {
       email,
-      password: "testpassword123",
+      password,
     });
     return { data, error };
   } catch (error) {
@@ -18,15 +17,15 @@ async function authSignup(email) {
   }
 }
 
-async function authLogin(email) {
+async function authLogin(email, password) {
   try {
     const { data, error } = await api.post("/auth/login", {
       email,
-      password: "testpassword123",
+      password,
     });
     return { data, error };
   } catch (error) {
-    return { data: null, error: "Something went wrong." };
+    return { data: null, error: "Invalid email or password." };
   }
 }
 
