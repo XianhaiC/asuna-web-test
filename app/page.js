@@ -14,32 +14,74 @@ import {
 } from "@/components/asuna";
 
 import API from "@/api";
+import { getVoiceID } from "@/common/utils";
 
 export default function Home() {
   const [appSettings, setAppSettings] = useState({
-    avatar_id: "default_female",
-    background_color_id: "default",
-    background_file: null,
-    model_id: "llama-4-maverick-17b",
+    // avatar_id: "asuna",
+    // background_color: "default",
+    // background_file: null,
+    // model_id: "llama-4-maverick-17b",
+    // voice_id: "en-US_female-00",
   });
 
-  const [userSettings, setUserSettigs] = useState({
-    email: "eric@asuna.ai",
-    display_name: "Eric Liu",
-    profile_pic_url: "/mock/avatar.jpg",
-    "notifications.updates": true,
-    "notifications.promotions": false,
+  const [userSettings, setUserSettings] = useState({
+    // email: "eric@asuna.ai",
+    // display_name: "Eric Liu",
+    // profile_pic_url: "/mock/avatar.jpg",
+    // "notifications.updates": true,
+    // "notifications.promotions": false,
   });
 
-  function handleUpdateAppSettings(appSettingsNew) {
+  async function handleUpdateAppSettings(appSettingsNew, onFinish = () => {}) {
+    const avatar_id = appSettingsNew.avatar_id;
+    const voice_id = appSettingsNew.voice_id;
+    const model_id = appSettingsNew.model_id;
+    const background_color = appSettingsNew.background_color;
+    const background_file = appSettingsNew.background_file;
+
+    let custom_background_url = undefined;
+    if (background_file) {
+      const { data: dataBg } = await API.backgroundUpload(background_file);
+      const { custom_background_url: customBackgroundURL } = dataBg;
+      custom_background_url = customBackgroundURL;
+    }
+
+    const updateData = Object.fromEntries(
+      Object.entries({
+        avatar_id,
+        voice_id,
+        model_id,
+        background_color,
+        custom_background_url,
+      }).filter(([_, v]) => v !== undefined)
+    );
+
+    console.log(updateData);
+
+    const { data, error } = await API.userSettingsUpdate(updateData);
+
     setAppSettings({
       ...appSettings,
       ...appSettingsNew,
     });
+
+    onFinish();
   }
 
-  function handleUpdateUserSettings(userSettingsNew) {
-    setUserSettigs({
+  async function handleUpdateUserSettings(userSettingsNew) {
+    const display_name = userSettingsNew.display_name;
+    const notifications_updates = userSettingsNew["notifications.updates"];
+    const notifications_promotions =
+      userSettingsNew["notifications.promotions"];
+
+    const { data, error } = await API.userSettingsUpdate({
+      full_name: display_name,
+      notifications_updates,
+      notifications_promotions,
+    });
+
+    setUserSettings({
       ...userSettings,
       ...userSettingsNew,
     });
@@ -55,8 +97,26 @@ export default function Home() {
   useEffect(() => {
     async function initialize() {
       // get all chat sessions
-      const { data } = await API.chatSessions();
-      setSessions(data.sessions);
+      const { data: dataChat } = await API.chatSessions();
+      setSessions(dataChat.sessions);
+
+      const { data: dataUser } = await API.userSettingsGet();
+      const { profile: userSettings, settings: appSettings } = dataUser;
+
+      setUserSettings({});
+
+      setAppSettings({
+        avatar_id: appSettings.avatar_id,
+        background_color: appSettings.background_color,
+        color_scheme: appSettings.color_scheme,
+        custom_background_url: appSettings.custom_background_url,
+        language: appSettings.language,
+        model_id: appSettings.model_id,
+        voice_id: appSettings.voice_id,
+      });
+
+      console.log("userSettings", userSettings);
+      console.log("appSettings", appSettings);
     }
 
     initialize();
@@ -85,8 +145,8 @@ export default function Home() {
     if (!sessionID) {
       const { data } = await API.chatStart(message);
       const { user_message, assistant_message, session } = data;
-      const { session_id } = session;
-      setSessionID(session_id);
+      const { id } = session;
+      setSessionID(id);
       setSessions([session, ...sessions]);
       setSessionHistory([...sessionHistory, user_message, assistant_message]);
 
@@ -103,7 +163,8 @@ export default function Home() {
   }
 
   async function handleChatAudio(message) {
-    const { data } = await API.chatMessageAudio(message);
+    console.log(appSettings.voice_id);
+    const { data } = await API.chatMessageAudio(message, appSettings.voice_id);
     const audio = new Audio(URL.createObjectURL(data));
     viewer.model.speak(audio);
   }

@@ -52,12 +52,12 @@ function LayoutMainContent({ children, appSettings }) {
 function getBackground(appSettings) {
   const colorModeSwitch = useColorModeSwitch();
 
-  if (appSettings.background_color_id) {
+  if (appSettings.background_color) {
     return {
       backgroundColor:
-        appSettings.background_color_id === "default"
+        appSettings.background_color === "default"
           ? colorModeSwitch("gray.900", "gray.100")
-          : getBackgroundColor(appSettings.background_color_id),
+          : getBackgroundColor(appSettings.background_color),
     };
   }
 
@@ -67,6 +67,24 @@ function getBackground(appSettings) {
       backgroundImage: `url(${url})`,
       backgroundSize: "cover",
       backgroundPosition: "center",
+    };
+  }
+
+  if (appSettings.custom_background_url) {
+    return {
+      backgroundImage: `url(${appSettings.custom_background_url})`,
+      backgroundSize: "cover",
+      backgroundPosition: "center",
+    };
+  }
+
+  if (
+    !appSettings.backgroundColor &&
+    !appSettings.background_file &&
+    !appSettings.custom_background_url
+  ) {
+    return {
+      backgroundColor: colorModeSwitch("gray.900", "gray.100"),
     };
   }
 

@@ -31,10 +31,23 @@ export function arrayChunk(array, every) {
   return ret;
 }
 
-export function getBackgroundColor(backgroundColorID) {
-  return BackgroundColors.find((item) => item.id === backgroundColorID).value;
+export function getBackgroundColor(backgroundColor) {
+  return BackgroundColors.find((item) => item.id === backgroundColor).value;
 }
 
 export function getModel(modelID) {
   return Models.find((item) => item.model_id === modelID);
+}
+
+// TODO: refactor this so that it's fetched systematically
+export function getVoiceID(modelID) {
+  if (modelID === "asuna") {
+    return "en-US_female-00";
+  }
+
+  if (modelID === "satoshi") {
+    return "en-US_male-00";
+  }
+
+  return;
 }

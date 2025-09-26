@@ -59,9 +59,7 @@ async function chatSessions() {
     const {
       data: { data },
       error,
-    } = await api.get("/chat/sessions", {
-      withCredentials: true,
-    });
+    } = await api.get("/chat/sessions");
     return { data, error };
   } catch (error) {
     return { data: null, error: "Something went wrong." };
@@ -73,16 +71,10 @@ async function chatStart(message) {
     const {
       data: { data },
       error,
-    } = await api.post(
-      "/chat/start",
-      {
-        message,
-        language: "en-US",
-      },
-      {
-        withCredentials: true,
-      }
-    );
+    } = await api.post("/chat/start", {
+      message,
+      language: "en-US",
+    });
     return { data, error };
   } catch (error) {
     return { data: null, error: "Something went wrong." };
@@ -94,32 +86,25 @@ async function chatMessage(message, session_id) {
     const {
       data: { data },
       error,
-    } = await api.post(
-      `/chat/sessions/${session_id}/messages`,
-      {
-        message,
-        language: "en-US",
-      },
-      {
-        withCredentials: true,
-      }
-    );
+    } = await api.post(`/chat/sessions/${session_id}/messages`, {
+      message,
+      language: "en-US",
+    });
     return { data, error };
   } catch (error) {
     return { data: null, error: "Something went wrong." };
   }
 }
 
-async function chatMessageAudio(message) {
+async function chatMessageAudio(message, voice_id) {
   try {
     const { data, error } = await api.post(
       "/audio",
       {
         text: message,
-        language: "en",
+        voice_id,
       },
       {
-        withCredentials: true,
         responseType: "blob",
       }
     );
@@ -134,9 +119,50 @@ async function sessionGet(session_id) {
     const {
       data: { data },
       error,
-    } = await api.get(`/chat/sessions/${session_id}`, {
-      withCredentials: true,
+    } = await api.get(`/chat/sessions/${session_id}`);
+    return { data, error };
+  } catch (error) {
+    return { data: null, error: "Something went wrong." };
+  }
+}
+
+async function backgroundUpload(file) {
+  try {
+    const formData = new FormData();
+    formData.append("background", file);
+
+    const {
+      data: { data },
+      error,
+    } = await api.post("/user/settings/background", formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
     });
+    return { data, error };
+  } catch (error) {
+    return { data: null, error: "Something went wrong." };
+  }
+}
+
+async function userSettingsUpdate(settings = {}) {
+  try {
+    const {
+      data: { data },
+      error,
+    } = await api.patch("/user", settings);
+    return { data, error };
+  } catch (error) {
+    return { data: null, error: "Something went wrong." };
+  }
+}
+
+async function userSettingsGet() {
+  try {
+    const {
+      data: { data },
+      error,
+    } = await api.get("/user");
     return { data, error };
   } catch (error) {
     return { data: null, error: "Something went wrong." };
@@ -153,4 +179,7 @@ export default {
   chatMessage,
   chatMessageAudio,
   sessionGet,
+  userSettingsGet,
+  userSettingsUpdate,
+  backgroundUpload,
 };

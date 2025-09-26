@@ -13,6 +13,7 @@ import {
   Image,
   Input,
   InputGroup,
+  Spinner,
   Text,
   useBreakpointValue,
 } from "@chakra-ui/react";
@@ -25,7 +26,7 @@ import {
   AsunaIcon,
 } from "@/components/asuna";
 
-import { getModel, useColorModeSwitch } from "@/common/utils";
+import { getModel, getVoiceID, useColorModeSwitch } from "@/common/utils";
 import {
   Avatars,
   BackgroundColors,
@@ -146,8 +147,8 @@ function AsunaCustomizePage({
   settings,
   onUpdateAppSettings = () => {},
 }) {
-  function handleUpdate(value, message) {
-    onUpdateAppSettings(value);
+  function handleUpdate(value, message, onFinish = () => {}) {
+    onUpdateAppSettings(value, onFinish);
     if (message) {
       toaster.create({
         description: message,
@@ -177,7 +178,7 @@ function AsunaCustomizePage({
 
 function AsunaCustomizePageAvatar({ settings, onUpdate = () => {} }) {
   const colorModeSwitch = useColorModeSwitch();
-
+  const [loading, setLoading] = useState(false);
   const [avatarID, setAvatarID] = useState(settings.avatar_id);
 
   return (
@@ -202,7 +203,7 @@ function AsunaCustomizePageAvatar({ settings, onUpdate = () => {} }) {
                 opacity: "1",
               }}
               onClick={() => {
-                if (avatarID === avatar.avatar_id) return;
+                if (loading || avatarID === avatar.avatar_id) return;
                 setAvatarID(avatar.avatar_id);
               }}
             />
@@ -238,11 +239,16 @@ function AsunaCustomizePageAvatar({ settings, onUpdate = () => {} }) {
           variant="solid"
           text="Save changes"
           size="sm"
-          icon={<AsunaIcon.Save />}
-          disabled={avatarID === settings.avatar_id}
-          onClick={() =>
-            onUpdate({ avatar_id: avatarID }, "Your avatar has been updated.")
-          }
+          icon={loading ? <Spinner /> : <AsunaIcon.Save />}
+          disabled={loading || avatarID === settings.avatar_id}
+          onClick={() => {
+            setLoading(true);
+            onUpdate(
+              { avatar_id: avatarID, voice_id: getVoiceID(avatarID) },
+              "Your avatar has been updated.",
+              () => setLoading(false)
+            );
+          }}
         />
       </Flex>
     </>
@@ -252,8 +258,9 @@ function AsunaCustomizePageAvatar({ settings, onUpdate = () => {} }) {
 function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
   const colorModeSwitch = useColorModeSwitch();
 
-  const [backgroundColorID, setBackgroundColorID] = useState(
-    settings.background_color_id
+  const [loading, setLoading] = useState(false);
+  const [backgroundColor, setBackgroundColor] = useState(
+    settings.background_color
   );
   const [backgroundFile, setBackgroundFile] = useState(
     settings.background_file
@@ -277,7 +284,7 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
                 borderRadius="sm"
                 cursor="pointer"
                 backgroundColor={
-                  backgroundColorID === "default"
+                  backgroundColor === "default"
                     ? colorModeSwitch("gray.950", "gray.50")
                     : "transparent"
                 }
@@ -285,8 +292,8 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
                   backgroundColor: colorModeSwitch("gray.950", "gray.50"),
                 }}
                 onClick={() => {
-                  if (backgroundColorID === "default") return;
-                  setBackgroundColorID("default");
+                  if (backgroundColor === "default") return;
+                  setBackgroundColor("default");
                   setBackgroundFile(null);
                 }}>
                 <Flex flexDirection="row" gap="0.125rem">
@@ -317,7 +324,7 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
                   cursor="pointer"
                   width="40px"
                   backgroundColor={
-                    backgroundColorID === item.id
+                    backgroundColor === item.id
                       ? colorModeSwitch("gray.950", "gray.50")
                       : "transparent"
                   }
@@ -325,8 +332,8 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
                     backgroundColor: colorModeSwitch("gray.950", "gray.50"),
                   }}
                   onClick={() => {
-                    if (backgroundColorID === item.id) return;
-                    setBackgroundColorID(item.id);
+                    if (backgroundColor === item.id) return;
+                    setBackgroundColor(item.id);
                     setBackgroundFile(null);
                   }}>
                   <Flex flexDirection="row" gap="0.125rem">
@@ -355,7 +362,7 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
                   cursor="pointer"
                   width="40px"
                   backgroundColor={
-                    backgroundColorID === item.id
+                    backgroundColor === item.id
                       ? colorModeSwitch("gray.950", "gray.50")
                       : "transparent"
                   }
@@ -363,8 +370,8 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
                     backgroundColor: colorModeSwitch("gray.950", "gray.50"),
                   }}
                   onClick={() => {
-                    if (backgroundColorID === item.id) return;
-                    setBackgroundColorID(item.id);
+                    if (backgroundColor === item.id) return;
+                    setBackgroundColor(item.id);
                     setBackgroundFile(null);
                   }}>
                   <Flex flexDirection="row" gap="0.125rem">
@@ -386,7 +393,7 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
             <AsunaFileUpload
               onFileAccept={(file) => {
                 setBackgroundFile(file);
-                setBackgroundColorID(null);
+                setBackgroundColor(null);
               }}
             />
           </Flex>
@@ -398,18 +405,20 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
           variant="solid"
           text="Save changes"
           size="sm"
-          icon={<AsunaIcon.Save />}
+          icon={loading ? <Spinner /> : <AsunaIcon.Save />}
           disabled={
-            backgroundColorID === settings.background_color_id &&
-            !backgroundFile
+            loading ||
+            (backgroundColor === settings.background_color && !backgroundFile)
           }
           onClick={() => {
+            setLoading(true);
             onUpdate(
               {
-                background_color_id: backgroundColorID,
+                background_color: backgroundColor,
                 background_file: backgroundFile,
               },
-              "Your background has been updated."
+              "Your background has been updated.",
+              () => setLoading(false)
             );
           }}
         />
@@ -421,6 +430,7 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
 function AsunaCustomizePageModel({ settings, onUpdate = () => {} }) {
   const colorModeSwitch = useColorModeSwitch();
 
+  const [loading, setLoading] = useState(false);
   const [modelID, setModelID] = useState(settings.model_id);
   const [query, setQuery] = useState("");
 
@@ -433,28 +443,32 @@ function AsunaCustomizePageModel({ settings, onUpdate = () => {} }) {
           <Text textStyle="sm" fontWeight="bold">
             Selected model
           </Text>
-          <Flex
-            flexDirection="row"
-            gap="1rem"
-            padding="1rem"
-            backgroundColor={colorModeSwitch("gray.950", "gray.50")}
-            borderRadius="sm"
-            maxWidth="400px">
-            <Image
-              src={getModelIconURL(model.model_family)}
-              width="36px"
-              height="36px"
-            />
-            <Flex flexDirection="column" gap="0.25rem">
-              <Text textStyle="sm" fontWeight="bold">
-                {model.model_name}
-              </Text>
-              <Text textStyle="xs">{ModelFamilyName[model.model_family]}</Text>
+          {Boolean(model) && (
+            <Flex
+              flexDirection="row"
+              gap="1rem"
+              padding="1rem"
+              backgroundColor={colorModeSwitch("gray.950", "gray.50")}
+              borderRadius="sm"
+              maxWidth="400px">
+              <Image
+                src={getModelIconURL(model.model_family)}
+                width="36px"
+                height="36px"
+              />
+              <Flex flexDirection="column" gap="0.25rem">
+                <Text textStyle="sm" fontWeight="bold">
+                  {model.model_name}
+                </Text>
+                <Text textStyle="xs">
+                  {ModelFamilyName[model.model_family]}
+                </Text>
+              </Flex>
+              {/* <Flex marginLeft="auto" alignSelf="center">
+                {getModelSubscriptionTierBadge(model.subscription_tier)}
+              </Flex> */}
             </Flex>
-            <Flex marginLeft="auto" alignSelf="center">
-              {getModelSubscriptionTierBadge(model.subscription_tier)}
-            </Flex>
-          </Flex>
+          )}
         </Flex>
 
         <Flex flexDirection="column" gap="0.5rem">
@@ -497,7 +511,6 @@ function AsunaCustomizePageModel({ settings, onUpdate = () => {} }) {
                   gap="0.25rem"
                   padding="1rem"
                   width={{ base: "100%", sm: "100%", md: "210px" }}
-                  height="145px"
                   alignItems="center"
                   backgroundColor={colorModeSwitch("gray.950", "gray.50")}
                   borderRadius="sm"
@@ -507,6 +520,7 @@ function AsunaCustomizePageModel({ settings, onUpdate = () => {} }) {
                     opacity: "1",
                   }}
                   onClick={() => {
+                    if (loading) return;
                     setModelID(model.model_id);
                   }}>
                   <Box position="absolute" top="1rem" right="1rem">
@@ -523,9 +537,9 @@ function AsunaCustomizePageModel({ settings, onUpdate = () => {} }) {
                   <Text textStyle="xs">
                     {ModelFamilyName[model.model_family]}
                   </Text>
-                  <Flex marginTop="0.25rem">
+                  {/* <Flex marginTop="0.25rem">
                     {getModelSubscriptionTierBadge(model.subscription_tier)}
-                  </Flex>
+                  </Flex> */}
                 </Flex>
               ))}
           </Flex>
@@ -537,14 +551,16 @@ function AsunaCustomizePageModel({ settings, onUpdate = () => {} }) {
           variant="solid"
           text="Save changes"
           size="sm"
-          icon={<AsunaIcon.Save />}
-          disabled={modelID === settings.model_id}
+          icon={loading ? <Spinner /> : <AsunaIcon.Save />}
+          disabled={loading || modelID === settings.model_id}
           onClick={() => {
+            setLoading(true);
             onUpdate(
               {
                 model_id: modelID,
               },
-              "Your model has been updated."
+              "Your model has been updated.",
+              () => setLoading(false)
             );
           }}
         />

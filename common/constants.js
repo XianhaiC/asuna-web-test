@@ -16,19 +16,19 @@ export const ColorMode = {
 
 export const Avatars = [
   {
-    avatar_id: "default_female",
+    avatar_id: "asuna",
     avatar_name: "Asuna",
     avatar_name_localized: "アスナ",
-    vrm_url: "/vrm/default_female.vrm",
-    preview_url: "/img/default_female_transparent.png",
+    vrm_url: "/vrm/asuna.vrm",
+    preview_url: "/img/asuna_transparent.png",
     gender: Gender.FEMALE,
   },
   {
-    avatar_id: "default_male",
+    avatar_id: "satoshi",
     avatar_name: "Satoshi",
     avatar_name_localized: "サトシ",
-    vrm_url: "/vrm/default_male.vrm",
-    preview_url: "/img/default_male_transparent.png",
+    vrm_url: "/vrm/satoshi.vrm",
+    preview_url: "/img/satoshi_transparent.png",
     gender: Gender.MALE,
   },
 ];
@@ -235,41 +235,41 @@ export const Models = [
   },
 
   // anthropic
-  {
-    model_id: "claude-opus-4.1",
-    model_name: "Claude Opus 4.1",
-    model_family: ModelFamily.ANTHROPIC,
-    subscription_tier: SubscriptionTier.ULTRA,
-    tags: "anthropic",
-  },
-  {
-    model_id: "claude-opus-4",
-    model_name: "Claude Opus 4",
-    model_family: ModelFamily.ANTHROPIC,
-    subscription_tier: SubscriptionTier.ULTRA,
-    tags: "anthropic",
-  },
-  {
-    model_id: "claude-sonnet-4",
-    model_name: "Claude Sonnet 4",
-    model_family: ModelFamily.ANTHROPIC,
-    subscription_tier: SubscriptionTier.PRO,
-    tags: "anthropic",
-  },
-  {
-    model_id: "claude-sonnet-3.7",
-    model_name: "Claude Sonnet 3.7",
-    model_family: ModelFamily.ANTHROPIC,
-    subscription_tier: SubscriptionTier.PRO,
-    tags: "anthropic",
-  },
-  {
-    model_id: "claude-sonnet-3.5",
-    model_name: "Claude Sonnet 3.5",
-    model_family: ModelFamily.ANTHROPIC,
-    subscription_tier: SubscriptionTier.PRO,
-    tags: "anthropic",
-  },
+  // {
+  //   model_id: "claude-opus-4.1",
+  //   model_name: "Claude Opus 4.1",
+  //   model_family: ModelFamily.ANTHROPIC,
+  //   subscription_tier: SubscriptionTier.ULTRA,
+  //   tags: "anthropic",
+  // },
+  // {
+  //   model_id: "claude-opus-4",
+  //   model_name: "Claude Opus 4",
+  //   model_family: ModelFamily.ANTHROPIC,
+  //   subscription_tier: SubscriptionTier.ULTRA,
+  //   tags: "anthropic",
+  // },
+  // {
+  //   model_id: "claude-sonnet-4",
+  //   model_name: "Claude Sonnet 4",
+  //   model_family: ModelFamily.ANTHROPIC,
+  //   subscription_tier: SubscriptionTier.PRO,
+  //   tags: "anthropic",
+  // },
+  // {
+  //   model_id: "claude-sonnet-3.7",
+  //   model_name: "Claude Sonnet 3.7",
+  //   model_family: ModelFamily.ANTHROPIC,
+  //   subscription_tier: SubscriptionTier.PRO,
+  //   tags: "anthropic",
+  // },
+  // {
+  //   model_id: "claude-sonnet-3.5",
+  //   model_name: "Claude Sonnet 3.5",
+  //   model_family: ModelFamily.ANTHROPIC,
+  //   subscription_tier: SubscriptionTier.PRO,
+  //   tags: "anthropic",
+  // },
   {
     model_id: "claude-haiku-3.5",
     model_name: "Claude Haiku 3.5",
@@ -277,13 +277,13 @@ export const Models = [
     subscription_tier: SubscriptionTier.FREE,
     tags: "anthropic",
   },
-  {
-    model_id: "claude-opus-3",
-    model_name: "Claude Opus 3",
-    model_family: ModelFamily.ANTHROPIC,
-    subscription_tier: SubscriptionTier.PRO,
-    tags: "anthropic",
-  },
+  // {
+  //   model_id: "claude-opus-3",
+  //   model_name: "Claude Opus 3",
+  //   model_family: ModelFamily.ANTHROPIC,
+  //   subscription_tier: SubscriptionTier.PRO,
+  //   tags: "anthropic",
+  // },
   {
     model_id: "claude-sonnet-3",
     model_name: "Claude Sonnet 3",
@@ -341,7 +341,7 @@ export const Models = [
   },
   {
     model_id: "qwen3-235b-a22b-2507",
-    model_name: "Qwen3 235B A22B",
+    model_name: "Qwen3 235B",
     model_family: ModelFamily.QWEN,
     subscription_tier: SubscriptionTier.FREE,
     tags: "alibaba",

@@ -144,9 +144,9 @@ function LayoutMainNavigationInner({
             paddingBottom="1rem">
             {sessions.map((session) => (
               <LayoutMainNavigationChatHistoryItem
-                key={session.session_id}
+                key={session.id}
                 text={session.session_name}
-                onClick={() => onUpdateSession(session.session_id)}
+                onClick={() => onUpdateSession(session.id)}
               />
             ))}
           </Flex>
