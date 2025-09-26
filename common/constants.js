@@ -342,28 +342,28 @@ export const Models = [
 
   // qwen
   {
-    model_id: "qwen3-coder-480b-a35b",
+    model_id: "us.qwen.qwen3-coder-480b-a35b-v1:0",
     model_name: "Qwen3 Coder 480B",
     model_family: ModelFamily.QWEN,
     subscription_tier: SubscriptionTier.FREE,
     tags: "alibaba",
   },
   {
-    model_id: "qwen3-235b-a22b-2507",
+    model_id: "us.qwen.qwen3-235b-a22b-2507-v1:0",
     model_name: "Qwen3 235B",
     model_family: ModelFamily.QWEN,
     subscription_tier: SubscriptionTier.FREE,
     tags: "alibaba",
   },
   {
-    model_id: "qwen3-coder-30b-a3b",
+    model_id: "us.qwen.qwen3-coder-30b-a3b-v1:0",
     model_name: "Qwen3 Coder 30B",
     model_family: ModelFamily.QWEN,
     subscription_tier: SubscriptionTier.FREE,
     tags: "alibaba",
   },
   {
-    model_id: "qwen3-32b",
+    model_id: "us.qwen.qwen3-32b-v1:0",
     model_name: "Qwen3 32B",
     model_family: ModelFamily.QWEN,
     subscription_tier: SubscriptionTier.FREE,
