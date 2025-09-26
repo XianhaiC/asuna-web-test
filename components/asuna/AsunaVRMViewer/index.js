@@ -17,6 +17,8 @@ export default function AsunaVRMViewer({ avatarID, onLoaded = () => {} }) {
       // TODO: fetch the VRM file
       const avatar = Avatars.find((avatar) => avatar.avatar_id === avatarID);
 
+      if (!avatar) return;
+
       await viewer.loadVRM(avatar.vrm_url);
 
       onLoaded(viewer);

@@ -17,7 +17,7 @@ import {
   Text,
   useBreakpointValue,
 } from "@chakra-ui/react";
-import { toaster, Toaster } from "@/components/chakra/toaster";
+import { Toaster } from "@/components/chakra/toaster";
 
 import {
   AsunaButton,
@@ -46,7 +46,7 @@ const CustomizePage = {
 
 // need this for smooth transitions
 const CustomizePageHeight = {
-  [CustomizePage.AVATAR]: { base: "auto", sm: "auto", md: "453px" },
+  [CustomizePage.AVATAR]: { base: "auto", sm: "auto", md: "480px" },
   [CustomizePage.BACKGROUND]: { base: "auto", sm: "auto", md: "428px" },
   [CustomizePage.MODEL]: { base: "auto", sm: "auto", md: "576px" },
 };
@@ -148,13 +148,7 @@ function AsunaCustomizePage({
   onUpdateAppSettings = () => {},
 }) {
   function handleUpdate(value, message, onFinish = () => {}) {
-    onUpdateAppSettings(value, onFinish);
-    if (message) {
-      toaster.create({
-        description: message,
-        type: "info",
-      });
-    }
+    onUpdateAppSettings(value, message, onFinish);
   }
 
   switch (page) {
@@ -230,6 +224,17 @@ function AsunaCustomizePageAvatar({ settings, onUpdate = () => {} }) {
               )}
               {avatar.avatar_name}
             </Text>
+            <Flex flexDirection="row" justifyContent="center">
+              <AsunaButton
+                variant="subtle"
+                icon={<AsunaIcon.Play />}
+                text="Preview"
+                onClick={() => {
+                  const audio = new Audio(avatar.audio_preview_url);
+                  audio.play();
+                }}
+              />
+            </Flex>
           </Flex>
         ))}
       </Flex>

@@ -14,26 +14,52 @@ import {
 } from "@/components/asuna";
 
 import API from "@/api";
-import { getVoiceID } from "@/common/utils";
 
 export default function Home() {
-  const [appSettings, setAppSettings] = useState({
-    // avatar_id: "asuna",
-    // background_color: "default",
-    // background_file: null,
-    // model_id: "llama-4-maverick-17b",
-    // voice_id: "en-US_female-00",
-  });
+  const [loading, setLoading] = useState(false);
+  const [viewer, setViewer] = useState(null);
+  const [appSettings, setAppSettings] = useState({});
+  const [userSettings, setUserSettings] = useState({});
+  const [sessions, setSessions] = useState([]);
+  const [sessionID, setSessionID] = useState(null);
+  const [sessionHistory, setSessionHistory] = useState([]);
 
-  const [userSettings, setUserSettings] = useState({
-    // email: "eric@asuna.ai",
-    // display_name: "Eric Liu",
-    // profile_pic_url: "/mock/avatar.jpg",
-    // "notifications.updates": true,
-    // "notifications.promotions": false,
-  });
+  useEffect(() => {
+    async function initialize() {
+      // get all chat sessions
+      const { data: dataChat } = await API.chatSessions();
+      setSessions(dataChat.sessions);
 
-  async function handleUpdateAppSettings(appSettingsNew, onFinish = () => {}) {
+      const { data: dataUser } = await API.userSettingsGet();
+      const { profile: userSettings, settings: appSettings } = dataUser;
+
+      setUserSettings({
+        email: userSettings.email,
+        display_name: userSettings.display_name,
+        ["notifications.updates"]: userSettings.notifications_updates ?? false,
+        ["notifications.promotions"]:
+          userSettings.notifications_promotions ?? false,
+      });
+
+      setAppSettings({
+        avatar_id: appSettings.avatar_id,
+        background_color: appSettings.background_color,
+        color_scheme: appSettings.color_scheme,
+        custom_background_url: appSettings.custom_background_url,
+        language: appSettings.language,
+        model_id: appSettings.model_id,
+        voice_id: appSettings.voice_id,
+      });
+    }
+
+    initialize();
+  }, []);
+
+  async function handleUpdateAppSettings(
+    appSettingsNew,
+    message,
+    onFinish = () => {}
+  ) {
     const avatar_id = appSettingsNew.avatar_id;
     const voice_id = appSettingsNew.voice_id;
     const model_id = appSettingsNew.model_id;
@@ -57,14 +83,19 @@ export default function Home() {
       }).filter(([_, v]) => v !== undefined)
     );
 
-    console.log(updateData);
-
     const { data, error } = await API.userSettingsUpdate(updateData);
 
     setAppSettings({
       ...appSettings,
       ...appSettingsNew,
     });
+
+    if (message) {
+      toaster.create({
+        description: message,
+        type: "info",
+      });
+    }
 
     onFinish();
   }
@@ -76,7 +107,7 @@ export default function Home() {
       userSettingsNew["notifications.promotions"];
 
     const { data, error } = await API.userSettingsUpdate({
-      full_name: display_name,
+      display_name,
       notifications_updates,
       notifications_promotions,
     });
@@ -86,41 +117,6 @@ export default function Home() {
       ...userSettingsNew,
     });
   }
-
-  const [loading, setLoading] = useState(false);
-  const [viewer, setViewer] = useState(null);
-
-  const [sessions, setSessions] = useState([]);
-  const [sessionID, setSessionID] = useState(null);
-  const [sessionHistory, setSessionHistory] = useState([]);
-
-  useEffect(() => {
-    async function initialize() {
-      // get all chat sessions
-      const { data: dataChat } = await API.chatSessions();
-      setSessions(dataChat.sessions);
-
-      const { data: dataUser } = await API.userSettingsGet();
-      const { profile: userSettings, settings: appSettings } = dataUser;
-
-      setUserSettings({});
-
-      setAppSettings({
-        avatar_id: appSettings.avatar_id,
-        background_color: appSettings.background_color,
-        color_scheme: appSettings.color_scheme,
-        custom_background_url: appSettings.custom_background_url,
-        language: appSettings.language,
-        model_id: appSettings.model_id,
-        voice_id: appSettings.voice_id,
-      });
-
-      console.log("userSettings", userSettings);
-      console.log("appSettings", appSettings);
-    }
-
-    initialize();
-  }, []);
 
   async function handleNewChat() {
     // there isn't an existing session to clear out

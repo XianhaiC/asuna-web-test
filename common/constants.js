@@ -21,6 +21,7 @@ export const Avatars = [
     avatar_name_localized: "アスナ",
     vrm_url: "/vrm/asuna.vrm",
     preview_url: "/img/asuna_transparent.png",
+    audio_preview_url: "/audio/asuna_preview.wav",
     gender: Gender.FEMALE,
   },
   {
@@ -29,6 +30,7 @@ export const Avatars = [
     avatar_name_localized: "サトシ",
     vrm_url: "/vrm/satoshi.vrm",
     preview_url: "/img/satoshi_transparent.png",
+    audio_preview_url: "/audio/satoshi_preview.wav",
     gender: Gender.MALE,
   },
 ];
