@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 import {
   CloseButton,
   Dialog,
   Editable,
   Flex,
+  Spinner,
   Switch,
   Table,
   Text,
@@ -24,6 +26,7 @@ import {
 import { AuthProvider } from "@/common/constants";
 import { MOCK_BILLING } from "@/common/mock";
 import { useColorModeSwitch } from "@/common/utils";
+import API from "@/api";
 
 const SettingsPage = {
   BASIC_INFO: "BASIC_INFO",
@@ -42,8 +45,7 @@ export default function AsunaSettings({
   onUpdateUserSettings = () => {},
 }) {
   const colorModeSwitch = useColorModeSwitch();
-
-  const [page, setPage] = useState(SettingsPage.BASIC_INFO);
+  const [page, _setPage] = useState(SettingsPage.BASIC_INFO);
 
   return (
     <>
@@ -160,6 +162,23 @@ function AsunaSettingsPageBasicInfo({ settings, onUpdate = () => {} }) {
   const [notificationsPromotions, setNotificationsPromotions] = useState(
     settings["notifications.promotions"]
   );
+  const [loading, setLoading] = useState(false);
+  const [loadingLogOut, setLoadingLogOut] = useState(false);
+
+  const router = useRouter();
+
+  async function handleLogOut() {
+    setLoadingLogOut(true);
+
+    const { data, error } = await API.authLogOut();
+
+    if (error) {
+      setLoadingLogOut(false);
+      return;
+    }
+
+    router.push("/auth");
+  }
 
   return (
     <Flex flexDirection="column" gap="2rem">
@@ -240,29 +259,41 @@ function AsunaSettingsPageBasicInfo({ settings, onUpdate = () => {} }) {
         </Switch.Root>
       </Flex>
 
-      <Flex flexDirection="row" marginTop="auto">
+      <Flex flexDirection="row" marginTop="auto" gap="1rem">
         <AsunaButton
           variant="solid"
           text="Save changes"
           size="sm"
-          icon={<AsunaIcon.Save />}
+          icon={loading ? <Spinner /> : <AsunaIcon.Save />}
           disabled={
+            loading ||
+            loadingLogOut ||
             (displayName.trim() === settings.display_name &&
               notificationsUpdates === settings["notifications.updates"] &&
               notificationsPromotions ===
                 settings["notifications.promotions"]) ||
             !displayName.trim().length
           }
-          onClick={() =>
+          onClick={() => {
+            setLoading(true);
             onUpdate(
               {
                 display_name: displayName,
                 "notifications.updates": notificationsUpdates,
                 "notifications.promotions": notificationsPromotions,
               },
-              "Your information has been updated."
-            )
-          }
+              "Your information has been updated.",
+              () => setLoading(false)
+            );
+          }}
+        />
+        <AsunaButton
+          variant="subtle"
+          text="Log out"
+          size="sm"
+          icon={loadingLogOut ? <Spinner /> : null}
+          disabled={loadingLogOut}
+          onClick={handleLogOut}
         />
       </Flex>
     </Flex>

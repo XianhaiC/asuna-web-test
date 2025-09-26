@@ -5,7 +5,7 @@ const api = axios.create({
   withCredentials: true,
 });
 
-async function authSignup(email, password) {
+async function authSignUp(email, password) {
   try {
     const { data, error } = await api.post("/auth/signup", {
       email,
@@ -17,7 +17,7 @@ async function authSignup(email, password) {
   }
 }
 
-async function authLogin(email, password) {
+async function authLogIn(email, password) {
   try {
     const { data, error } = await api.post("/auth/login", {
       email,
@@ -26,6 +26,15 @@ async function authLogin(email, password) {
     return { data, error };
   } catch (error) {
     return { data: null, error: "Invalid email or password." };
+  }
+}
+
+async function authLogOut() {
+  try {
+    const { data, error } = await api.post("/auth/logout");
+    return { data, error };
+  } catch (error) {
+    return { data: null, error: "Something went wrong." };
   }
 }
 
@@ -171,8 +180,9 @@ async function userSettingsGet() {
 }
 
 export default {
-  authSignup,
-  authLogin,
+  authSignUp,
+  authLogIn,
+  authLogOut,
   authMe,
   authMeProxied,
   chatSessions,

@@ -60,7 +60,7 @@ function AuthPageLogin({ onSignUp = () => {} }) {
     }
 
     setLoading(true);
-    const { data, error } = await API.authLogin(email, password);
+    const { data, error } = await API.authLogIn(email, password);
 
     if (error) {
       setErrorMessage(error);
@@ -230,7 +230,7 @@ function AuthPageSignUp({ onBack = () => {} }) {
 
     setLoading(true);
 
-    const { data, error } = await API.authSignup(email, password);
+    const { data, error } = await API.authSignUp(email, password);
 
     if (error) {
       setErrorMessage(error);
