@@ -13,6 +13,7 @@ import {
   AsunaAvatar,
   AsunaColorModeButton,
   AsunaCustomize,
+  AsunaDynamicText,
   AsunaIcon,
   AsunaIconButton,
   AsunaLogo,
@@ -147,6 +148,7 @@ function LayoutMainNavigationInner({
                 key={session.id}
                 text={session.session_name}
                 onClick={() => onUpdateSession(session.id)}
+                animateText={session.animate_text}
               />
             ))}
           </Flex>
@@ -232,7 +234,11 @@ function LayoutMainNavigationAvatarButton({ account, onClick = () => {} }) {
   );
 }
 
-function LayoutMainNavigationChatHistoryItem({ text, onClick = () => {} }) {
+function LayoutMainNavigationChatHistoryItem({
+  text,
+  animateText = false,
+  onClick = () => {},
+}) {
   const colorModeSwitch = useColorModeSwitch();
   return (
     <Flex
@@ -254,7 +260,7 @@ function LayoutMainNavigationChatHistoryItem({ text, onClick = () => {} }) {
         whiteSpace="nowrap"
         textOverflow="ellipsis"
         overflow="hidden">
-        {text}
+        {animateText ? <AsunaDynamicText text={text} /> : text}
       </Text>
     </Flex>
   );

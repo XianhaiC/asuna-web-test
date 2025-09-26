@@ -146,7 +146,7 @@ export default function Home() {
       const { user_message, assistant_message, session } = data;
       const { id } = session;
       setSessionID(id);
-      setSessions([session, ...sessions]);
+      setSessions([{ ...session, animate_text: true }, ...sessions]);
       setSessionHistory([...sessionHistory, user_message, assistant_message]);
 
       await handleChatAudio(assistant_message.content);
