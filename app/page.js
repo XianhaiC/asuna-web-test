@@ -29,13 +29,20 @@ export default function Home() {
 
   useEffect(() => {
     async function initialize() {
-      // get all chat sessions
-      const { data: dataChat } = await API.chatSessions();
+      const results = await Promise.all([
+        API.chatSessions(),
+        API.userSettingsGet(),
+      ]);
+
+      if (results[0].error || results[1].error) {
+        return handleGenericError();
+      }
+
+      const { data: dataChat } = results[0];
       setSessions(dataChat.sessions);
 
-      const { data: dataUser } = await API.userSettingsGet();
+      const { data: dataUser } = results[1];
       const { profile: userSettings, settings: appSettings } = dataUser;
-
       setUserSettings({
         email: userSettings.email,
         display_name: userSettings.display_name,
@@ -43,7 +50,6 @@ export default function Home() {
         ["notifications.promotions"]:
           userSettings.notifications_promotions ?? false,
       });
-
       setAppSettings({
         avatar_id: appSettings.avatar_id,
         background_color: appSettings.background_color,
@@ -71,9 +77,18 @@ export default function Home() {
 
     let custom_background_url = undefined;
     if (background_file) {
-      const { data: dataBg } = await API.backgroundUpload(background_file);
-      const { custom_background_url: customBackgroundURL } = dataBg;
-      custom_background_url = customBackgroundURL;
+      const { data: dataBg, error: errorBg } = await API.backgroundUpload(
+        background_file
+      );
+
+      if (errorBg) {
+        handleGenericError();
+      }
+
+      if (dataBg) {
+        const { custom_background_url: customBackgroundURL } = dataBg;
+        custom_background_url = customBackgroundURL;
+      }
     }
 
     const updateData = Object.fromEntries(
@@ -87,6 +102,10 @@ export default function Home() {
     );
 
     const { data, error } = await API.userSettingsUpdate(updateData);
+
+    if (error) {
+      return handleGenericError();
+    }
 
     setAppSettings({
       ...appSettings,
@@ -114,6 +133,10 @@ export default function Home() {
       notifications_updates,
       notifications_promotions,
     });
+
+    if (error) {
+      return handleGenericError();
+    }
 
     setUserSettings({
       ...userSettings,
@@ -143,35 +166,54 @@ export default function Home() {
   async function handleChat(message) {
     // create a session first if needed
     if (!sessionID) {
-      const { data } = await API.chatStart(message, {
+      const { data, error: errorChatStart } = await API.chatStart(message, {
         avatar_id: appSettings.avatar_id,
         model_id: appSettings.model_id,
       });
+
+      if (errorChatStart) {
+        return handleGenericError();
+      }
+
       const { user_message, assistant_message, session } = data;
       const { id } = session;
       setSessionID(id);
       setSessions([{ ...session, animate_text: true }, ...sessions]);
       setSessionHistory([...sessionHistory, user_message, assistant_message]);
-
       await handleChatAudio(assistant_message.content);
-
       return;
     }
 
-    const { data } = await API.chatMessage(message, sessionID, {
-      avatar_id: appSettings.avatar_id,
-      model_id: appSettings.model_id,
-    });
+    const { data, error: errorChatMessage } = await API.chatMessage(
+      message,
+      sessionID,
+      {
+        avatar_id: appSettings.avatar_id,
+        model_id: appSettings.model_id,
+      }
+    );
+
+    if (errorChatMessage) {
+      return handleGenericError();
+    }
+
     const { user_message, assistant_message } = data;
     setSessionHistory([...sessionHistory, user_message, assistant_message]);
-
     setChatText(assistant_message.content);
-
     await handleChatAudio(assistant_message.content);
+    return;
   }
 
   async function handleChatAudio(message) {
-    const { data } = await API.chatMessageAudio(message, appSettings.voice_id);
+    const { data, error } = await API.chatMessageAudio(
+      message,
+      appSettings.voice_id
+    );
+
+    if (error) {
+      return handleGenericError();
+    }
+
     const audio = new Audio(URL.createObjectURL(data));
     setChatAudio(audio);
     viewer.model.speak(audio);
@@ -182,17 +224,21 @@ export default function Home() {
 
     setLoading(true);
 
-    const { data } = await API.sessionGet(sessionIDNew);
+    const { data, error } = await API.sessionGet(sessionIDNew);
+
+    if (error) {
+      return handleGenericError();
+    }
+
     const { chat_history, session_name } = data;
     setSessionID(sessionIDNew);
     setSessionHistory(chat_history);
+    setLoading(false);
 
     toaster.create({
       description: `Changed to "${session_name}".`,
       type: "info",
     });
-
-    setLoading(false);
   }
 
   function handleOnAudioPlay() {
@@ -207,6 +253,13 @@ export default function Home() {
     setChatAudioStop(true);
   }
 
+  function handleGenericError() {
+    toaster.create({
+      description: "Something went wrong.",
+      type: "info",
+    });
+  }
+
   return (
     <>
       <LayoutMain
@@ -219,7 +272,7 @@ export default function Home() {
         onNewChat={handleNewChat}>
         {loading && <AsunaLoadingOverview />}
         <AsunaVRMViewer
-          avatarID={"asuna"}
+          avatarID={appSettings.avatar_id}
           onLoaded={(_viewer) => setViewer(_viewer)}
         />
         {Boolean(viewer) && (
