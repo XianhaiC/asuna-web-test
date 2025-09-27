@@ -131,7 +131,7 @@ export default function Home() {
 
     await delay(500);
     toaster.create({
-      description: `Started new chat.`,
+      description: "Started new chat.",
       type: "info",
     });
 
