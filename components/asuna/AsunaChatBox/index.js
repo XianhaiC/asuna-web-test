@@ -2,14 +2,18 @@
 
 import { useState } from "react";
 
-import { Box, Flex, Spinner } from "@chakra-ui/react";
+import { Box, Flex, Spinner, Text } from "@chakra-ui/react";
 
-import { AsunaIcon, AsunaIconButton } from "@/components/asuna";
+import {
+  AsunaDynamicText,
+  AsunaIcon,
+  AsunaIconButton,
+} from "@/components/asuna";
 
 import styles from "./styles.module.css";
 import delay from "delay";
 
-export default function AsunaChatBox({ onChat = async () => {} }) {
+export default function AsunaChatBox({ text, onChat = async () => {} }) {
   const [value, setValue] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -34,19 +38,35 @@ export default function AsunaChatBox({ onChat = async () => {} }) {
       <Flex
         position="absolute"
         flexDirection="column"
+        gap="1rem"
         width="auto"
         maxWidth="450px"
         bottom="4rem"
         left="1rem"
         right="1rem"
         margin="0 auto">
+        {text && (
+          <Flex
+            flexDirection="row"
+            padding="1rem"
+            backgroundColor="rgba(0, 0, 0, 0.5)"
+            backdropFilter="blur(2px)"
+            borderRadius="sm"
+            maxHeight="92px">
+            <Flex flexDirection="row" overflowY="scroll">
+              <Text textStyle="sm">
+                <AsunaDynamicText text={text} />
+              </Text>
+            </Flex>
+          </Flex>
+        )}
         <Flex
           flexDirection="row"
           alignItems="center"
           width="100%"
           borderRadius="sm"
           backgroundColor="rgba(0, 0, 0, 0.25)"
-          backdropFilter="blur(10px)">
+          backdropFilter="blur(2px)">
           <input
             type="text"
             className={styles.container}

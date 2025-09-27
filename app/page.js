@@ -23,6 +23,7 @@ export default function Home() {
   const [sessions, setSessions] = useState([]);
   const [sessionID, setSessionID] = useState(null);
   const [sessionHistory, setSessionHistory] = useState([]);
+  const [chatText, setChatText] = useState(null);
 
   useEffect(() => {
     async function initialize() {
@@ -126,6 +127,7 @@ export default function Home() {
 
     setSessionID(null);
     setSessionHistory([]);
+    setChatText(null);
 
     await delay(500);
     toaster.create({
@@ -160,6 +162,8 @@ export default function Home() {
     });
     const { user_message, assistant_message } = data;
     setSessionHistory([...sessionHistory, user_message, assistant_message]);
+
+    setChatText(assistant_message.content);
 
     await handleChatAudio(assistant_message.content);
   }
@@ -201,9 +205,11 @@ export default function Home() {
         {loading && <AsunaLoadingOverview />}
         <AsunaVRMViewer
           avatarID={appSettings.avatar_id}
-          onLoaded={(viewer) => setViewer(viewer)}
+          onLoaded={(_viewer) => setViewer(_viewer)}
         />
-        {Boolean(viewer) && <AsunaChatBox onChat={handleChat} />}
+        {Boolean(viewer) && (
+          <AsunaChatBox text={chatText} onChat={handleChat} />
+        )}
         {Boolean(viewer) && (
           <AsunaChatSession sessionHistory={sessionHistory} />
         )}

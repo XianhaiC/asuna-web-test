@@ -16,5 +16,10 @@ export default function AsunaDynamicText({ text, onFinish = () => {} }) {
     return () => clearInterval(interval);
   }, [index, setIndex]);
 
+  // restart animation whenever the text changes
+  useEffect(() => {
+    setIndex(0);
+  }, [text]);
+
   return text.slice(0, index);
 }
