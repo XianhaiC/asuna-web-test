@@ -59,6 +59,10 @@ export default class ThreeJSModel {
     });
   }
 
+  async stop() {
+    this._lipSync.stopAudio();
+  }
+
   update(delta) {
     if (this._lipSync) {
       const { volume } = this._lipSync.update();

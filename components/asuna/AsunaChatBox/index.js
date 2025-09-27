@@ -11,9 +11,14 @@ import {
 } from "@/components/asuna";
 
 import styles from "./styles.module.css";
-import delay from "delay";
 
-export default function AsunaChatBox({ text, onChat = async () => {} }) {
+export default function AsunaChatBox({
+  text,
+  audioStop = false,
+  onChat = async () => {},
+  onAudioPlay = () => {},
+  onAudioStop = () => {},
+}) {
   const [value, setValue] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -46,17 +51,30 @@ export default function AsunaChatBox({ text, onChat = async () => {} }) {
         right="1rem"
         margin="0 auto">
         {text && (
-          <Flex
-            flexDirection="row"
-            padding="1rem"
-            backgroundColor="rgba(0, 0, 0, 0.5)"
-            backdropFilter="blur(2px)"
-            borderRadius="sm"
-            maxHeight="92px">
-            <Flex flexDirection="row" overflowY="scroll">
-              <Text textStyle="sm">
-                <AsunaDynamicText text={text} />
-              </Text>
+          <Flex flexDirection="row" gap="0.5rem">
+            <AsunaIconButton
+              icon={
+                audioStop ? (
+                  <AsunaIcon.Play color="white" onClick={onAudioPlay} />
+                ) : (
+                  <AsunaIcon.Stop color="white" onClick={onAudioStop} />
+                )
+              }
+              backgroundColor="rgba(0, 0, 0, 0.5)"
+              backdropFilter="blur(2px)"
+            />
+            <Flex
+              flexDirection="row"
+              padding="1rem"
+              backgroundColor="rgba(0, 0, 0, 0.5)"
+              backdropFilter="blur(2px)"
+              borderRadius="sm"
+              maxHeight="92px">
+              <Flex flexDirection="row" overflowY="scroll">
+                <Text textStyle="sm">
+                  <AsunaDynamicText text={text} />
+                </Text>
+              </Flex>
             </Flex>
           </Flex>
         )}

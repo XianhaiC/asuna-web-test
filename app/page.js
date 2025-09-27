@@ -24,6 +24,8 @@ export default function Home() {
   const [sessionID, setSessionID] = useState(null);
   const [sessionHistory, setSessionHistory] = useState([]);
   const [chatText, setChatText] = useState(null);
+  const [chatAudio, setChatAudio] = useState(null);
+  const [chatAudioStop, setChatAudioStop] = useState(false);
 
   useEffect(() => {
     async function initialize() {
@@ -171,6 +173,7 @@ export default function Home() {
   async function handleChatAudio(message) {
     const { data } = await API.chatMessageAudio(message, appSettings.voice_id);
     const audio = new Audio(URL.createObjectURL(data));
+    setChatAudio(audio);
     viewer.model.speak(audio);
   }
 
@@ -192,6 +195,18 @@ export default function Home() {
     setLoading(false);
   }
 
+  function handleOnAudioPlay() {
+    if (chatAudio) {
+      viewer.model.speak(chatAudio);
+      setChatAudioStop(false);
+    }
+  }
+
+  function handleOnAudioStop() {
+    viewer.model.stop();
+    setChatAudioStop(true);
+  }
+
   return (
     <>
       <LayoutMain
@@ -204,11 +219,17 @@ export default function Home() {
         onNewChat={handleNewChat}>
         {loading && <AsunaLoadingOverview />}
         <AsunaVRMViewer
-          avatarID={appSettings.avatar_id}
+          avatarID={"asuna"}
           onLoaded={(_viewer) => setViewer(_viewer)}
         />
         {Boolean(viewer) && (
-          <AsunaChatBox text={chatText} onChat={handleChat} />
+          <AsunaChatBox
+            text={chatText}
+            onChat={handleChat}
+            audioStop={chatAudioStop}
+            onAudioPlay={handleOnAudioPlay}
+            onAudioStop={handleOnAudioStop}
+          />
         )}
         {Boolean(viewer) && (
           <AsunaChatSession sessionHistory={sessionHistory} />
