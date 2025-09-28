@@ -129,14 +129,8 @@ function AsunaSettingsPage({
   userSettings,
   onUpdateUserSettings = () => {},
 }) {
-  function handleUpdate(value, message) {
-    onUpdateUserSettings(value);
-    if (message) {
-      toaster.create({
-        description: message,
-        type: "info",
-      });
-    }
+  function handleUpdate(value, message, onFinish = () => {}) {
+    onUpdateUserSettings(value, message, onFinish);
   }
 
   switch (page) {
@@ -268,11 +262,11 @@ function AsunaSettingsPageBasicInfo({ settings, onUpdate = () => {} }) {
           disabled={
             loading ||
             loadingLogOut ||
+            !displayName ||
+            !displayName.trim().length ||
             (displayName.trim() === settings.display_name &&
               notificationsUpdates === settings["notifications.updates"] &&
-              notificationsPromotions ===
-                settings["notifications.promotions"]) ||
-            !displayName.trim().length
+              notificationsPromotions === settings["notifications.promotions"])
           }
           onClick={() => {
             setLoading(true);

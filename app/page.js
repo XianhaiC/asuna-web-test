@@ -122,7 +122,11 @@ export default function Home() {
     onFinish();
   }
 
-  async function handleUpdateUserSettings(userSettingsNew) {
+  async function handleUpdateUserSettings(
+    userSettingsNew,
+    message,
+    onFinish = () => {}
+  ) {
     const display_name = userSettingsNew.display_name;
     const notifications_updates = userSettingsNew["notifications.updates"];
     const notifications_promotions =
@@ -138,10 +142,19 @@ export default function Home() {
       return handleGenericError();
     }
 
+    if (message) {
+      toaster.create({
+        description: message,
+        type: "info",
+      });
+    }
+
     setUserSettings({
       ...userSettings,
       ...userSettingsNew,
     });
+
+    onFinish();
   }
 
   async function handleNewChat() {
