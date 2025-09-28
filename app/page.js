@@ -180,6 +180,7 @@ export default function Home() {
       setSessionID(id);
       setSessions([{ ...session, animate_text: true }, ...sessions]);
       setSessionHistory([...sessionHistory, user_message, assistant_message]);
+      setChatText(assistant_message.content);
       await handleChatAudio(assistant_message.content);
       return;
     }
