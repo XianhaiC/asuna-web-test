@@ -154,6 +154,12 @@ export default function Home() {
     setSessionHistory([]);
     setChatText(null);
 
+    if (chatAudio) {
+      viewer.model.stop();
+      setChatAudio(null);
+      setChatAudioStop(true);
+    }
+
     await delay(500);
     toaster.create({
       description: "Started new chat.",
