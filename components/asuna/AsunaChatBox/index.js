@@ -68,10 +68,9 @@ export default function AsunaChatBox({
               padding="1rem"
               backgroundColor="rgba(0, 0, 0, 0.5)"
               backdropFilter="blur(2px)"
-              borderRadius="sm"
-              maxHeight="92px">
+              borderRadius="sm">
               <Flex flexDirection="row" overflowY="scroll">
-                <Text textStyle="sm">
+                <Text textStyle="sm" color="white">
                   <AsunaDynamicText text={text} />
                 </Text>
               </Flex>

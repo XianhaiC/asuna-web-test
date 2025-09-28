@@ -25,7 +25,7 @@ export default function Home() {
   const [sessionHistory, setSessionHistory] = useState([]);
   const [chatText, setChatText] = useState(null);
   const [chatAudio, setChatAudio] = useState(null);
-  const [chatAudioStop, setChatAudioStop] = useState(false);
+  const [chatAudioStop, setChatAudioStop] = useState(true);
 
   useEffect(() => {
     async function initialize() {
@@ -180,8 +180,8 @@ export default function Home() {
       setSessionID(id);
       setSessions([{ ...session, animate_text: true }, ...sessions]);
       setSessionHistory([...sessionHistory, user_message, assistant_message]);
-      setChatText(assistant_message.content);
       await handleChatAudio(assistant_message.content);
+      setChatText(assistant_message.content);
       return;
     }
 
@@ -200,8 +200,8 @@ export default function Home() {
 
     const { user_message, assistant_message } = data;
     setSessionHistory([...sessionHistory, user_message, assistant_message]);
-    setChatText(assistant_message.content);
     await handleChatAudio(assistant_message.content);
+    setChatText(assistant_message.content);
     return;
   }
 
@@ -217,7 +217,8 @@ export default function Home() {
 
     const audio = new Audio(URL.createObjectURL(data));
     setChatAudio(audio);
-    viewer.model.speak(audio);
+    setChatAudioStop(false);
+    viewer.model.speak(audio, () => setChatAudioStop(true));
   }
 
   async function handleUpdateSession(sessionIDNew) {
@@ -234,6 +235,9 @@ export default function Home() {
     const { chat_history, session_name } = data;
     setSessionID(sessionIDNew);
     setSessionHistory(chat_history);
+    setChatAudio(null);
+    setChatAudioStop(true);
+    setChatText(null);
     setLoading(false);
 
     toaster.create({
@@ -244,7 +248,7 @@ export default function Home() {
 
   function handleOnAudioPlay() {
     if (chatAudio) {
-      viewer.model.speak(chatAudio);
+      viewer.model.speak(chatAudio, () => setChatAudioStop(true));
       setChatAudioStop(false);
     }
   }

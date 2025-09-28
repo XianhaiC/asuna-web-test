@@ -2,7 +2,11 @@
 
 import { useEffect, useState } from "react";
 
-export default function AsunaDynamicText({ text, onFinish = () => {} }) {
+export default function AsunaDynamicText({
+  text,
+  speed = 25,
+  onFinish = () => {},
+}) {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -12,7 +16,7 @@ export default function AsunaDynamicText({ text, onFinish = () => {} }) {
         return clearInterval(interval);
       }
       setIndex(index + 1);
-    }, 25);
+    }, speed);
     return () => clearInterval(interval);
   }, [index, setIndex]);
 

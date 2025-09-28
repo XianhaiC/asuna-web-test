@@ -49,11 +49,12 @@ export default class ThreeJSModel {
     action.play();
   }
 
-  async speak(audio) {
+  async speak(audio, onEnded = () => {}) {
     this._lipSync.stopAudio();
 
     await new Promise((resolve) => {
       this._lipSync?.playFromURL(audio.src, () => {
+        onEnded();
         resolve(true);
       });
     });
