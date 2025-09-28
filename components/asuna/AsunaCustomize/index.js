@@ -394,7 +394,10 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
             Custom background
           </Text>
           <Flex flexDirection="row" gap="0.5rem" alignItems="center">
-            <AsunaFileUploadPreview file={backgroundFile} />
+            <AsunaFileUploadPreview
+              file={backgroundFile}
+              url={settings.custom_background_url}
+            />
             <AsunaFileUpload
               onFileAccept={(file) => {
                 setBackgroundFile(file);

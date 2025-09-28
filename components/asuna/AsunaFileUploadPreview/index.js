@@ -4,10 +4,24 @@ import { Flex, Image } from "@chakra-ui/react";
 
 import { useColorModeSwitch } from "@/common/utils";
 
-export default function AsunaFileUploadPreview({ file }) {
+export default function AsunaFileUploadPreview({ file, url }) {
   const colorModeSwitch = useColorModeSwitch();
 
-  if (!file) {
+  if (!file && url) {
+    return (
+      <Flex
+        width="80px"
+        height="80px"
+        backgroundColor={colorModeSwitch("gray.950", "gray.50")}
+        borderRadius="sm"
+        alignItems="center"
+        justifyContent="center">
+        <Image src={url} maxWidth="100%" maxHeight="100%" />
+      </Flex>
+    );
+  }
+
+  if (!file && !url) {
     return (
       <Flex
         width="80px"

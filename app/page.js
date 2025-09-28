@@ -75,7 +75,7 @@ export default function Home() {
     const background_color = appSettingsNew.background_color;
     const background_file = appSettingsNew.background_file;
 
-    let custom_background_url = undefined;
+    let custom_background_url = null;
     if (background_file) {
       const { data: dataBg, error: errorBg } = await API.backgroundUpload(
         background_file
