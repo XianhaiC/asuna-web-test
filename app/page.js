@@ -62,7 +62,6 @@ export default function Home() {
         model_id: appSettings.model_id,
         voice_id: appSettings.voice_id,
       });
-      console.log(appSettings.language);
       setLanguage(appSettings.language);
     }
 
