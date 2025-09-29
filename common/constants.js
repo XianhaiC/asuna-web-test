@@ -371,29 +371,68 @@ export const Models = [
   },
 ];
 
+export const Language = {
+  EN_US: "en-US",
+  ZH_CN: "zh-CN",
+  JA_JP: "ja-JP",
+  KO_KR: "ko-KR",
+  TH_TH: "th-TH",
+  VI_VN: "vi-VN",
+  FR_FR: "fr-FR",
+  ES_ES: "es-ES",
+  IT_IT: "it-IT",
+  PT_BR: "pt-BR",
+  DE_DE: "de-DE",
+  RU_RU: "ru-RU",
+};
+
 export const Languages = [
   {
-    id: "en-US",
+    id: Language.EN_US,
     name: "English",
   },
   {
-    id: "zh-CN",
+    id: Language.ZH_CN,
     name: "中文",
   },
   {
-    id: "ja-JP",
+    id: Language.JA_JP,
     name: "日本語",
   },
   {
-    id: "ko-KR",
+    id: Language.KO_KR,
     name: "한국어",
   },
   {
-    id: "fr-FR",
+    id: Language.TH_TH,
+    name: "ภาษาไทย",
+  },
+  {
+    id: Language.VI_VN,
+    name: "Tiếng Việt",
+  },
+  {
+    id: Language.FR_FR,
     name: "Français",
   },
   {
-    id: "es-ES",
+    id: Language.ES_ES,
     name: "Español",
+  },
+  {
+    id: Language.IT_IT,
+    name: "Italiano",
+  },
+  {
+    id: Language.PT_BR,
+    name: "Português",
+  },
+  {
+    id: Language.DE_DE,
+    name: "Deutsch",
+  },
+  {
+    id: Language.RU_RU,
+    name: "Русский",
   },
 ];

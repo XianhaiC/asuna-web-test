@@ -472,7 +472,7 @@ function AsunaCustomizePageLanguage({ settings, onUpdate = () => {} }) {
         <Text textStyle="sm" fontWeight="bold">
           {t("selected_language")}
         </Text>
-        <Flex flexDirection="row" gap="1rem">
+        <Flex flexDirection="row" gap="1rem" flexWrap="wrap">
           {Languages.map((language) => (
             <Flex
               key={language.id}
@@ -480,8 +480,8 @@ function AsunaCustomizePageLanguage({ settings, onUpdate = () => {} }) {
               flexDirection="column"
               alignItems="center"
               justifyContent="center"
-              padding="1rem"
-              width="100px"
+              padding="0.75rem"
+              width="97px"
               height="100px"
               backgroundColor={colorModeSwitch("white", "black")}
               color={colorModeSwitch("black", "white")}
