@@ -37,6 +37,7 @@ import {
   Models,
   SubscriptionTier,
 } from "@/common/constants";
+import { useAsunaLanguage } from "@/contexts/AsunaLanguage";
 
 const CustomizePage = {
   AVATAR: "AVATAR",
@@ -57,6 +58,7 @@ export default function AsunaCustomize({
   onUpdateAppSettings = () => {},
 }) {
   const colorModeSwitch = useColorModeSwitch();
+  const { t } = useAsunaLanguage();
 
   const [page, setPage] = useState(CustomizePage.AVATAR);
 
@@ -77,7 +79,7 @@ export default function AsunaCustomize({
           <Dialog.Content>
             <Dialog.Header>
               <Flex padding="1rem 1rem 0rem 1rem">
-                <Dialog.Title>Customize</Dialog.Title>
+                <Dialog.Title>{t("customize")}</Dialog.Title>
               </Flex>
             </Dialog.Header>
             <Dialog.Body>
@@ -92,7 +94,7 @@ export default function AsunaCustomize({
                   overflowX="scroll">
                   <AsunaButton
                     variant={page === CustomizePage.AVATAR ? "solid" : "subtle"}
-                    text="Avatar"
+                    text={t("avatar")}
                     justifyContent="flex-start"
                     icon={<AsunaIcon.Avatar />}
                     onClick={() => setPage(CustomizePage.AVATAR)}
@@ -101,14 +103,14 @@ export default function AsunaCustomize({
                     variant={
                       page === CustomizePage.BACKGROUND ? "solid" : "subtle"
                     }
-                    text="Background"
+                    text={t("background")}
                     justifyContent="flex-start"
                     icon={<AsunaIcon.Background />}
                     onClick={() => setPage(CustomizePage.BACKGROUND)}
                   />
                   <AsunaButton
                     variant={page === CustomizePage.MODEL ? "solid" : "subtle"}
-                    text="Model"
+                    text={t("model")}
                     justifyContent="flex-start"
                     icon={<AsunaIcon.Model />}
                     onClick={() => setPage(CustomizePage.MODEL)}
@@ -172,6 +174,7 @@ function AsunaCustomizePage({
 
 function AsunaCustomizePageAvatar({ settings, onUpdate = () => {} }) {
   const colorModeSwitch = useColorModeSwitch();
+  const { t } = useAsunaLanguage();
   const [loading, setLoading] = useState(false);
   const [avatarID, setAvatarID] = useState(settings.avatar_id);
 
@@ -222,13 +225,13 @@ function AsunaCustomizePageAvatar({ settings, onUpdate = () => {} }) {
                   color={colorModeSwitch("lightblue", "darkblue")}
                 />
               )}
-              {avatar.avatar_name}
+              {t(`avatar_${avatar.avatar_id}`)}
             </Text>
             <Flex flexDirection="row" justifyContent="center">
               <AsunaButton
                 variant="subtle"
                 icon={<AsunaIcon.Play />}
-                text="Preview"
+                text={t("preview")}
                 onClick={() => {
                   const audio = new Audio(avatar.audio_preview_url);
                   audio.play();
@@ -242,7 +245,7 @@ function AsunaCustomizePageAvatar({ settings, onUpdate = () => {} }) {
       <Flex flexDirection="row" marginTop="auto">
         <AsunaButton
           variant="solid"
-          text="Save changes"
+          text={t("save_changes")}
           size="sm"
           icon={loading ? <Spinner /> : <AsunaIcon.Save />}
           disabled={loading || avatarID === settings.avatar_id}
@@ -250,7 +253,7 @@ function AsunaCustomizePageAvatar({ settings, onUpdate = () => {} }) {
             setLoading(true);
             onUpdate(
               { avatar_id: avatarID, voice_id: getVoiceID(avatarID) },
-              "Your avatar has been updated.",
+              t("toast_avatar_update"),
               () => setLoading(false)
             );
           }}
@@ -262,6 +265,7 @@ function AsunaCustomizePageAvatar({ settings, onUpdate = () => {} }) {
 
 function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
   const colorModeSwitch = useColorModeSwitch();
+  const { t } = useAsunaLanguage();
 
   const [loading, setLoading] = useState(false);
   const [backgroundColor, setBackgroundColor] = useState(
@@ -277,7 +281,7 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
         {/* default */}
         <Flex flexDirection="column" gap="0.25rem">
           <Text textStyle="sm" fontWeight="bold">
-            Default
+            {t("default")}
           </Text>
           <Flex flexDirection="row" gap="0.25rem">
             <Flex flexDirection="row">
@@ -313,7 +317,7 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
         <Flex flexDirection="row" gap="1rem">
           <Flex flexDirection="column" gap="0.25rem">
             <Text textStyle="sm" fontWeight="bold">
-              Light palette
+              {t("light_palette")}
             </Text>
             <Box display="grid" gridTemplateColumns="repeat(3, 40px)">
               {BackgroundColors.filter(
@@ -351,7 +355,7 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
 
           <Flex flexDirection="column" gap="0.25rem">
             <Text textStyle="sm" fontWeight="bold">
-              Dark palette
+              {t("dark_palette")}
             </Text>
             <Box display="grid" gridTemplateColumns="repeat(3, 40px)">
               {BackgroundColors.filter(
@@ -391,7 +395,7 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
         {/* custom background */}
         <Flex flexDirection="column" gap="0.25rem">
           <Text textStyle="sm" fontWeight="bold">
-            Custom background
+            {t("custom_background")}
           </Text>
           <Flex flexDirection="row" gap="0.5rem" alignItems="center">
             <AsunaFileUploadPreview
@@ -399,6 +403,7 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
               url={settings.custom_background_url}
             />
             <AsunaFileUpload
+              text={t("upload_file")}
               onFileAccept={(file) => {
                 setBackgroundFile(file);
                 setBackgroundColor(null);
@@ -411,7 +416,7 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
       <Flex flexDirection="row" marginTop="auto">
         <AsunaButton
           variant="solid"
-          text="Save changes"
+          text={t("save_changes")}
           size="sm"
           icon={loading ? <Spinner /> : <AsunaIcon.Save />}
           disabled={
@@ -425,7 +430,7 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
                 background_color: backgroundColor,
                 background_file: backgroundFile,
               },
-              "Your background has been updated.",
+              t("toast_background_update"),
               () => setLoading(false)
             );
           }}
@@ -437,6 +442,7 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
 
 function AsunaCustomizePageModel({ settings, onUpdate = () => {} }) {
   const colorModeSwitch = useColorModeSwitch();
+  const { t } = useAsunaLanguage();
 
   const [loading, setLoading] = useState(false);
   const [modelID, setModelID] = useState(settings.model_id);
@@ -449,7 +455,7 @@ function AsunaCustomizePageModel({ settings, onUpdate = () => {} }) {
       <Flex flexDirection="column" gap="1rem">
         <Flex flexDirection="column" gap="0.5rem">
           <Text textStyle="sm" fontWeight="bold">
-            Selected model
+            {t("selected_model")}
           </Text>
           {Boolean(model) && (
             <Flex
@@ -489,7 +495,7 @@ function AsunaCustomizePageModel({ settings, onUpdate = () => {} }) {
             <Input
               size="sm"
               padding="0.75rem"
-              placeholder="Search for models..."
+              placeholder={t("search_for_models")}
               value={query}
               onChange={(e) => setQuery(e.target.value.toLowerCase())}
             />
@@ -557,7 +563,7 @@ function AsunaCustomizePageModel({ settings, onUpdate = () => {} }) {
       <Flex flexDirection="row" marginTop="auto">
         <AsunaButton
           variant="solid"
-          text="Save changes"
+          text={t("save_changes")}
           size="sm"
           icon={loading ? <Spinner /> : <AsunaIcon.Save />}
           disabled={loading || modelID === settings.model_id}
@@ -567,7 +573,7 @@ function AsunaCustomizePageModel({ settings, onUpdate = () => {} }) {
               {
                 model_id: modelID,
               },
-              "Your model has been updated.",
+              t("toast_model_update"),
               () => setLoading(false)
             );
           }}

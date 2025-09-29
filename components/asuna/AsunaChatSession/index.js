@@ -7,6 +7,7 @@ import { CloseButton, Drawer, Flex, Text } from "@chakra-ui/react";
 import { AsunaIcon, AsunaIconButton } from "@/components/asuna";
 import { useColorModeSwitch } from "@/common/utils";
 import { MOCK_CHAT_SESSION } from "@/common/mock";
+import { useAsunaLanguage } from "@/contexts/AsunaLanguage";
 
 export default function AsunaChatSession({ sessionHistory }) {
   const colorModeSwitch = useColorModeSwitch();
@@ -96,12 +97,14 @@ function AsunaChatSessionDrawer({
   );
 }
 
-function getActorName(actor) {
+function getActorName(actor, avatarID) {
+  const { t } = useAsunaLanguage();
+
   switch (actor) {
     case "USER":
-      return "You";
+      return t("you");
     case "ASSISTANT":
       // TODO: this should be the name of the companion, which is dynamic
-      return "Asuna";
+      return t("avatar_asuna");
   }
 }

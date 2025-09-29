@@ -27,6 +27,7 @@ import { AuthProvider } from "@/common/constants";
 import { MOCK_BILLING } from "@/common/mock";
 import { useColorModeSwitch } from "@/common/utils";
 import API from "@/api";
+import { useAsunaLanguage } from "@/contexts/AsunaLanguage";
 
 const SettingsPage = {
   BASIC_INFO: "BASIC_INFO",
@@ -46,6 +47,7 @@ export default function AsunaSettings({
 }) {
   const colorModeSwitch = useColorModeSwitch();
   const [page, _setPage] = useState(SettingsPage.BASIC_INFO);
+  const { t } = useAsunaLanguage();
 
   return (
     <>
@@ -64,7 +66,7 @@ export default function AsunaSettings({
           <Dialog.Content>
             <Dialog.Header>
               <Flex padding="1rem 1rem 0rem 1rem">
-                <Dialog.Title>Settings</Dialog.Title>
+                <Dialog.Title>{t("settings")}</Dialog.Title>
               </Flex>
             </Dialog.Header>
             <Dialog.Body>
@@ -160,6 +162,7 @@ function AsunaSettingsPageBasicInfo({ settings, onUpdate = () => {} }) {
   const [loadingLogOut, setLoadingLogOut] = useState(false);
 
   const router = useRouter();
+  const { t } = useAsunaLanguage();
 
   async function handleLogOut() {
     setLoadingLogOut(true);
@@ -178,7 +181,7 @@ function AsunaSettingsPageBasicInfo({ settings, onUpdate = () => {} }) {
     <Flex flexDirection="column" gap="2rem">
       <Flex flexDirection="column" gap="0.5rem">
         <Text textStyle="sm" fontWeight="bold">
-          Email
+          {t("email")}
         </Text>
         <Flex
           flexDirection="row"
@@ -196,7 +199,7 @@ function AsunaSettingsPageBasicInfo({ settings, onUpdate = () => {} }) {
 
       <Flex flexDirection="column" gap="0.5rem">
         <Text textStyle="sm" fontWeight="bold">
-          Display name
+          {t("display_name")}
         </Text>
         <Editable.Root
           textAlign="start"
@@ -219,7 +222,7 @@ function AsunaSettingsPageBasicInfo({ settings, onUpdate = () => {} }) {
 
       <Flex flexDirection="column" gap="0.5rem">
         <Text textStyle="sm" fontWeight="bold">
-          Notifications
+          {t("notifications")}
         </Text>
         <Switch.Root
           checked={notificationsUpdates}
@@ -231,7 +234,7 @@ function AsunaSettingsPageBasicInfo({ settings, onUpdate = () => {} }) {
           </Switch.Control>
           <Switch.Label>
             <Text textStyle="sm" fontWeight="normal">
-              Email me updates about the Asuna platform.
+              {t("notifications_updates")}
             </Text>
           </Switch.Label>
         </Switch.Root>
@@ -247,7 +250,7 @@ function AsunaSettingsPageBasicInfo({ settings, onUpdate = () => {} }) {
           </Switch.Control>
           <Switch.Label>
             <Text textStyle="sm" fontWeight="normal">
-              Email me promotions about the Asuna platform.
+              {t("notifications_promotions")}
             </Text>
           </Switch.Label>
         </Switch.Root>
@@ -256,7 +259,7 @@ function AsunaSettingsPageBasicInfo({ settings, onUpdate = () => {} }) {
       <Flex flexDirection="row" marginTop="auto" gap="1rem">
         <AsunaButton
           variant="solid"
-          text="Save changes"
+          text={t("save_changes")}
           size="sm"
           icon={loading ? <Spinner /> : <AsunaIcon.Save />}
           disabled={
@@ -276,14 +279,14 @@ function AsunaSettingsPageBasicInfo({ settings, onUpdate = () => {} }) {
                 "notifications.updates": notificationsUpdates,
                 "notifications.promotions": notificationsPromotions,
               },
-              "Your information has been updated.",
+              t("toast_information_update"),
               () => setLoading(false)
             );
           }}
         />
         <AsunaButton
           variant="subtle"
-          text="Log out"
+          text={t("log_out")}
           size="sm"
           icon={loadingLogOut ? <Spinner /> : null}
           disabled={loadingLogOut}
@@ -294,6 +297,7 @@ function AsunaSettingsPageBasicInfo({ settings, onUpdate = () => {} }) {
   );
 }
 
+// TODO: not internationalized yet
 function AsunaSettingsPageSubscription({ settings, onUpdate = () => {} }) {
   const colorModeSwitch = useColorModeSwitch();
 

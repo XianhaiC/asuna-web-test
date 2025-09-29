@@ -1,4 +1,5 @@
 import { Provider } from "@/components/chakra/provider";
+import { AsunaLanguageProvider } from "@/contexts/AsunaLanguage";
 
 import "./globals.css";
 
@@ -11,7 +12,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <Provider>{children}</Provider>
+        <Provider>
+          <AsunaLanguageProvider>{children}</AsunaLanguageProvider>
+        </Provider>
       </body>
     </html>
   );

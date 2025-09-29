@@ -21,6 +21,7 @@ import {
 } from "@/components/asuna";
 import { useColorModeSwitch } from "@/common/utils";
 import { MOCK_CHAT_HISTORY } from "@/common/mock";
+import { useAsunaLanguage } from "@/contexts/AsunaLanguage";
 
 export default function LayoutMainNavigation({
   // settings
@@ -97,6 +98,7 @@ function LayoutMainNavigationInner({
   onNewChat = () => {},
 }) {
   const colorModeSwitch = useColorModeSwitch();
+  const { t } = useAsunaLanguage();
 
   return (
     <>
@@ -115,7 +117,7 @@ function LayoutMainNavigationInner({
       <Flex flexDirection="column" gap="0.25rem" marginBottom="2rem">
         <LayoutMainNavigationButton
           icon={<AsunaIcon.NewChat />}
-          text="New chat"
+          text={t("new_chat")}
           onClick={onNewChat}
         />
         <AsunaCustomize
@@ -123,7 +125,7 @@ function LayoutMainNavigationInner({
           onUpdateAppSettings={onUpdateAppSettings}>
           <LayoutMainNavigationButton
             icon={<AsunaIcon.Customize />}
-            text="Customize"
+            text={t("customize")}
           />
         </AsunaCustomize>
       </Flex>
@@ -135,7 +137,7 @@ function LayoutMainNavigationInner({
             textStyle="sm"
             color={colorModeSwitch("gray.400", "gray.500")}
             paddingLeft="0.5rem">
-            Chat history
+            {t("chat_history")}
           </Text>
           <Flex
             flexDirection="column"

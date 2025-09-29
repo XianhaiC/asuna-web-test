@@ -14,8 +14,11 @@ import {
 } from "@/components/asuna";
 
 import API from "@/api";
+import { useAsunaLanguage } from "@/contexts/AsunaLanguage";
 
 export default function Home() {
+  const { t } = useAsunaLanguage();
+
   const [loading, setLoading] = useState(false);
   const [viewer, setViewer] = useState(null);
   const [appSettings, setAppSettings] = useState({});
@@ -175,7 +178,7 @@ export default function Home() {
 
     await delay(500);
     toaster.create({
-      description: "Started new chat.",
+      description: t("toast_started_new_chat"),
       type: "info",
     });
 
@@ -260,7 +263,7 @@ export default function Home() {
     setLoading(false);
 
     toaster.create({
-      description: `Changed to "${session_name}".`,
+      description: `${t("toast_changed_to")}: ${session_name}`,
       type: "info",
     });
   }
@@ -279,7 +282,7 @@ export default function Home() {
 
   function handleGenericError() {
     toaster.create({
-      description: "Something went wrong.",
+      description: t("toast_something_went_wrong"),
       type: "info",
     });
   }

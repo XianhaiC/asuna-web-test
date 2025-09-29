@@ -11,6 +11,7 @@ import {
 } from "@/components/asuna";
 
 import styles from "./styles.module.css";
+import { useAsunaLanguage } from "@/contexts/AsunaLanguage";
 
 export default function AsunaChatBox({
   text,
@@ -19,6 +20,7 @@ export default function AsunaChatBox({
   onAudioPlay = () => {},
   onAudioStop = () => {},
 }) {
+  const { t } = useAsunaLanguage();
   const [value, setValue] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -89,7 +91,7 @@ export default function AsunaChatBox({
             className={styles.container}
             autoFocus
             disabled={loading}
-            placeholder="Message..."
+            placeholder={t("message")}
             value={value}
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={(e) => {

@@ -4,7 +4,7 @@ import { useRef } from "react";
 
 import { AsunaButton, AsunaIcon } from "@/components/asuna";
 
-export default function AsunaFileUpload({ onFileAccept = () => {} }) {
+export default function AsunaFileUpload({ text, onFileAccept = () => {} }) {
   const inputRef = useRef();
 
   return (
@@ -28,7 +28,7 @@ export default function AsunaFileUpload({ onFileAccept = () => {} }) {
       <AsunaButton
         size="sm"
         variant="solid"
-        text="Upload file"
+        text={text}
         icon={<AsunaIcon.FileUpload />}
         onClick={() => inputRef.current?.click()}
       />
