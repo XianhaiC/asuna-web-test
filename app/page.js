@@ -17,7 +17,7 @@ import API from "@/api";
 import { useAsunaLanguage } from "@/contexts/AsunaLanguage";
 
 export default function Home() {
-  const { t } = useAsunaLanguage();
+  const { t, setLanguage } = useAsunaLanguage();
 
   const [loading, setLoading] = useState(false);
   const [viewer, setViewer] = useState(null);
@@ -62,6 +62,8 @@ export default function Home() {
         model_id: appSettings.model_id,
         voice_id: appSettings.voice_id,
       });
+      console.log(appSettings.language);
+      setLanguage(appSettings.language);
     }
 
     initialize();
@@ -77,6 +79,7 @@ export default function Home() {
     const model_id = appSettingsNew.model_id;
     const background_color = appSettingsNew.background_color;
     const background_file = appSettingsNew.background_file;
+    const language = appSettingsNew.language;
 
     let custom_background_url = null;
     if (background_file) {
@@ -101,6 +104,7 @@ export default function Home() {
         model_id,
         background_color,
         custom_background_url,
+        language,
       }).filter(([_, v]) => v !== undefined)
     );
 
@@ -120,6 +124,10 @@ export default function Home() {
         description: message,
         type: "info",
       });
+    }
+
+    if (language) {
+      setLanguage(language);
     }
 
     onFinish();

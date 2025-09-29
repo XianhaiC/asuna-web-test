@@ -8,6 +8,7 @@ import {
   LuChevronRight,
   LuCircleUserRound,
   LuCreditCard,
+  LuGlobe,
   LuMail,
   LuPanelLeft,
   LuPersonStanding,
@@ -53,6 +54,7 @@ const AsunaIcon = {
   // customize
   Avatar: LuPersonStanding,
   Background: LuWallpaper,
+  Language: LuGlobe,
   Model: LuBrain,
   Voice: LuAudioLines,
 

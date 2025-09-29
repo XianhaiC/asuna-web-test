@@ -32,6 +32,7 @@ import {
   BackgroundColors,
   ColorMode,
   Gender,
+  Languages,
   ModelFamily,
   ModelFamilyName,
   Models,
@@ -42,6 +43,7 @@ import { useAsunaLanguage } from "@/contexts/AsunaLanguage";
 const CustomizePage = {
   AVATAR: "AVATAR",
   BACKGROUND: "BACKGROUND",
+  LANGUAGE: "LANGUAGE",
   MODEL: "MODEL",
 };
 
@@ -49,6 +51,7 @@ const CustomizePage = {
 const CustomizePageHeight = {
   [CustomizePage.AVATAR]: { base: "auto", sm: "auto", md: "480px" },
   [CustomizePage.BACKGROUND]: { base: "auto", sm: "auto", md: "428px" },
+  [CustomizePage.LANGUAGE]: { base: "auto", sm: "auto", md: "auto" },
   [CustomizePage.MODEL]: { base: "auto", sm: "auto", md: "576px" },
 };
 
@@ -109,6 +112,15 @@ export default function AsunaCustomize({
                     onClick={() => setPage(CustomizePage.BACKGROUND)}
                   />
                   <AsunaButton
+                    variant={
+                      page === CustomizePage.LANGUAGE ? "solid" : "subtle"
+                    }
+                    text={t("language")}
+                    justifyContent="flex-start"
+                    icon={<AsunaIcon.Language />}
+                    onClick={() => setPage(CustomizePage.LANGUAGE)}
+                  />
+                  <AsunaButton
                     variant={page === CustomizePage.MODEL ? "solid" : "subtle"}
                     text={t("model")}
                     justifyContent="flex-start"
@@ -161,6 +173,13 @@ function AsunaCustomizePage({
     case CustomizePage.BACKGROUND:
       return (
         <AsunaCustomizePageBackground
+          settings={settings}
+          onUpdate={handleUpdate}
+        />
+      );
+    case CustomizePage.LANGUAGE:
+      return (
+        <AsunaCustomizePageLanguage
           settings={settings}
           onUpdate={handleUpdate}
         />
@@ -431,6 +450,67 @@ function AsunaCustomizePageBackground({ settings, onUpdate = () => {} }) {
                 background_file: backgroundFile,
               },
               t("toast_background_update"),
+              () => setLoading(false)
+            );
+          }}
+        />
+      </Flex>
+    </>
+  );
+}
+
+function AsunaCustomizePageLanguage({ settings, onUpdate = () => {} }) {
+  const colorModeSwitch = useColorModeSwitch();
+  const { t, language: languageGlobal } = useAsunaLanguage();
+
+  const [loading, setLoading] = useState(false);
+  const [languageLocal, setLanguageLocal] = useState(settings.language);
+
+  return (
+    <>
+      <Flex flexDirection="column" gap="1rem">
+        <Text textStyle="sm" fontWeight="bold">
+          {t("selected_language")}
+        </Text>
+        <Flex flexDirection="row" gap="1rem">
+          {Languages.map((language) => (
+            <Flex
+              key={language.id}
+              position="relative"
+              flexDirection="column"
+              alignItems="center"
+              justifyContent="center"
+              padding="1rem"
+              width="100px"
+              height="100px"
+              backgroundColor={colorModeSwitch("white", "black")}
+              color={colorModeSwitch("black", "white")}
+              opacity={language.id === languageLocal ? "1" : "0.5"}
+              borderRadius="sm"
+              _hover={{ opacity: "1" }}
+              cursor="pointer"
+              userSelect="none"
+              onClick={() => setLanguageLocal(language.id)}>
+              {language.name}
+            </Flex>
+          ))}
+        </Flex>
+      </Flex>
+
+      <Flex flexDirection="row" marginTop="auto">
+        <AsunaButton
+          variant="solid"
+          text={t("save_changes")}
+          size="sm"
+          icon={loading ? <Spinner /> : <AsunaIcon.Save />}
+          disabled={loading || languageLocal === languageGlobal}
+          onClick={() => {
+            setLoading(true);
+            onUpdate(
+              {
+                language: languageLocal,
+              },
+              t("toast_language_update", languageLocal),
               () => setLoading(false)
             );
           }}

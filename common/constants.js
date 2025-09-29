@@ -370,3 +370,30 @@ export const Models = [
     tags: "alibaba",
   },
 ];
+
+export const Languages = [
+  {
+    id: "en-US",
+    name: "English",
+  },
+  {
+    id: "zh-CN",
+    name: "中文",
+  },
+  {
+    id: "ja-JP",
+    name: "日本語",
+  },
+  {
+    id: "ko-KR",
+    name: "한국어",
+  },
+  {
+    id: "fr-FR",
+    name: "Français",
+  },
+  {
+    id: "es-ES",
+    name: "Español",
+  },
+];
