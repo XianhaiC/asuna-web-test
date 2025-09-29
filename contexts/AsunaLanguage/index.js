@@ -528,6 +528,12 @@ export function AsunaLanguageProvider({ children }) {
   const t = (key, languageOverride) => {
     return translations[key][languageOverride ?? language] || key;
   };
+
+  return (
+    <AsunaLanguageContext.Provider value={{ language, setLanguage, t }}>
+      {children}
+    </AsunaLanguageContext.Provider>
+  );
 }
 
 export function useAsunaLanguage() {
