@@ -51,7 +51,7 @@ const CustomizePage = {
 const CustomizePageHeight = {
   [CustomizePage.AVATAR]: { base: "auto", sm: "auto", md: "480px" },
   [CustomizePage.BACKGROUND]: { base: "auto", sm: "auto", md: "428px" },
-  [CustomizePage.LANGUAGE]: { base: "auto", sm: "auto", md: "auto" },
+  [CustomizePage.LANGUAGE]: { base: "auto", sm: "auto", md: "336px" },
   [CustomizePage.MODEL]: { base: "auto", sm: "auto", md: "576px" },
 };
 
