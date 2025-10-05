@@ -115,6 +115,50 @@ function AuthPageLogin({ onSignUp = () => {} }) {
     }
   }
 
+  async function onAppleSignIn() {
+    // TODO: Enable once Apple Developer credentials are configured
+    // See docs/apple-signin-setup.md for setup instructions
+    setErrorMessage('Apple Sign in coming soon!');
+    return;
+
+    // Implementation ready - uncomment below when credentials are added to Supabase
+    /*
+    if (loading) {
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      // Create Supabase client with implicit flow (default)
+      const supabase = createClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL,
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+      );
+
+      // Initiate OAuth flow with Apple
+      // Will redirect back with tokens in hash fragment (#access_token=...)
+      const { data, error } = await supabase.auth.signInWithOAuth({
+        provider: 'apple',
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback`,
+        },
+      });
+
+      if (error) {
+        setErrorMessage(error.message || 'Failed to initiate Apple sign-in');
+        setLoading(false);
+        return;
+      }
+
+      // Browser will automatically redirect to data.url (Apple OAuth)
+    } catch (err) {
+      setErrorMessage('Failed to initiate Apple sign-in');
+      setLoading(false);
+    }
+    */
+  }
+
   return (
     <ClientOnly>
       <Flex
@@ -157,6 +201,8 @@ function AuthPageLogin({ onSignUp = () => {} }) {
             icon={<AsunaAuthLogo variant={AuthProvider.APPLE} />}
             justifyContent="flex-start"
             paddingLeft="2rem"
+            onClick={onAppleSignIn}
+            disabled={loading}
           />
 
           <Flex flexDirection="row" gap="1rem" alignItems="center">
