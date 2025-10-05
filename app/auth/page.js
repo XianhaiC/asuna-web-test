@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import validator from "validator";
+import { createClient } from "@supabase/supabase-js";
 import {
   ClientOnly,
   Field,
@@ -74,6 +75,46 @@ function AuthPageLogin({ onSignUp = () => {} }) {
     }
   }
 
+  async function onGoogleSignIn() {
+    if (loading) {
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      // Create Supabase client with implicit flow (default)
+      const supabase = createClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL,
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+      );
+
+      // Initiate OAuth flow with Google
+      // Will redirect back with tokens in hash fragment (#access_token=...)
+      const { data, error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback`,
+          queryParams: {
+            access_type: 'offline',
+            prompt: 'consent',
+          },
+        },
+      });
+
+      if (error) {
+        setErrorMessage(error.message || 'Failed to initiate Google sign-in');
+        setLoading(false);
+        return;
+      }
+
+      // Browser will automatically redirect to data.url (Google OAuth)
+    } catch (err) {
+      setErrorMessage('Failed to initiate Google sign-in');
+      setLoading(false);
+    }
+  }
+
   return (
     <ClientOnly>
       <Flex
@@ -106,6 +147,8 @@ function AuthPageLogin({ onSignUp = () => {} }) {
             icon={<AsunaAuthLogo variant={AuthProvider.GOOGLE} />}
             justifyContent="flex-start"
             paddingLeft="2rem"
+            onClick={onGoogleSignIn}
+            disabled={loading}
           />
           <AsunaButton
             variant="subtle"

@@ -47,6 +47,18 @@ async function authMe() {
   }
 }
 
+async function authGoogleSetSession(accessToken, refreshToken) {
+  try {
+    const { data } = await api.post("/auth/google/session", {
+      access_token: accessToken,
+      refresh_token: refreshToken,
+    });
+    return { data, error: null };
+  } catch (error) {
+    return { data: null, error: "Failed to set session cookies." };
+  }
+}
+
 // this is used by the middleware
 async function authMeProxied(origin, accessToken) {
   try {
@@ -185,6 +197,7 @@ export default {
   authLogOut,
   authMe,
   authMeProxied,
+  authGoogleSetSession,
   chatSessions,
   chatStart,
   chatMessage,

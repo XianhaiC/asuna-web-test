@@ -16,6 +16,11 @@ export async function middleware(req) {
     return NextResponse.next();
   }
 
+  // Allow OAuth callback page without authentication
+  if (pathname === "/auth/callback") {
+    return NextResponse.next();
+  }
+
   const accessToken = req.cookies.get("accessToken")?.value;
   const { data, error } = await API.authMeProxied(origin, accessToken);
 
